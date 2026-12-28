@@ -1,9 +1,11 @@
 // Imágenes 3D por tema, creadas con taller/escena.py. Cada tema tiene tres variantes: 0 celeste, 1 gris claro y 2 azul. Después de escena.py se pasa taller/tono.py.
 export const TEMAS=['ley','seguridad','pago','modelos','documento','verificar','agente','aprender','chip','datos','voz','bucle','ventana','arnes','peticion'];
+// Se sube este número cuando cambian las imágenes, para que nadie vea las antiguas guardadas en su navegador.
+const V='?v=2';
 // R: ruta hasta la raíz del sitio. ancho: cuánto ocupa en pantalla, para que el navegador baje el tamaño justo.
 export function imagen(tema,v,R,clase='',ancho='(max-width:820px) 92vw, 600px',pronto=false){
   const b=`${R}img/tema/${tema}-${v}`;
-  return`<img class="ilu ${clase}" src="${b}.webp" srcset="${b}-m.webp 560w, ${b}.webp 1120w" sizes="${ancho}" width="1120" height="700" alt="" ${pronto?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
+  return`<img class="ilu ${clase}" src="${b}.webp${V}" srcset="${b}-m.webp${V} 560w, ${b}.webp${V} 1120w" sizes="${ancho}" width="1120" height="700" alt="" ${pronto?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
 }
 // Íconos de línea para la guía de la portada.
 const P={noticias:'<path d="M8 10h26v28a4 4 0 0 0 4 4H12a4 4 0 0 1-4-4zM34 18h6v20a4 4 0 0 1-4 4"/><path d="M14 17h14v8H14zM14 31h14M14 36h9"/>',
