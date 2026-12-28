@@ -1,0 +1,22 @@
+Téngase presente lo dirige Leugim Figueroa desde Concepción, Chile. Cada día reúne noticias, instructivos, cursos y recomendaciones sobre inteligencia artificial para personas que trabajan, estudian o enseñan.
+
+## Cómo se elige
+
+- Cada noticia enlaza sus fuentes. Si dos fuentes no coinciden, se dice.
+- Se distingue lo que afirma una empresa de lo que comprobó un tercero.
+- Un curso se recomienda con su costo, su duración y lo que no informa.
+- No hay publicidad ni enlaces pagados.
+
+## Cómo se usa la IA aquí
+
+Las publicaciones se redactan con ayuda de Claude, un asistente de Anthropic, a partir de las fuentes que se enlazan en cada una. Puede haber errores. Si encuentras uno, escribe a [@Leugimfigueroa](https://twitter.com/Leugimfigueroa) y se corregirá.
+
+## La portada
+
+La ilustración se genera con la fecha del día, así que ninguna edición tiene la misma. El color depende del día de la semana.
+
+## Otros blogs del autor
+
+- [AstroCL](https://astrocl.blogspot.com/), sobre astronomía.
+- [ArquiteCL](https://arquitecl.blogspot.com/), sobre arquitectura y diseño.
+- [Por el Amor al Arte](https://porelamoralarte.blogspot.com/), sobre pintura y escultura.
