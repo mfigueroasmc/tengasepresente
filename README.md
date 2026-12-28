@@ -5,10 +5,10 @@ Se publica en https://www.tengasepresente.com con GitHub Pages, desde la rama `m
 
 - `contenido/`: una publicación por archivo. Es lo único que se edita a diario.
 - `construir.mjs`: genera todas las páginas, el RSS y el mapa del sitio. Solo requiere Node.
-- `ilustra.mjs`: elige la imagen 3D según el tema de cada publicación y guarda los íconos de la portada.
-- `img/tema/`: imágenes 3D propias, tres variantes por tema.
+- `ilustra.mjs`: elige la imagen 3D según el tema de cada publicación.
+- `img/tema/`: imágenes 3D propias, tres variantes por tema, y los íconos de la portada.
 - `empezar.md` y `acerca.md`: textos de esas páginas.
-- `taller/`: vista previa, imagen para compartir y `escena.py` y `tono.py`, que crean las imágenes 3D con Blender (`pip install bpy`).
+- `taller/`: vista previa, imagen para compartir y `emblemas.py`, que crea las imágenes 3D con Blender (`pip install bpy`).
 - `fuentes/`: tipografía Inter (licencia SIL OFL).
 - `estilo.css` y `sitio.js`: diseño y comportamiento.
 - `GUIA-EDITORIAL.md`: criterios y formato de cada edición.
