@@ -10,3 +10,5 @@ Josema Fernández | @josemafernandezia
 Raúl Ordóñez | @jasp
 Xavier Mitjana | @XavierMitjana
 Migue Baena IA | @MigueBaenaIA
+Dot CSV | @DotCSV
+Jon Hernández | @la_inteligencia_artificial

@@ -57,6 +57,10 @@ y bloques entre tres comillas invertidas para textos que el lector copia.
 
 `tema` elige la ilustración: ley, seguridad, pago, modelos, documento, verificar, agente, aprender, chip, datos o voz. Entre las noticias de un día conviene no repetirlo. Las noticias con `tema: ley` aparecen también en Legislación.
 
+`pais: Chile` (opcional) hace que la publicación aparezca también en la página IA en Chile. Usarlo en toda noticia, curso o herramienta chilena.
+
+El campo `presente` de las noticias y del primer instructivo arma «Lo de hoy en un minuto» y el mensaje de WhatsApp: debe entenderse sin haber leído la nota.
+
 Campos según la sección:
 
 - instructivos: `tiempo`, `nivel`. Los pasos van en una lista numerada.
@@ -92,6 +96,17 @@ Por qué importa o qué falta saber.
 - Solo se mueve una etapa con una fuente oficial o dos medios. Actualizar siempre la línea `revisada`, y solo si de verdad se revisó.
 - Una fecha legal se comprueba en BCN, el Diario Oficial o el sitio del Congreso: muchas páginas quedan desactualizadas.
 - No es asesoría legal ni toma partido.
+
+## Diccionario y A quién seguir
+
+- `contenido/glosario.md`: `- Palabra | qué es | en la práctica`. Si una noticia usa un término que un lector nuevo no conoce y falta aquí, proponerlo.
+- `contenido/seguir.md`: `- Nombre | enlace | dato | qué aporta`. La lista la aprueba Leugim. Descripciones neutras, de personas públicas y por su trabajo público. Actualizar cifras y la línea `revisado` una vez al mes.
+
+## Qué nos hace distintos
+
+- Chile primero: leyes, sector público, pymes, cursos y voces locales.
+- Títulos sobrios. Sin «LOCURA», «GRATIS» ni urgencias falsas: la confianza es la ventaja frente a otros sitios.
+- Cada nota responde qué pasó, por qué importa y qué hacer.
 
 ## GitHub
 

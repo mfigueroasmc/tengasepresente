@@ -3,6 +3,7 @@ titulo: Hazlo con IA
 bajada: Cursos breves y chilenos para usar IA en el trabajo, pensados para pymes y funcionarios públicos.
 seccion: cursos
 tema: aprender
+pais: Chile
 fecha: 2026-12-28
 orden: 1
 quien: CENIA y SOFOFA
