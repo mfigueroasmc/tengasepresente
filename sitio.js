@@ -10,6 +10,11 @@ function iniciar(){
     pista.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();mover(1)}if(e.key==='ArrowLeft'){e.preventDefault();mover(-1)}};
   }
   $$('.copia').forEach(c=>{const b=$('button',c);b.onclick=async()=>{try{await navigator.clipboard.writeText($('pre',c).textContent);b.textContent='Copiado'}catch{b.textContent='Selecciona el texto y cópialo a mano'}setTimeout(()=>b.textContent='Copiar texto',2500)}});
+  // En el sitio publicado el video se reproduce en la misma página; en otro lugar, el enlace abre YouTube.
+  if(/(^|\.)tengasepresente\.com$/.test(location.hostname))$$('.ver').forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+    const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1';f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+    const d=document.createElement('div');d.className='ver';d.append(f);a.replaceWith(d);f.focus()});
+  $$('.ver img').forEach(i=>{const x=()=>i.remove();if(i.complete&&!i.naturalWidth)x();else i.onerror=x});
   const q=$('#q');
   if(q){
     const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let sec='';

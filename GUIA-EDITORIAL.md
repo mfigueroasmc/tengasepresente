@@ -81,6 +81,38 @@ Por qué importa o qué falta saber.
 - Quien trabaja en una empresa de IA se identifica como tal. Se incluyen también críticas a Anthropic.
 - Los integrantes de la lista privada de X no se publican ni se guardan en este repositorio.
 
+## GitHub
+
+`contenido/github/AAAA-MM-DD.md`, de 2 a 5 fichas. Tipos: `novedad` (una versión nueva), `proyecto` o `sitio`.
+
+```
+## Nombre | proyecto | https://github.com/dueño/repositorio
+dato: 72.500 estrellas, licencia MIT
+
+Qué hace y para qué sirve.
+
+Límites, riesgos o para quién no es.
+```
+
+- Leer la nota de la versión o el README antes de escribir. Destacar las correcciones de seguridad.
+- Las estrellas no prueban calidad y se pueden comprar. Preferir proyectos con autores conocidos, historia y licencia clara.
+- Nunca proyectos para saltarse protecciones, contenido sexual, reventa de cuentas ni promesas de dinero.
+
+## Videos
+
+`contenido/videos/AAAA-MM-DD.md`, de 1 a 3 videos nuevos de `contenido/videos/canales.md`. Los tres primeros salen en la portada.
+
+```
+## Título original | Canal | identificador | AAAA-MM-DD | mm:ss
+
+Qué aporta, en una o dos frases.
+```
+
+- El título va como lo escribió el autor. La nota es propia y sale de la descripción o la transcripción, no del título.
+- Avisar si el video está en inglés, si tiene patrocinio, si propone algo riesgoso o si depende del país.
+- Preferir los que enseñan algo. Evitar promesas de ganar dinero, modelos «sin censura» y títulos que el video no cumple.
+- No repetir un video. Variar los canales.
+
 ## Publicar
 
 ```

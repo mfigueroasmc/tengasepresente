@@ -28,7 +28,7 @@ button:hover,.boton:hover{background:color-mix(in srgb,currentColor 9%,transpare
 .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 28px;padding-block:14px}
 .cab a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .cab .marca{font:400 25px/1 Newsreader,Georgia,serif;letter-spacing:-.012em}
-.cab nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.cab nav{display:flex;flex-wrap:wrap;gap:0 22px}
 .cab nav a:hover,.cab nav a[aria-current]{text-decoration:underline}
 
 /* Portada */
@@ -93,6 +93,19 @@ mark{background:linear-gradient(transparent 58%,light-dark(color-mix(in srgb,var
 .nov .por{color:var(--soft);margin-top:12px}
 .nov .quien{margin-top:16px}
 .dia+.dia{margin-top:52px}.dia h2{font-size:32px;margin-bottom:24px}
+
+/* GitHub y videos */
+.repo h3{font-size:clamp(25px,2.2vw,31px)}.repo h3 a{text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}.repo h3 a:hover{text-decoration-color:currentColor}
+.repo .dice{margin-top:12px}
+.video .ver{position:relative;display:block;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:linear-gradient(var(--n2),var(--n4))}
+.video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.video .ver svg{position:absolute;left:50%;top:50%;width:60px;transform:translate(-50%,-50%)}
+.video circle{fill:#fff}.video path{fill:#14256c}.video .ver:hover circle{fill:var(--sol)}
+.video .ver span{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font-size:14px;line-height:1;padding:5px 7px;border-radius:3px}
+.video h3{font-size:23px;line-height:1.2;margin-top:16px;overflow-wrap:anywhere}
+.video .canal{color:var(--ac);margin-top:8px}.video .por{color:var(--soft);margin-top:8px}
+.dia .tres{row-gap:48px}
+.canales{list-style:none;display:flex;flex-wrap:wrap;gap:10px}.canales a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;text-decoration:none}.canales a:hover{border-color:currentColor}
 
 /* Portadas anteriores */
 .tapas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
