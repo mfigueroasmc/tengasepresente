@@ -65,3 +65,9 @@ git add -A && git commit -m "Edición AAAA-MM-DD" && git push
 
 El programa se detiene si a una publicación le falta un dato obligatorio o si una noticia no tiene fuente.
 Conviene revisar `index.html` en el navegador antes de subir.
+
+## Revisar antes de publicar
+
+`node herramientas/vista.mjs ../vista` arma una copia navegable para revisar en privado.
+`python3 herramientas/imagen.py AAAA-MM-DD` crea la imagen que se ve al compartir; después hay que volver a construir.
+Ninguna edición se sube a `main` sin el visto bueno de Leugim.
