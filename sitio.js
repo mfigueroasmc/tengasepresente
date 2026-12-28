@@ -1,7 +1,7 @@
 // Comportamiento de las páginas. Todo se puede leer sin JavaScript.
 const QUIETO=matchMedia('(prefers-reduced-motion:reduce)');let vigia;
-// Los objetos de la portada se separan al bajar, cada uno a su ritmo.
-{let p=0;const al=()=>{p=0;document.documentElement.classList.toggle('baja',scrollY>6);const f=document.querySelector('.flota');if(f&&!QUIETO.matches&&scrollY<1200)f.style.setProperty('--s',scrollY+'px')};addEventListener('scroll',()=>{if(!p)p=requestAnimationFrame(al)},{passive:true})}
+// La cabecera muestra su línea al bajar.
+{let p=0;const al=()=>{p=0;document.documentElement.classList.toggle('baja',scrollY>6);};addEventListener('scroll',()=>{if(!p)p=requestAnimationFrame(al)},{passive:true})}
 addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.ilu').forEach(i=>i.style.viewTransitionName='')});
 function iniciar(){
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
