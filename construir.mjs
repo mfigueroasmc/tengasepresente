@@ -1,3 +1,4 @@
+import{createHash}from'node:crypto';
 // Genera el sitio a partir de contenido/*.md. Uso: node construir.mjs [carpeta de salida]
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,copyFileSync,existsSync,rmSync} from 'node:fs';
 import {join,dirname} from 'node:path';
@@ -88,6 +89,8 @@ const novedad=n=>`<article class="nov"><p class="tema">${esc(n.tema)}</p>${n.tex
 const de=(s,f)=>posts.filter(p=>p.seccion===s&&(!f||p.fecha===f));
 const escribe=(r,t)=>{const f=join(SAL,r);mkdirSync(dirname(f),{recursive:true});writeFileSync(f,t)};
 
+// Versión según el contenido, para que nadie vea estilos antiguos guardados en su navegador.
+const VER=f=>createHash('sha256').update(readFileSync(f)).digest('hex').slice(0,8);
 function pagina({ruta,titulo,desc,fecha=hoy,arriba='',cuerpo,actual,tipo='website'}){
   const R='../'.repeat(ruta.split('/').length-1)||'./',img=existsSync(`img/${fecha}.png`)?`img/${fecha}.png`:'';
   const nav=[...Object.entries(SEC).flatMap(([k,v])=>k==='noticias'?[[k+'/',v,k],...EXTRA]:[[k+'/',v,k]]),['archivo/','Buscar','archivo']].map(([u,t,k])=>`<a href="${R}${u}"${k===actual?' aria-current="page"':''}>${t}</a>`).join('');
@@ -110,7 +113,7 @@ function pagina({ruta,titulo,desc,fecha=hoy,arriba='',cuerpo,actual,tipo='websit
 <link rel="alternate" type="application/rss+xml" title="Téngase presente" href="${R}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Schibsted+Grotesk:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${R}estilo.css">
+<link rel="stylesheet" href="${R}estilo.css?v=${VER('estilo.css')}">
 </head>
 <body>
 ${arriba.replace('<!--cab-->',cab)}
@@ -122,7 +125,7 @@ ${cuerpo}
 <ul>${Object.entries(SEC).map(([k,v])=>`<li><a href="${R}${k}/">${v}</a></li>${k==='noticias'?EXTRA.map(([u,t])=>`<li><a href="${R}${u}">${t}</a></li>`).join(''):''}`).join('')}</ul>
 <ul><li><a href="${R}archivo/">Archivo y buscador</a></li><li><a href="${R}acerca/">Quién escribe y cómo</a></li><li><a href="${R}feed.xml">Suscripción RSS</a></li><li><a href="https://twitter.com/Leugimfigueroa">@Leugimfigueroa</a></li></ul>
 </div></footer>
-<script src="${R}sitio.js"></script>
+<script src="${R}sitio.js?v=${VER('sitio.js')}"></script>
 </body>
 </html>
 `);
