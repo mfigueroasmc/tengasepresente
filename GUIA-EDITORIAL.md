@@ -56,6 +56,25 @@ Campos según la sección:
 - cursos: `quien`, `duracion`, `inicio`, `costo`, `enlace`.
 - recomendaciones: `costo`, `sirve`, `enlace`.
 
+## Novedades IA
+
+Un archivo por día: `contenido/novedades/AAAA-MM-DD.md`, con 4 a 6 publicaciones de X. Las tres primeras salen en la portada.
+
+```
+## Nombre | @cuenta | https://x.com/cuenta/status/123
+tema: Privacidad
+
+Qué dice la publicación, resumido en español y atribuido a su autor.
+
+Por qué importa o qué falta saber.
+```
+
+- Se resume con palabras propias; no se traduce el texto completo. Citas de menos de 15 palabras.
+- Solo cuentas públicas. Nunca publicaciones protegidas, chistes, vida privada ni peleas.
+- Una opinión se presenta como opinión. Si afirma un hecho delicado, se dice que no está comprobado.
+- Quien trabaja en una empresa de IA se identifica como tal. Se incluyen también críticas a Anthropic.
+- Los integrantes de la lista privada de X no se publican ni se guardan en este repositorio.
+
 ## Publicar
 
 ```

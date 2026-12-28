@@ -85,6 +85,15 @@ button:hover,.boton:hover{background:color-mix(in srgb,currentColor 9%,transpare
 .dos .item .pres{color:var(--ink);margin-top:18px}
 mark{background:linear-gradient(transparent 58%,light-dark(color-mix(in srgb,var(--sol) 34%,transparent),color-mix(in srgb,var(--sol) 46%,transparent)) 58%);color:inherit;padding-inline:.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
+/* Novedades IA */
+.muro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,76px)}
+.nov{border-top:1px solid var(--ink);padding:18px 0 34px}
+.nov .tema{color:var(--ac);margin-bottom:10px}
+.nov .serif{font-size:clamp(22px,2vw,27px);line-height:1.24;letter-spacing:-.006em;text-wrap:pretty}
+.nov .por{color:var(--soft);margin-top:12px}
+.nov .quien{margin-top:16px}
+.dia+.dia{margin-top:52px}.dia h2{font-size:32px;margin-bottom:24px}
+
 /* Portadas anteriores */
 .tapas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
 .tapa{text-decoration:none;display:block}
@@ -131,7 +140,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax
 footer .marca{font:400 32px/1.1 Newsreader,Georgia,serif;margin-bottom:12px}
 footer p{max-width:44ch}footer ul{list-style:none}footer li a{display:inline-flex;min-height:36px;align-items:center;text-decoration:none}footer li a:hover{text-decoration:underline}
 
-@media(max-width:900px){.tres,.dos,.hacer .g,footer .in{grid-template-columns:minmax(0,1fr)}.cuerpo{grid-template-columns:minmax(0,1fr)}.curso a{grid-template-columns:minmax(0,1fr) auto}.curso a>:first-child{grid-column:1/-1}}
+@media(max-width:900px){.muro,.tres,.dos,.hacer .g,footer .in{grid-template-columns:minmax(0,1fr)}.cuerpo{grid-template-columns:minmax(0,1fr)}.curso a{grid-template-columns:minmax(0,1fr) auto}.curso a>:first-child{grid-column:1/-1}}
 @media(max-width:560px){.port .txt{padding-bottom:calc(var(--alto)*1.02)}.cab nav{gap:0 18px}.curso a{grid-template-columns:minmax(0,1fr)}.fila{grid-template-columns:minmax(0,1fr)}.prosa{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.cab nav,footer,.sigue,button{display:none}}
