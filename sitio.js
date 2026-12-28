@@ -31,6 +31,24 @@ function iniciar(){
       $('.edis').hidden=!!(p.length||sec);$('#qn').textContent=!p.length&&!sec?'':n?cuenta(n):'Nada con esas palabras. Prueba con una más corta.'};
     q.value=par.get('q')||'';q.oninput=ver;$$('button',g).forEach(x=>x.onclick=()=>{sec=x.dataset.s;elige(g,x);ver()});ver();
   }
+  // Estante de lecturas: un libro sale del estante, gira y se abre.
+  const rep=$('.repisa');
+  if(rep){
+    const D=JSON.parse($('#l-datos').textContent),L=$$('.libro',rep),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,ul=$('ul',rep);let sel=null;
+    const vis=()=>L.filter(l=>!l.hidden),ancho=l=>parseFloat(l.style.getPropertyValue('--g'));
+    // Calcula dónde quedará el libro al terminar la animación, para llevar el estante hasta ahí.
+    const centra=()=>{const W=parseFloat(getComputedStyle($('.frente',sel)).width),a=sel.classList.contains('abierto')?W*2+24:W+34;let x=parseFloat(getComputedStyle(ul).paddingLeft);for(const l of vis()){if(l===sel)break;x+=ancho(l)+3}rep.scrollTo({left:x+a/2-rep.clientWidth/2,behavior:quieto?'auto':'smooth'})};
+    const abrir=o=>{sel.classList.toggle('abierto',o);$('.pagina',sel).inert=!o;$('#l-abre').textContent=o?'Cerrar el libro':'Abrir el libro';centra();if(o)rep.scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'})};
+    const elegir=l=>{if(sel&&sel!==l){sel.classList.remove('sal','abierto');$('.pagina',sel).inert=true}sel=l;l.classList.add('sal');const d=D[l.dataset.n];$('#l-meta').textContent=d.meta;$('#l-tit').textContent=d.titulo;$('#l-aut').textContent=d.autor;$('#l-txt').textContent=d.texto;$('#l-ir').href=d.url;abrir(false)};
+    const paso=n=>{const v=vis();elegir(v[(v.indexOf(sel)+n+v.length)%v.length])};
+    const entra=()=>{vis().forEach((l,i)=>l.style.setProperty('--i',Math.min(i,22)));rep.classList.remove('entra');void rep.offsetWidth;rep.classList.add('entra');setTimeout(()=>rep.classList.remove('entra'),1300)};
+    L.forEach(l=>{$('.lomo',l).onclick=()=>elegir(l);$('.frente',l).onclick=()=>sel===l&&abrir(!l.classList.contains('abierto'))});
+    $('#l-ant').onclick=()=>paso(-1);$('#l-sig').onclick=()=>paso(1);$('#l-abre').onclick=()=>abrir(!sel.classList.contains('abierto'));
+    $('.estante').onkeydown=e=>{if(e.target.closest('.filtro'))return;if(e.key==='ArrowRight'){e.preventDefault();paso(1)}if(e.key==='ArrowLeft'){e.preventDefault();paso(-1)}if(e.key==='Escape')abrir(false)};
+    const g=$('.estante .filtro');$$('button',g).forEach(b=>b.onclick=()=>{elige(g,b);L.forEach(l=>l.hidden=!!b.dataset.k&&l.dataset.k!==b.dataset.k);entra();const v=vis();elegir(b.dataset.k?v[Math.floor(v.length/2)]:v[0])});
+    let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>sel?.isConnected&&centra(),200)});
+    elegir(L[Math.min(6,L.length-1)]);entra();
+  }
   // Leyes por país
   if($('.ley.larga')){const g=$('.filtro');$$('button',g).forEach(x=>x.onclick=()=>{elige(g,x);$$('.ley.larga').forEach(l=>l.hidden=!!x.dataset.p&&l.dataset.p!==x.dataset.p)})}
 }

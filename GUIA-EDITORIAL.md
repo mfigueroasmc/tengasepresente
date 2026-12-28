@@ -102,6 +102,15 @@ Por qué importa o qué falta saber.
 - `contenido/glosario.md`: `- Palabra | qué es | en la práctica`. Si una noticia usa un término que un lector nuevo no conoce y falta aquí, proponerlo.
 - `contenido/seguir.md`: `- Nombre | enlace | dato | qué aporta`. La lista la aprueba Leugim. Descripciones neutras, de personas públicas y por su trabajo público. Actualizar cifras y la línea `revisado` una vez al mes.
 
+## Lecturas
+
+`contenido/lecturas.md` llena el estante en 3D. Un tema por título: `# Tema | ilustración`. Una línea por obra:
+`- Título | autor | enlace | tipo | idioma | nivel | qué aporta`.
+
+- El enlace va siempre al sitio del autor, la editorial o la universidad, nunca a una copia. Comprobar que se pueda leer gratis.
+- Las portadas las dibuja el sitio: nunca copiar la portada original ni párrafos de la obra.
+- Títulos en su idioma original y descripción propia, breve. Preferir obras en español cuando existan.
+
 ## Qué nos hace distintos
 
 - Chile primero: leyes, sector público, pymes, cursos y voces locales.
