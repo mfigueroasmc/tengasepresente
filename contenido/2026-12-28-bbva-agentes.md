@@ -2,6 +2,7 @@
 titulo: Si tu agente de IA se equivoca con tu cuenta, BBVA dice que respondes tú
 bajada: El banco cambiará sus contratos en España desde febrero. Es una señal de lo que otros bancos podrían pedir.
 seccion: noticias
+tema: pago
 fecha: 2026-12-28
 orden: 3
 presente: No le entregues tus claves bancarias a un agente. Que compare y prepare, y que el pago lo hagas tú.

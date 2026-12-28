@@ -46,6 +46,7 @@ bajada: Por qué importa, en una frase.
 seccion: noticias
 fecha: 2026-12-28
 orden: 1
+tema: ley
 presente: La idea para recordar.
 fuentes:
 - Nombre de la fuente | https://ejemplo.com/nota
@@ -53,6 +54,8 @@ fuentes:
 Texto. Se puede usar ## para subtítulos, listas con - o 1., enlaces, `código`
 y bloques entre tres comillas invertidas para textos que el lector copia.
 ```
+
+`tema` elige la ilustración: ley, seguridad, pago, modelos, documento, verificar, agente, aprender, chip, datos o voz. Entre las noticias de un día conviene no repetirlo. Las noticias con `tema: ley` aparecen también en Legislación.
 
 Campos según la sección:
 
@@ -62,7 +65,7 @@ Campos según la sección:
 
 ## Novedades IA
 
-Un archivo por día: `contenido/novedades/AAAA-MM-DD.md`, con 4 a 8 publicaciones de X. Las tres primeras salen en la portada.
+Un archivo por día: `contenido/novedades/AAAA-MM-DD.md`, con 4 a 8 publicaciones de X. Las cuatro primeras salen en la portada.
 
 ```
 ## Nombre | @cuenta | https://x.com/cuenta/status/123
@@ -80,6 +83,15 @@ Por qué importa o qué falta saber.
 - Una opinión se presenta como opinión. Si afirma un hecho delicado, se dice que no está comprobado.
 - Quien trabaja en una empresa de IA se identifica como tal. Se incluyen también críticas a Anthropic.
 - Los integrantes de la lista privada de X no se publican ni se guardan en este repositorio.
+
+## Legislación
+
+`contenido/legislacion/leyes.md` tiene una ficha por ley y, al final, las fechas que vienen. Las cuatro primeras fichas y las cuatro fechas más próximas salen en la portada; las fechas vencidas desaparecen solas.
+
+- `etapas` va separada por ` / ` y `etapa` es el número de la actual. Debajo, dos párrafos: en qué está y qué cambia para el lector.
+- Solo se mueve una etapa con una fuente oficial o dos medios. Actualizar siempre la línea `revisada`, y solo si de verdad se revisó.
+- Una fecha legal se comprueba en BCN, el Diario Oficial o el sitio del Congreso: muchas páginas quedan desactualizadas.
+- No es asesoría legal ni toma partido.
 
 ## GitHub
 
@@ -102,7 +114,7 @@ Límites, riesgos o para quién no es.
 
 ## Videos
 
-`contenido/videos/AAAA-MM-DD.md`, de 1 a 3 videos nuevos de `contenido/videos/canales.md`. Los tres primeros salen en la portada.
+`contenido/videos/AAAA-MM-DD.md`, de 1 a 3 videos nuevos de `contenido/videos/canales.md`.
 
 ```
 ## Título original | Canal | identificador | AAAA-MM-DD | mm:ss
@@ -127,6 +139,6 @@ Conviene revisar `index.html` en el navegador antes de subir.
 
 ## Revisar antes de publicar
 
-`node herramientas/vista.mjs ../vista` arma una copia navegable para revisar en privado.
-`python3 herramientas/imagen.py AAAA-MM-DD` crea la imagen que se ve al compartir; después hay que volver a construir.
+`node taller/vista.mjs ../vista` arma una copia navegable para revisar en privado.
+`python3 taller/imagen.py AAAA-MM-DD` crea la imagen que se ve al compartir; después hay que volver a construir.
 Ninguna edición se sube a `main` sin el visto bueno de Leugim.

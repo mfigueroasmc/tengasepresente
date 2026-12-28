@@ -2,6 +2,7 @@
 titulo: Elementos de IA
 bajada: La mejor puerta de entrada para entender qué hay detrás, sin matemáticas difíciles.
 seccion: cursos
+tema: aprender
 fecha: 2026-12-28
 orden: 2
 quien: Universidad de Helsinki

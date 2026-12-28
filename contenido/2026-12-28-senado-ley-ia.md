@@ -2,6 +2,7 @@
 titulo: El Senado aprobó la idea de regular la IA, pero Chile todavía no tiene ley
 bajada: La votación abre la discusión de fondo. El plazo para proponer cambios vence el 8 de enero.
 seccion: noticias
+tema: ley
 fecha: 2026-12-28
 orden: 1
 presente: Aún no hay ley de IA en Chile. Hasta el 8 de enero, los senadores pueden proponer cambios al texto.

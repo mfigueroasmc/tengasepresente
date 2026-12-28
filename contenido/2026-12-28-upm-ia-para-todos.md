@@ -2,6 +2,7 @@
 titulo: Inteligencia Artificial para Todos
 bajada: Doce temas, desde qué es un modelo hasta agentes y ética, con clases en español.
 seccion: cursos
+tema: aprender
 fecha: 2026-12-28
 orden: 3
 quien: Universidad Politécnica de Madrid

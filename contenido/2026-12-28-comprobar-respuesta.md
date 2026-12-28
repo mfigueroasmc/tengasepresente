@@ -2,6 +2,7 @@
 titulo: Comprueba una respuesta de IA en cinco minutos
 bajada: Cinco pasos para separar lo que puedes usar de lo que hay que confirmar.
 seccion: instructivos
+tema: verificar
 fecha: 2026-12-28
 orden: 1
 tiempo: 5 minutos

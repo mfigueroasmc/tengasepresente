@@ -2,6 +2,7 @@
 titulo: Gemini Notebook, para conversar con tus propios documentos
 bajada: Antes se llamaba NotebookLM. Responde a partir de lo que subes y muestra de dónde lo sacó.
 seccion: recomendaciones
+tema: documento
 fecha: 2026-12-28
 orden: 1
 costo: Gratis, con límites de uso

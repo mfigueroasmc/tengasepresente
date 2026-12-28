@@ -2,6 +2,7 @@
 titulo: Miles de complementos falsos para agentes de IA intentan robar contraseñas
 bajada: Llegaron a los primeros lugares de un directorio popular. Bastaba con que el agente siguiera las instrucciones.
 seccion: noticias
+tema: seguridad
 fecha: 2026-12-28
 orden: 2
 presente: Un complemento popular no es un complemento seguro. Lee sus instrucciones antes de que las lea tu agente.

@@ -2,6 +2,7 @@
 titulo: Convierte los apuntes de una reunión en tareas con responsable
 bajada: Un texto listo para copiar que ordena acuerdos, plazos y dudas pendientes.
 seccion: instructivos
+tema: documento
 fecha: 2026-12-28
 orden: 2
 tiempo: 10 minutos

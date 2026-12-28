@@ -1,7 +1,8 @@
 import{createHash}from'node:crypto';
 // Genera el sitio a partir de contenido/*.md. Uso: node construir.mjs [carpeta de salida]
-import {readFileSync,writeFileSync,mkdirSync,readdirSync,copyFileSync,existsSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,readdirSync,copyFileSync,existsSync,rmSync,cpSync} from 'node:fs';
 import {join,dirname} from 'node:path';
+import {ilustra,TEMAS} from './ilustra.mjs';
 const SAL=process.argv[2]||'.',URL_='https://www.tengasepresente.com';
 const SEC={noticias:'Noticias',instructivos:'Instructivos',cursos:'Cursos',recomendaciones:'Recomendaciones'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -18,6 +19,8 @@ function leer(f){
   if(!SEC[p.seccion])throw Error(`${f}: sección desconocida "${p.seccion}"`);
   if(p.seccion==='noticias'&&!p.fuentes.length)throw Error(`${f}: una noticia necesita al menos una fuente`);
   for(const [n,u]of p.fuentes)if(!/^https:\/\//.test(u))throw Error(`${f}: la fuente "${n}" no tiene enlace https`);
+  p.tema=p.tema||{noticias:'modelos',instructivos:'documento',cursos:'aprender',recomendaciones:'chip'}[p.seccion];
+  if(!TEMAS.includes(p.tema))throw Error(`${f}: tema desconocido "${p.tema}". Usa uno de: ${TEMAS.join(', ')}`);
   p.slug=f.replace(/^\d{4}-\d\d-\d\d-/,'').replace(/\.md$/,'');p.ruta=`${p.seccion}/${p.slug}/`;p.orden=+(p.orden||9);p.cuerpo=cuerpo.trim();
   return p;
 }
@@ -38,23 +41,8 @@ function md(t){
   });
   return sal.join('\n');
 }
-const dia=f=>new Date(f+'T12:00:00Z').getUTCDay();
 const larga=f=>{const s=new Date(f+'T12:00:00Z').toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});return s[0].toUpperCase()+s.slice(1)};
 const corta=f=>new Date(f+'T12:00:00Z').toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-
-// La portada: una cordillera y un mar distintos para cada fecha.
-function arte(f){
-  let s=[...f].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),16777619)>>>0,2166136261);
-  const az=()=>((s=Math.imul(s^s>>>15,2246822507)>>>0,s=Math.imul(s^s>>>13,3266489909)>>>0,s^=s>>>16,s>>>0)/4294967296);
-  const W=1600,H=560,r=x=>Math.round(x*10)/10;
-  const cresta=(base,alto,n,dur)=>{const q=[];for(let i=0;i<=n;i++)q.push([i*W/n+(i&&i<n?(az()-.5)*W/n*.5:0),base-alto*(i%2?.45+az()*.55:az()*.42)]);
-    let d=`M0 ${r(q[0][1])}`;for(let i=1;i<q.length;i++){const[a,b]=q[i-1],[c,e]=q[i],k=(c-a)*dur;d+=`C${r(a+k)} ${r(b)} ${r(c-k)} ${r(e)} ${r(c)} ${r(e)}`}return d};
-  const sx=r(W*(.6+az()*.24)),sy=r(120+az()*46),R=r(74+az()*24),mar=440,id='a'+f.replace(/-/g,'');
-  const capas=[cresta(300,170,7,.3),cresta(352,150,9,.36),cresta(410,120,8,.44)];
-  const brillo=Array.from({length:7},(_,i)=>{const w=R*(1.9-i*.13)*(.55+az()*.6),x=sx-w/2+(az()-.5)*34;return`<rect x="${r(x)}" y="${mar+10+i*15}" width="${r(w)}" height="${r(4.6-i*.25)}" rx="2.3"/>`}).join('');
-  const orilla=cresta(548,46,5,.45);
-  return `<svg class="arte" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>${[1,2,3].map(i=>`<linearGradient id="${id}${i}" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--n${i})"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--n${i}) ${[45,62,84][i-1]}%,var(--cielo2))"/></linearGradient>`).join('')}<linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--n2)"/><stop offset="1" style="stop-color:var(--n4)"/></linearGradient></defs><circle cx="${sx}" cy="${sy}" r="${r(R*1.75)}" style="fill:var(--astro);opacity:.13"/><circle cx="${sx}" cy="${sy}" r="${R}" style="fill:var(--astro)"/>${capas.map((d,i)=>`<path d="${d}V${H}H0z" fill="url(#${id}${i+1})"/>`).join('')}<path d="M0 ${mar}H${W}V${H}H0z" fill="url(#${id}m)"/><g style="fill:var(--astro);opacity:.6">${brillo}</g><path d="${orilla}V${H}H0z" style="fill:var(--n4)"/></svg>`;
-}
 
 const posts=readdirSync('contenido').filter(f=>/^\d{4}-\d\d-\d\d-.+\.md$/.test(f)).map(leer).sort((a,b)=>b.fecha.localeCompare(a.fecha)||a.orden-b.orden);
 if(!posts.length)throw Error('No hay publicaciones en contenido/');
@@ -84,118 +72,177 @@ const vids=diario('contenido/videos',([titulo,canal,id,fecha,dura],t,donde)=>{if
 const canales=existsSync('contenido/videos/canales.md')?readFileSync('contenido/videos/canales.md','utf8').trim().split('\n').map(l=>l.split(' | ').map(x=>x.trim())):[];
 const repo=g=>`<article class="nov repo"><p class="tema">${esc(g.dato)}</p><h3><a href="${esc(g.url)}">${esc(g.nombre)}</a></h3>${g.texto.map((x,i)=>`<p class="${i?'por':'dice'}">${linea(x)}</p>`).join('')}</article>`;
 const video=v=>`<article class="video"><a class="ver" href="https://www.youtube.com/watch?v=${v.id}" data-v="${v.id}" aria-label="Ver: ${esc(v.titulo)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="270"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20l20 12-20 12z"/></svg><span>${v.dura}</span></a><h3 lang="${/^En inglés/.test(v.texto[0])?'en':'es'}">${esc(v.titulo)}</h3><p class="canal">${esc(v.canal)}, ${corta(v.fecha)}</p>${v.texto.map(x=>`<p class="por">${linea(x)}</p>`).join('')}</article>`;
-const EXTRA=[['novedades/','Novedades IA','novedades'],['github/','GitHub','github'],['videos/','Videos','videos']];
-const novedad=n=>`<article class="nov"><p class="tema">${esc(n.tema)}</p>${n.texto.map((x,i)=>i?`<p class="por">${linea(x)}</p>`:`<p class="serif">${linea(x)}</p>`).join('')}<p class="quien">${esc(n.quien)} <span class="sutil">${esc(n.cuenta)}, ${fx(n.url)}</span><br><a href="${esc(n.url)}">Ver la publicación en X</a>${n.fn?`<br>Contrastado con <a href="${esc(n.fu)}">${esc(n.fn)}</a>`:''}</p></article>`;
+const novedad=n=>`<article class="nov"><p class="tema">${esc(n.tema)}</p>${n.texto.map((x,i)=>i?`<p class="por">${linea(x)}</p>`:`<p class="dice">${linea(x)}</p>`).join('')}<p class="quien">${esc(n.quien)} <span class="sutil">${esc(n.cuenta)}, ${fx(n.url)}</span><br><a href="${esc(n.url)}">Ver la publicación en X</a>${n.fn?`<br>Contrastado con <a href="${esc(n.fu)}">${esc(n.fn)}</a>`:''}</p></article>`;
 const de=(s,f)=>posts.filter(p=>p.seccion===s&&(!f||p.fecha===f));
 const escribe=(r,t)=>{const f=join(SAL,r);mkdirSync(dirname(f),{recursive:true});writeFileSync(f,t)};
 
+
+// Legislación: en qué etapa va cada ley y qué fechas vienen.
+const FL='contenido/legislacion/leyes.md',leyes=[],hitos=[];let leyDia='';
+if(existsSync(FL)){
+  const [cab,fech='']=readFileSync(FL,'utf8').replace(/\r/g,'').split(/^# Fechas\n/m);
+  leyDia=cab.match(/^revisada: (\d{4}-\d\d-\d\d)$/m)?.[1]||(()=>{throw Error('leyes.md: falta la línea "revisada: AAAA-MM-DD"')})();
+  for(const b of cab.split(/^## /m).slice(1)){
+    const [c,...r]=b.split('\n'),[nombre,pais,estado]=c.split(' | ').map(x=>x.trim()),t=r.join('\n').trim().split(/\n\s*\n/),et=t[0].match(/^etapas: (.+)$/m)?.[1].split(' / ').map(x=>x.trim()),n=+(t[0].match(/^etapa: (\d+)$/m)?.[1]||0),fu=[...t[0].matchAll(/^fuente: (.+) \| (https:\/\/\S+)$/gm)].map(m=>[m[1],m[2]]);
+    if(!pais||!estado||!et||n<1||n>et.length||!fu.length||t.length<3)throw Error(`leyes.md: a "${nombre}" le falta país, estado, etapas, etapa, fuente o los dos párrafos`);
+    leyes.push({nombre,pais,estado,et,n,fu,texto:t.slice(1)});
+  }
+  for(const l of fech.split('\n'))if(l.startsWith('- ')){const [f,pais,que]=l.slice(2).split(' | ').map(x=>x.trim());if(!/^\d{4}-\d\d(-\d\d)?$/.test(f)||!que)throw Error('leyes.md: revisa la fecha "'+l+'"');hitos.push({f,pais,que})}
+}
+const proximos=f=>hitos.filter(h=>(h.f.length>7?h.f:h.f+'-31')>=f).sort((a,b)=>a.f.localeCompare(b.f));
+const cuando=f=>f.length>7?corta(f):(x=>x[0].toUpperCase()+x.slice(1))(new Date(f+'-15T12:00:00Z').toLocaleDateString('es-CL',{month:'long',year:'numeric',timeZone:'UTC'}));
+const avance=l=>`<ol class="avance" aria-label="Etapas">${l.et.map((e,i)=>`<li class="${i+1<l.n?'hecho':i+1===l.n?'ahora':''}"${i+1===l.n?' aria-current="step"':''}><span>${esc(e)}</span></li>`).join('')}</ol>`;
+const fechasClave=n=>`<ul class="hitos">${proximos(hoy).slice(0,n).map(h=>`<li><time datetime="${h.f}">${cuando(h.f)}</time><p>${esc(h.que)}</p><span>${esc(h.pais)}</span></li>`).join('')}</ul>`;
+
+// Menú: seis entradas; las secciones antiguas conservan su dirección.
+const MENU=[['noticias/','Noticias',['noticias']],['novedades/','Novedades IA',['novedades']],['legislacion/','Legislación',['legislacion']],['aprender/','Aprender',['aprender','instructivos','cursos','empezar']],['herramientas/','Herramientas',['herramientas','recomendaciones','github']],['videos/','Videos',['videos']]];
+const SUB={aprender:[['aprender/','Resumen'],['empezar/','Empezar desde cero'],['instructivos/','Instructivos'],['cursos/','Cursos']],herramientas:[['herramientas/','Resumen'],['recomendaciones/','Recomendadas'],['github/','GitHub']]};
+const LUPA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
+const MARCA='<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b2fcb"/><path d="M8 9h16v5h-5.4v11h-5.2V14H8z" fill="#fff"/><circle cx="24.2" cy="22.6" r="3.1" fill="#f7b52c"/></svg>';
+
 // Versión según el contenido, para que nadie vea estilos antiguos guardados en su navegador.
 const VER=f=>createHash('sha256').update(readFileSync(f)).digest('hex').slice(0,8);
-function pagina({ruta,titulo,desc,fecha=hoy,arriba='',cuerpo,actual,tipo='website'}){
+function pagina({ruta,titulo,desc,fecha=hoy,cuerpo,actual,tipo='website'}){
   const R='../'.repeat(ruta.split('/').length-1)||'./',img=existsSync(`img/${fecha}.png`)?`img/${fecha}.png`:'';
-  const nav=[...Object.entries(SEC).flatMap(([k,v])=>k==='noticias'?[[k+'/',v,k],...EXTRA]:[[k+'/',v,k]]),['archivo/','Buscar','archivo']].map(([u,t,k])=>`<a href="${R}${u}"${k===actual?' aria-current="page"':''}>${t}</a>`).join('');
-  const cab=`<header class="in cab"><a class="marca" href="${R}">Téngase presente</a><nav aria-label="Secciones">${nav}</nav></header>`;
+  const nav=MENU.map(([u,t,k])=>`<a href="${R}${u}"${k.includes(actual)?' aria-current="page"':''}>${t}</a>`).join('');
   escribe(ruta+'index.html',`<!DOCTYPE html>
-<html lang="es-CL" class="d${dia(fecha)}">
+<html lang="es-CL">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
+<meta name="theme-color" content="#1b2fcb">
 <link rel="canonical" href="${URL_}/${ruta}">
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="${tipo}">
+<meta property="og:locale" content="es_CL">
 <meta property="og:url" content="${URL_}/${ruta}">${img?`
 <meta property="og:image" content="${URL_}/${img}">
 <meta name="twitter:card" content="summary_large_image">`:''}
 <link rel="icon" href="${R}icono.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Téngase presente" href="${R}feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Schibsted+Grotesk:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" href="${R}fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${R}estilo.css?v=${VER('estilo.css')}">
 </head>
 <body>
-${arriba.replace('<!--cab-->',cab)}
-<main>
+<a class="salta" href="#contenido">Ir al contenido</a>
+<header class="cab"><div class="in"><a class="marca" href="${R}">${MARCA}Téngase presente</a>
+<nav id="menu" popover aria-label="Principal">${nav}</nav>
+<a class="lupa" href="${R}archivo/"${actual==='archivo'?' aria-current="page"':''}>${LUPA}<span>Buscar</span></a>
+<button type="button" class="abre" popovertarget="menu">Menú</button></div></header>
+<main id="contenido">
 ${cuerpo}
 </main>
 <footer><div class="in">
-<div><p class="marca">Téngase presente</p><p>Inteligencia artificial y tecnología, explicadas cada día para usarlas mejor. Desde Concepción, Chile.</p></div>
-<ul>${Object.entries(SEC).map(([k,v])=>`<li><a href="${R}${k}/">${v}</a></li>${k==='noticias'?EXTRA.map(([u,t])=>`<li><a href="${R}${u}">${t}</a></li>`).join(''):''}`).join('')}</ul>
-<ul><li><a href="${R}archivo/">Archivo y buscador</a></li><li><a href="${R}acerca/">Quién escribe y cómo</a></li><li><a href="${R}feed.xml">Suscripción RSS</a></li><li><a href="https://twitter.com/Leugimfigueroa">@Leugimfigueroa</a></li></ul>
+<div class="quien"><a class="marca" href="${R}">${MARCA}Téngase presente</a><p>Inteligencia artificial y tecnología, explicadas cada día para usarlas mejor. Lo dirige Leugim Figueroa desde Concepción, Chile.</p></div>
+<div><h2>Al día</h2><ul><li><a href="${R}noticias/">Noticias</a></li><li><a href="${R}novedades/">Novedades IA</a></li><li><a href="${R}legislacion/">Legislación</a></li><li><a href="${R}videos/">Videos</a></li></ul></div>
+<div><h2>Aprender y usar</h2><ul><li><a href="${R}empezar/">Empezar desde cero</a></li><li><a href="${R}instructivos/">Instructivos</a></li><li><a href="${R}cursos/">Cursos</a></li><li><a href="${R}recomendaciones/">Herramientas recomendadas</a></li><li><a href="${R}github/">GitHub</a></li></ul></div>
+<div><h2>El sitio</h2><ul><li><a href="${R}acerca/">Quién escribe y cómo</a></li><li><a href="${R}archivo/">Buscador y archivo</a></li><li><a href="${R}feed.xml">Suscripción RSS</a></li><li><a href="https://twitter.com/Leugimfigueroa">@Leugimfigueroa</a></li></ul></div>
 </div></footer>
 <script src="${R}sitio.js?v=${VER('sitio.js')}"></script>
 </body>
 </html>
 `);
 }
-const item=(p,R,x='')=>`<article class="item"><a href="${R}${p.ruta}"><h3>${esc(p.titulo)}</h3><p>${esc(p.bajada)}</p>${x}</a></article>`;
+// Piezas que se repiten
+const ilu=(p,c)=>ilustra(p.tema,p.ruta,c);
+const nota=(p,R,c='')=>`<article class="nota ${c}"><a href="${R}${p.ruta}">${ilu(p)}<div><h3>${esc(p.titulo)}</h3><p>${esc(p.bajada)}</p>${p.tiempo||p.costo?`<span class="meta">${esc(p.tiempo||p.costo)}</span>`:''}</div></a></article>`;
 const curso=(p,R)=>`<article class="curso"><a href="${R}${p.ruta}"><div><h3>${esc(p.titulo)}</h3><span class="q">${esc(p.quien)}</span></div><span>${esc(p.duracion)}</span><span>${esc(p.inicio)}</span><span class="costo">${esc(p.costo)}</span></a></article>`;
-const tapa=(f,R)=>`<a class="tapa d${dia(f)}" href="${R}ediciones/${f}/"><span class="mini">${arte(f)}</span><b>${larga(f)}</b></a>`;
+const enc=(t,u,x,h='h2')=>`<div class="enc"><${h}>${t}</${h}>${u?`<a href="${u}">${x}</a>`:''}</div>`;
+const cabeza=(t,b,R='../',sub='',aqui='',x='')=>`<div class="tit"><div class="in"><h1>${t}</h1><p class="baj">${b}</p>${x}${sub?`<nav class="sub" aria-label="Dentro de esta sección">${SUB[sub].map(([u,n])=>`<a href="${R}${u}"${u===aqui+'/'?' aria-current="page"':''}>${n}</a>`).join('')}</nav>`:''}</div></div>`;
+const busca=(R,id,accion,texto,etiqueta)=>`<form class="busca" action="${R}${accion}" role="search"><input id="${id}" name="q" type="search" placeholder="${texto}" aria-label="${etiqueta}"><button class="boton lleno">Buscar</button></form>`;
+const reciente=(s,f,n)=>{const h=de(s,f),r=de(s).filter(p=>p.fecha<=f&&!h.includes(p));return[...h,...r].slice(0,n)};
+const ultimo=(l,f)=>l.find(d=>d.fecha<=f);
 
-// Portada y ediciones
-const reciente=(s,f,n)=>{const h=de(s,f);return(h.length?h:de(s).filter(p=>p.fecha<=f)).slice(0,n)};
-function edicion(f,ruta){
-  const R='../'.repeat(ruta.split('/').length-1)||'./',not=reciente('noticias',f,4),[uno,...otras]=not,ins=reciente('instructivos',f,3),cur=reciente('cursos',f,4),rec=reciente('recomendaciones',f,2),nd=nov.find(d=>d.fecha<=f),gd=git.find(d=>d.fecha<=f),vd=vids.find(d=>d.fecha<=f);
-  const minuto=[...not,...ins.slice(0,1),...rec.slice(0,1)],pasos=ins[0]?.cuerpo.match(/^\d+\. .+$/gm)?.slice(0,5)||[];
-  const flecha=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  pagina({ruta,fecha:f,titulo:ruta?`Edición del ${corta(f)}`:'Téngase presente: inteligencia artificial y tecnología, cada día',desc:'Noticias de inteligencia artificial y tecnología, instructivos, cursos y recomendaciones, cada día y en simple.',
-  arriba:`<div class="port">${arte(f)}<!--cab--><div class="in"><div class="txt"><p class="fecha">${larga(f)}</p><h1><a href="${R}${uno.ruta}">${esc(uno.titulo)}</a></h1><p class="baj">${esc(uno.bajada)}</p></div></div></div>`,
-  cuerpo:`<section class="min" aria-labelledby="m"><div class="in"><div class="t"><h2 id="m">El día en un minuto</h2><div class="ctl"><button type="button" id="ant" aria-label="Anterior">${flecha('M15 5l-7 7 7 7')}</button><button type="button" id="sig" aria-label="Siguiente">${flecha('M9 5l7 7-7 7')}</button></div></div>
-<ul class="pista" tabindex="0" aria-label="Ideas clave de la edición">${minuto.map(p=>`<li><p class="serif">${esc(p.presente)}</p><a href="${R}${p.ruta}">${esc(p.seccion==='noticias'?'Leer la noticia':p.seccion==='instructivos'?'Ver los pasos':'Ver la recomendación')}</a></li>`).join('')}</ul></div></section>
-${otras.length?`<section class="band"><div class="in"><div class="enc"><h2>Noticias</h2><a href="${R}noticias/">Todas las noticias</a></div><div class="tres">${otras.map(p=>item(p,R)).join('')}</div></div></section>`:''}
-${nd?`<section class="band reco"><div class="in"><div class="enc"><h2>Novedades IA</h2><a href="${R}novedades/">Todas las novedades</a></div><div class="tres">${nd.items.slice(0,3).map(novedad).join('')}</div></div></section>`:''}
-${ins.length?`<section class="band hacer"><div class="in"><div class="enc"><h2>Para hacer hoy</h2><a href="${R}instructivos/">Todos los instructivos</a></div><div class="g"><div class="guia"><h3>${esc(ins[0].titulo)}</h3><ol>${pasos.map(x=>`<li><span>${linea(x.replace(/^\d+\. /,'').match(/^.+?[.:](?=\s|$)/)?.[0]??x)}</span></li>`).join('')}</ol><a class="boton lleno" href="${R}${ins[0].ruta}">Abrir el instructivo</a></div><div class="otras">${ins.slice(1).map(p=>item(p,R,p.tiempo?`<span class="meta">${esc(p.tiempo)}</span>`:'')).join('')}</div></div></div></section>`:''}
-${vd?`<section class="band"><div class="in"><div class="enc"><h2>Videos</h2><a href="${R}videos/">Todos los videos</a></div><div class="tres">${vd.items.slice(0,3).map(video).join('')}</div></div></section>`:''}
-${gd?`<section class="band reco"><div class="in"><div class="enc"><h2>Código abierto en GitHub</h2><a href="${R}github/">Todos los proyectos</a></div><div class="tres">${['novedad','proyecto','proyecto'].map((t,i,a)=>gd.items.filter(g=>g.tipo===t)[a.slice(0,i).filter(x=>x===t).length]).filter(Boolean).map(repo).join('')}</div></div></section>`:''}
-${cur.length?`<section class="band reco"><div class="in"><div class="enc"><h2>Cursos que valen la pena</h2><a href="${R}cursos/">Todos los cursos</a></div>${cur.map(p=>curso(p,R)).join('')}</div></section>`:''}
-${rec.length?`<section class="band reco"><div class="in"><div class="enc"><h2>Recomendamos</h2><a href="${R}recomendaciones/">Todas las recomendaciones</a></div><div class="dos">${rec.map(p=>item(p,R,`<p class="pres"><mark>${esc(p.presente)}</mark></p>`)).join('')}</div></div></section>`:''}
-${!ruta&&fechas.length>1?`<section class="band reco"><div class="in"><div class="enc"><h2>Ediciones anteriores</h2><a href="${R}archivo/">Ir al archivo</a></div><div class="tapas">${fechas.slice(1,5).map(x=>tapa(x,R)).join('')}</div></div></section>`:''}`});
+// Lo del día: lo comparten la portada y cada edición.
+function elDia(f,R,desde){
+  const n=reciente('noticias',f,desde+3).slice(desde),nd=ultimo(nov,f);
+  return`${n.length?`<section class="band" id="hoy"><div class="in">${enc(desde?'Lo de hoy':'Noticias',R+'noticias/','Todas las noticias')}<div class="mosaico">${n.map((p,i)=>nota(p,R,i?'baja':'alta')).join('')}</div></div></section>`:''}
+${nd?`<section class="band tenue"><div class="in">${enc('Se comenta en el mundo de la IA',R+'novedades/',`Las ${nd.items.length} novedades`)}<div class="cuatro">${nd.items.slice(0,4).map(x=>`<article class="corto"><p class="tema">${esc(x.tema)}</p><p>${linea(x.texto[0])}</p><a href="${esc(x.url)}">${esc(x.quien)}, en X</a></article>`).join('')}</div></div></section>`:''}`;
 }
+function portada(){
+  const R='./',[uno]=reciente('noticias',hoy,1),ins=reciente('instructivos',hoy,3),cur=reciente('cursos',hoy,3),rec=reciente('recomendaciones',hoy,2),chile=leyes.slice(0,4);
+  const guia=[['modelos','Entender qué está pasando','Noticias con fuentes y lo que se comenta en el sector.',[['noticias/','Noticias'],['novedades/','Novedades IA']]],['ley','Saber qué reglas vienen','En qué etapa va cada ley y qué fecha debes anotar.',[['legislacion/','Legislación']]],['aprender','Aprender a usarla','Una ruta inicial, pasos cortos y cursos gratuitos.',[['empezar/','Empezar'],['instructivos/','Guías'],['cursos/','Cursos']]],['chip','Encontrar una herramienta',`Recomendaciones y ${nb} proyectos para buscar.`,[['recomendaciones/','Recomendadas'],['github/','GitHub']]],['voz','Ver y escuchar',`Videos de ${canales.length} canales en español e inglés.`,[['videos/','Videos']]]];
+  pagina({ruta:'',titulo:'Téngase presente: inteligencia artificial y tecnología, cada día',desc:'Noticias, novedades, leyes, guías y herramientas de inteligencia artificial, en español y con fuentes.',
+  cuerpo:`<section class="heroe"><div class="in"><div class="txt"><h1>La inteligencia artificial, explicada para usarla hoy</h1><p>Noticias, novedades, leyes y guías prácticas. En español, con fuentes y sin tecnicismos.</p><div class="acc"><a class="boton claro" href="#hoy">Ver lo de hoy</a><a class="boton linea" href="empezar/">Empezar desde cero</a></div></div>
+<article class="principal"><a href="${uno.ruta}">${ilu(uno)}<div><time datetime="${uno.fecha}">${larga(uno.fecha)}</time><h2>${esc(uno.titulo)}</h2><p>${esc(uno.bajada)}</p></div></a></article></div></section>
+<section class="guia" aria-labelledby="g"><div class="in"><h2 id="g">¿Qué necesitas hoy?</h2><ul>${guia.map(([t,n,d,l])=>`<li>${ilustra(t,'guia'+t)}<h3><a href="${l[0][0]}">${n}</a></h3><p>${d}</p>${l.length>1?`<span>${l.map(([u,x])=>`<a href="${u}">${x}</a>`).join('')}</span>`:''}</li>`).join('')}</ul></div></section>
+${elDia(hoy,R,1)}
+${leyes.length?`<section class="band noche"><div class="in">${enc('Leyes que debes seguir','legislacion/',`Las ${leyes.length} que seguimos`)}<div class="leyg"><div>${chile.map(l=>`<article class="ley"><p class="donde">${esc(l.pais)}<b>${esc(l.estado)}</b></p><h3><a href="legislacion/#${ancla(l.nombre)}">${esc(l.nombre)}</a></h3>${avance(l)}</article>`).join('')}</div><aside><h3>Fechas para anotar</h3>${fechasClave(4)}</aside></div></div></section>`:''}
+<section class="band"><div class="in par"><div>${enc('Aprende algo hoy','aprender/','Ir a Aprender')}${ins.map((p,i)=>nota(p,R,i?'baja':'')).join('')}</div>
+<div>${enc('Encuentra tu herramienta','herramientas/','Ir a Herramientas')}<div class="caja"><p>Busca entre ${nb} proyectos por lo que quieres hacer.</p>${busca(R,'bh','github/','Por ejemplo: reuniones','Buscar una herramienta')}</div>${rec.map(p=>nota(p,R,'baja')).join('')}<div class="enc chico"><h3>Cursos gratuitos</h3><a href="cursos/">Todos los cursos</a></div><ul class="lista">${cur.map(p=>`<li><a href="${p.ruta}">${esc(p.titulo)}</a><span>${esc(p.quien)}</span></li>`).join('')}</ul></div></div></section>
+<section class="confia"><div class="in"><h2>Puedes comprobar lo que lees</h2><ul><li>Cada noticia enlaza sus fuentes.</li><li>No hay publicidad ni enlaces pagados.</li><li>Se escribe con ayuda de IA y se aprueba antes de publicar.</li></ul><a href="acerca/">Cómo trabajamos</a></div></section>`});
+}
+const ancla=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // Limpia lo generado antes
-for(const d of['novedades','github','videos',...Object.keys(SEC),'ediciones','archivo','acerca'])rmSync(join(SAL,d),{recursive:true,force:true});
-edicion(hoy,'');for(const f of fechas)edicion(f,`ediciones/${f}/`);
-
+for(const d of['novedades','github','videos','legislacion','aprender','herramientas','empezar',...Object.keys(SEC),'ediciones','archivo','acerca'])rmSync(join(SAL,d),{recursive:true,force:true});
+portada();
+for(const f of fechas){
+  const R='../../',[uno]=reciente('noticias',f,1),v=ultimo(vids,f),resto=[...de('instructivos',f),...de('cursos',f),...de('recomendaciones',f)];
+  pagina({ruta:`ediciones/${f}/`,fecha:f,titulo:`Edición del ${corta(f)}`,desc:'Todo lo publicado ese día en Téngase presente.',
+  cuerpo:`<section class="heroe ed"><div class="in"><div class="txt"><p>${larga(f)}</p><h1><a href="${R}${uno.ruta}">${esc(uno.titulo)}</a></h1><p>${esc(uno.bajada)}</p></div>${ilu(uno,'suelta')}</div></section>${elDia(f,R,1).replace('<h2>Lo de hoy</h2>','<h2>Más noticias</h2>')}${resto.length?`<section class="band"><div class="in">${enc('Para aprender y usar')}<div class="tres">${resto.map(p=>nota(p,R)).join('')}</div></div></section>`:''}${v?`<section class="band tenue"><div class="in">${enc('Videos',R+'videos/','Todos los videos')}<div class="tres">${v.items.slice(0,3).map(video).join('')}</div></div></section>`:''}`});
+}
 // Publicaciones
 for(const p of posts){
-  const R='../../',mas=posts.filter(x=>x!==p&&x.seccion===p.seccion).slice(0,3),ot=mas.length?mas:posts.filter(x=>x!==p).slice(0,3);
+  const R='../../',mas=posts.filter(x=>x!==p&&x.seccion===p.seccion).slice(0,3),ot=mas.length?mas:posts.filter(x=>x!==p).slice(0,3),url=`${URL_}/${p.ruta}`;
   const ficha=[['Quién lo dicta',p.quien],['Sirve para',p.sirve],['Duración',p.duracion],['Inicio',p.inicio],['Costo',p.costo],['Tiempo',p.tiempo],['Nivel',p.nivel]].filter(x=>x[1]);
+  const min=Math.max(1,Math.round(p.cuerpo.split(/\s+/).length/200));
   pagina({ruta:p.ruta,fecha:p.fecha,actual:p.seccion,tipo:'article',titulo:p.titulo,desc:p.bajada,
-  arriba:`<div class="cabart"><!--cab--><div class="in"><div class="txt"><p>${SEC[p.seccion]}, ${corta(p.fecha)}</p><h1>${esc(p.titulo)}</h1><p class="baj">${esc(p.bajada)}</p></div></div></div>`,
-  cuerpo:`<div class="in cuerpo"><article class="prosa"><p class="presente"><span>Téngase presente</span><mark>${esc(p.presente)}</mark></p>
+  cuerpo:`<div class="in arti"><div class="cabeza"><p class="miga"><a href="${R}${p.seccion}/">${SEC[p.seccion]}</a><span>${corta(p.fecha)}</span><span>${min} min de lectura</span></p><h1>${esc(p.titulo)}</h1><p class="baj">${esc(p.bajada)}</p></div>${ilu(p,'grande')}</div>
+<div class="in cuerpo"><article class="prosa"><p class="presente"><span>Téngase presente</span>${esc(p.presente)}</p>
 ${md(p.cuerpo)}
-${p.enlace?`<p><a class="boton lleno" style="font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:17px" href="${esc(p.enlace)}">${p.seccion==='cursos'?'Ir al curso':'Ir al sitio oficial'}</a></p>`:''}</article>
-<aside class="lado">${ficha.length?`<dl class="ficha">${ficha.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}${p.fuentes.length?`<div><h2>Fuentes</h2><ul>${p.fuentes.map(([n,u])=>`<li><a href="${esc(u)}">${esc(n)}</a></li>`).join('')}</ul></div>`:''}</aside></div>
-<section class="band sigue"><div class="in"><div class="enc"><h2>Sigue leyendo</h2></div><div class="tres">${ot.map(x=>item(x,R)).join('')}</div></div></section>`});
+${p.enlace?`<p><a class="boton lleno" href="${esc(p.enlace)}">${p.seccion==='cursos'?'Ir al curso':'Ir al sitio oficial'}</a></p>`:''}</article>
+<aside class="lado">${ficha.length?`<dl class="ficha">${ficha.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}${p.fuentes.length?`<div><h2>Fuentes</h2><ul>${p.fuentes.map(([n,u])=>`<li><a href="${esc(u)}">${esc(n)}</a></li>`).join('')}</ul></div>`:''}<div><h2>Compartir</h2><p class="comp"><a class="boton" href="https://wa.me/?text=${encodeURIComponent(p.titulo+' '+url)}">WhatsApp</a><button type="button" class="boton" data-copia="${url}">Copiar enlace</button></p></div></aside></div>
+<section class="band tenue"><div class="in">${enc('Sigue leyendo')}<div class="tres">${ot.map(x=>nota(x,R)).join('')}</div></div></section>`});
 }
 // Secciones
-const BAJ={noticias:'Inteligencia artificial, modelos, chips y tecnología, en Chile y el mundo: qué cambió y por qué te afecta.',instructivos:'Pasos cortos y textos listos para copiar.',cursos:'Formación revisada: qué enseña, cuánto toma y cuánto cuesta.',recomendaciones:'Herramientas útiles, con sus límites a la vista.'};
-const cabeza=(t,b,x='')=>`<div class="cabart"><!--cab--><div class="in"><div class="txt"><h1>${t}</h1><p class="baj">${b}</p>${x}</div></div></div>`;
-const fila=(p,R)=>`<article class="fila" data-s="${p.seccion}" data-t="${esc([p.titulo,p.bajada,p.presente,p.quien,SEC[p.seccion],p.cuerpo].join(' ').replace(/\s+/g,' '))}"><a href="${R}${p.ruta}"><h3>${esc(p.titulo)}</h3><p>${esc(p.bajada)}</p></a><span class="m">${SEC[p.seccion]}<br>${corta(p.fecha)}</span></article>`;
-for(const [k,v]of Object.entries(SEC)){const l=de(k);pagina({ruta:k+'/',actual:k,titulo:`${v} de inteligencia artificial y tecnología`,desc:BAJ[k],arriba:cabeza(v,BAJ[k]),cuerpo:`<div class="in band">${k==='cursos'?l.map(p=>curso(p,'../')).join(''):l.map(p=>fila(p,'../')).join('')}</div>`})}
-pagina({ruta:'novedades/',actual:'novedades',titulo:'Novedades IA',desc:'Lo que se comenta en X sobre inteligencia artificial, modelos, chips y tecnología, resumido en español.',arriba:cabeza('Novedades IA','Lo que se comenta en X sobre inteligencia artificial, modelos, chips y tecnología, resumido en español.'),
-cuerpo:`<div class="in band">${nov.map(d=>`<section class="dia"><h2>${larga(d.fecha)}</h2><div class="muro">${d.items.map(novedad).join('')}</div></section>`).join('')||'<p>Aún no hay novedades publicadas.</p>'}<p class="sutil" style="margin-top:44px;max-width:62ch">Resumimos en español lo que publica cada persona, con enlace al original. Son opiniones de sus autores: solo verificamos las que indican con qué se contrastaron, ni significan un respaldo a este sitio.</p></div>`});
-pagina({ruta:'github/',actual:'github',titulo:'Código abierto en GitHub',desc:'Versiones nuevas, proyectos y sitios de código abierto sobre inteligencia artificial.',arriba:cabeza('Código abierto en GitHub','Versiones nuevas, proyectos y sitios de inteligencia artificial que puedes usar, revisar y mejorar.',nb?`<p class="ir"><a href="#biblioteca">Ir a la biblioteca de ${nb} proyectos y sitios</a></p>`:''),
-cuerpo:`<div class="in band">${Object.entries(TIPO).map(([k,v])=>{const l=git.flatMap(d=>d.items).filter(g=>g.tipo===k),u=l.filter((g,i)=>l.findIndex(x=>x.nombre===g.nombre)===i);return u.length?`<section class="dia"><h2>${v}</h2><div class="muro">${u.map(repo).join('')}</div></section>`:''}).join('')}${nb?`<section class="dia bib" id="biblioteca"><h2>Biblioteca</h2><p class="sutil">${nb} proyectos y sitios que Leugim guarda en sus marcadores. Busca por nombre o por lo que necesitas hacer.</p><div class="busca"><input id="b" type="search" placeholder="Por ejemplo: reuniones" aria-label="Buscar en la biblioteca"><select id="bt" aria-label="Tema"><option value="">Todos los temas</option>${bib.map((t,i)=>`<option value="${i}">${esc(t.tema)} (${t.items.length})</option>`).join('')}</select></div><p class="sutil" id="bn" role="status"></p>${bib.map((t,i)=>`<section class="tem" data-i="${i}"><h3>${esc(t.tema)}</h3><ul>${t.items.map(g=>`<li><a href="${esc(g.url)}">${esc(g.nombre)}</a><p>${esc(g.texto)}</p><small>${esc(g.dato)}</small></li>`).join('')}</ul></section>`).join('')}<p class="sutil">Datos de GitHub revisados el ${corta(bibDia)}. Cada descripción resume lo que declara el proyecto; no están probados uno por uno.</p></section>`:''}<p class="sutil" style="margin-top:44px;max-width:62ch">Las cifras de estrellas son del día en que se publicó cada ficha. Antes de instalar algo, revisa quién lo mantiene, su licencia y los permisos que pide.</p></div>`});
-pagina({ruta:'videos/',actual:'videos',titulo:'Videos de inteligencia artificial',desc:'Videos elegidos de creadores que explican inteligencia artificial, con una nota sobre qué aporta cada uno.',arriba:cabeza('Videos','Una selección de creadores que explican inteligencia artificial, con una nota sobre qué aporta cada video.'),
-cuerpo:`<div class="in band">${vids.map(d=>`<section class="dia"><h2>${larga(d.fecha)}</h2><div class="tres">${d.items.map(video).join('')}</div></section>`).join('')}${canales.length?`<section class="dia"><h2>Los canales</h2><ul class="canales">${canales.map(([n,h])=>`<li><a href="https://www.youtube.com/${esc(h)}">${esc(n)}</a></li>`).join('')}</ul></section>`:''}<p class="sutil" style="margin-top:44px;max-width:62ch">Los videos pertenecen a sus autores. Las miniaturas y la reproducción se cargan desde YouTube. Aparecer aquí no es un acuerdo comercial con el canal.</p></div>`});
-pagina({ruta:'archivo/',actual:'archivo',titulo:'Archivo y buscador',desc:'Todo lo publicado en Téngase presente.',arriba:cabeza('Todo lo publicado','Busca por tema o elige una sección.'),
-cuerpo:`<div class="in band" style="padding-top:12px"><div class="busca"><input id="q" type="search" placeholder="Por ejemplo: contraseñas" aria-label="Buscar en el archivo">${[['','Todo'],...Object.entries(SEC)].map(([k,v])=>`<button type="button" data-s="${k}" aria-pressed="${!k}">${v}</button>`).join('')}</div>${posts.map(p=>fila(p,'../')).join('')}<p id="nada" hidden style="padding:28px 0">No hay publicaciones con esas palabras. Prueba con una más corta.</p><div class="enc" style="margin-top:64px"><h2>Por edición</h2></div><div class="tapas">${fechas.map(f=>tapa(f,'../')).join('')}</div></div>`});
-pagina({ruta:'acerca/',titulo:'Quién escribe y cómo',desc:'El criterio editorial de Téngase presente.',arriba:cabeza('Quién escribe y cómo','Un portal independiente para entender la inteligencia artificial y usarla mejor.'),
-cuerpo:`<div class="in cuerpo"><article class="prosa">${md(readFileSync('acerca.md','utf8'))}</article></div>`});
+const R1='../',BAJ={noticias:'Inteligencia artificial, modelos, chips y tecnología, en Chile y el mundo: qué cambió y por qué te afecta.',instructivos:'Pasos cortos y textos listos para copiar.',cursos:'Formación revisada: qué enseña, cuánto toma y cuánto cuesta.',recomendaciones:'Herramientas útiles, con sus límites a la vista.'};
+const GRUPO={instructivos:'aprender',cursos:'aprender',recomendaciones:'herramientas'};
+for(const [k,v]of Object.entries(SEC)){const l=de(k);pagina({ruta:k+'/',actual:k,titulo:`${v} de inteligencia artificial y tecnología`,desc:BAJ[k],cuerpo:cabeza(k==='recomendaciones'?'Herramientas recomendadas':v,BAJ[k],R1,GRUPO[k],k)+`<div class="in band corta">${k==='cursos'?l.map(p=>curso(p,R1)).join(''):k==='noticias'?`<div class="mosaico">${l.slice(0,3).map((p,i)=>nota(p,R1,i?'baja':'alta')).join('')}</div><div class="tres sigue">${l.slice(3).map(p=>nota(p,R1)).join('')}</div>`:`<div class="tres">${l.map(p=>nota(p,R1)).join('')}</div>`}</div>`})}
+pagina({ruta:'novedades/',actual:'novedades',titulo:'Novedades IA',desc:'Lo que se comenta en X sobre inteligencia artificial, modelos, chips y tecnología, resumido en español.',
+cuerpo:cabeza('Novedades IA','Lo que se comenta en X sobre inteligencia artificial, modelos, chips y tecnología, resumido en español.')+`<div class="in band corta">${nov.map(d=>`<section class="dia"><h2>${larga(d.fecha)}</h2><div class="muro">${d.items.map(novedad).join('')}</div></section>`).join('')||'<p>Aún no hay novedades publicadas.</p>'}<p class="aviso">Resumimos en español lo que publica cada persona, con enlace al original. Son opiniones de sus autores y no un respaldo a este sitio. Solo verificamos las que indican con qué se contrastaron.</p></div>`});
+const paises=[...new Set(leyes.map(l=>l.pais))];
+pagina({ruta:'legislacion/',actual:'legislacion',titulo:'Legislación de inteligencia artificial en Chile y el mundo',desc:'En qué etapa va cada ley de inteligencia artificial y datos personales, qué cambia para ti y qué fechas vienen.',
+cuerpo:cabeza('Legislación','En qué etapa va cada ley sobre inteligencia artificial y datos personales, qué cambia para ti y qué fechas vienen.','../','','',`<p class="rev">Revisado el ${corta(leyDia)}</p>`)+`<div class="in band corta leyp"><div><div class="filtro" role="group" aria-label="País">${['Todos',...paises].map((x,i)=>`<button type="button" data-p="${i?esc(x):''}" aria-pressed="${!i}">${esc(x)}</button>`).join('')}</div>${leyes.map(l=>`<article class="ley larga" id="${ancla(l.nombre)}" data-p="${esc(l.pais)}"><p class="donde">${esc(l.pais)}<b>${esc(l.estado)}</b></p><h2>${esc(l.nombre)}</h2>${avance(l)}<p>${linea(l.texto[0])}</p><p class="tu"><span>Qué cambia para ti</span>${linea(l.texto.slice(1).join(' '))}</p><p class="fu">Fuentes: ${l.fu.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join('; ')}</p></article>`).join('')}</div>
+<aside class="lado"><div class="fijo"><h2>Fechas para anotar</h2>${fechasClave(9)}<p class="aviso">Esta página informa, no reemplaza a un abogado. Antes de decidir algo importante, lee la norma en su sitio oficial.</p></div></aside></div>${(x=>x.length?`<section class="band tenue"><div class="in">${enc('Noticias sobre leyes')}<div class="tres">${x.slice(0,3).map(p=>nota(p,R1)).join('')}</div></div></section>`:'')(posts.filter(p=>p.tema==='ley'))}`});
+// Aprender, Empezar y Herramientas
+pagina({ruta:'aprender/',actual:'aprender',titulo:'Aprender a usar inteligencia artificial',desc:'Una ruta para empezar, instructivos cortos y cursos gratuitos de inteligencia artificial.',
+cuerpo:cabeza('Aprender','Desde tu primera petición hasta un curso con certificado, sin saber programar.',R1,'aprender','aprender')+`<div class="in band corta"><a class="invita" href="../empezar/">${ilustra('aprender','empezar')}<div><h2>Empezar desde cero</h2><p>Cinco pasos para entender qué es la IA, usarla bien y no entregar datos de más. Toma unos 15 minutos.</p><span class="boton lleno">Ver la ruta</span></div></a>${enc('Instructivos',R1+'instructivos/','Todos los instructivos')}<div class="tres">${de('instructivos').slice(0,3).map(p=>nota(p,R1)).join('')}</div>${enc('Cursos',R1+'cursos/','Todos los cursos')}${de('cursos').slice(0,5).map(p=>curso(p,R1)).join('')}</div>`});
+const pasos=readFileSync('empezar.md','utf8').replace(/\r/g,'').split(/^## /m).slice(1).map(b=>{const [c,...r]=b.split('\n'),[t,m]=c.split(' | '),x=r.join('\n'),e=x.match(/^enlace: (.+) \| (\S+)$/m);return{t,m,e,x:x.replace(/^enlace: .+$/m,'')}});
+pagina({ruta:'empezar/',actual:'empezar',titulo:'Empezar desde cero con la inteligencia artificial',desc:'Cinco pasos para entender qué es la IA, hacer tu primera petición, comprobar la respuesta y cuidar tus datos.',
+cuerpo:cabeza('Empezar desde cero','Cinco pasos para usar la IA con provecho y sin sustos. No necesitas instalar nada ni saber programar.',R1,'aprender','empezar')+`<div class="in band corta"><ol class="ruta">${pasos.map(p=>`<li><div class="pt"><h2>${esc(p.t)}</h2><span>${esc(p.m)}</span></div><div class="prosa">${md(p.x)}${p.e?`<p><a class="boton lleno" href="../${esc(p.e[2])}">${esc(p.e[1])}</a></p>`:''}</div></li>`).join('')}</ol></div>`});
+const novg=git.flatMap(d=>d.items).filter(g=>g.tipo==='novedad').slice(0,3);
+pagina({ruta:'herramientas/',actual:'herramientas',titulo:'Herramientas de inteligencia artificial',desc:'Herramientas recomendadas y una biblioteca de proyectos de código abierto sobre inteligencia artificial.',
+cuerpo:cabeza('Herramientas','Qué usar para cada tarea, con sus límites a la vista.',R1,'herramientas','herramientas',busca(R1,'bh','github/','Por ejemplo: reuniones, pdf, voz',`Buscar entre ${nb} proyectos`))+`<div class="in band corta">${enc('Recomendadas',R1+'recomendaciones/','Todas las recomendadas')}<div class="tres">${de('recomendaciones').slice(0,3).map(p=>nota(p,R1)).join('')}</div>${enc('Versiones nuevas en GitHub',R1+'github/','Ir a GitHub')}<div class="muro tresc">${novg.map(repo).join('')}</div>${enc(`Biblioteca de ${nb} proyectos`,R1+'github/#biblioteca','Ver la biblioteca')}<ul class="temas">${bib.map((t,i)=>`<li><a href="../github/?tema=${i}#biblioteca">${esc(t.tema)}<span>${t.items.length}</span></a></li>`).join('')}</ul></div>`});
+pagina({ruta:'github/',actual:'github',titulo:'Código abierto en GitHub',desc:'Versiones nuevas, proyectos y sitios de código abierto sobre inteligencia artificial.',
+cuerpo:cabeza('Código abierto en GitHub','Versiones nuevas, proyectos y sitios de inteligencia artificial que puedes usar, revisar y mejorar.',R1,'herramientas','github',nb?`<p class="ir"><a href="#biblioteca">Ir a la biblioteca de ${nb} proyectos y sitios</a></p>`:'')+`<div class="in band corta">${Object.entries(TIPO).map(([k,v])=>{const l=git.flatMap(d=>d.items).filter(g=>g.tipo===k),u=l.filter((g,i)=>l.findIndex(x=>x.nombre===g.nombre)===i);return u.length?`<section class="dia"><h2>${v}</h2><div class="muro">${u.map(repo).join('')}</div></section>`:''}).join('')}${nb?`<section class="dia bib" id="biblioteca"><h2>Biblioteca</h2><p class="sutil">${nb} proyectos y sitios que Leugim guarda en sus marcadores. Busca por nombre o por lo que necesitas hacer.</p><div class="busca"><input id="b" type="search" placeholder="Por ejemplo: reuniones" aria-label="Buscar en la biblioteca"><select id="bt" aria-label="Tema"><option value="">Todos los temas</option>${bib.map((t,i)=>`<option value="${i}">${esc(t.tema)} (${t.items.length})</option>`).join('')}</select></div><p class="sutil" id="bn" role="status"></p>${bib.map((t,i)=>`<section class="tem" data-i="${i}"><h3>${esc(t.tema)}</h3><ul>${t.items.map(g=>`<li><a href="${esc(g.url)}">${esc(g.nombre)}</a><p>${esc(g.texto)}</p><small>${esc(g.dato)}</small></li>`).join('')}</ul></section>`).join('')}<p class="aviso">Datos de GitHub revisados el ${corta(bibDia)}. Cada descripción resume lo que declara el proyecto; no están probados uno por uno.</p></section>`:''}<p class="aviso">Las cifras de estrellas son del día en que se publicó cada ficha. Antes de instalar algo, revisa quién lo mantiene, su licencia y los permisos que pide.</p></div>`});
+pagina({ruta:'videos/',actual:'videos',titulo:'Videos de inteligencia artificial',desc:'Videos elegidos de creadores que explican inteligencia artificial, con una nota sobre qué aporta cada uno.',
+cuerpo:cabeza('Videos','Una selección de creadores que explican inteligencia artificial, con una nota sobre qué aporta cada video.')+`<div class="in band corta">${vids.map(d=>`<section class="dia"><h2>${larga(d.fecha)}</h2><div class="tres">${d.items.map(video).join('')}</div></section>`).join('')}${canales.length?`<section class="dia"><h2>Los canales</h2><ul class="canales">${canales.map(([n,h])=>`<li><a href="https://www.youtube.com/${esc(h)}">${esc(n)}</a></li>`).join('')}</ul></section>`:''}<p class="aviso">Los videos pertenecen a sus autores. Las miniaturas y la reproducción se cargan desde YouTube. Aparecer aquí no es un acuerdo comercial con el canal.</p></div>`});
+// Buscador: reúne todo lo publicado. Novedades, GitHub y videos aparecen al escribir o al elegir su filtro.
+const fila=(s,u,t,b,m,x='',solo)=>`<article class="fila" data-s="${s}"${solo?' data-solo hidden':''} data-t="${esc([t,b,x,m].join(' ').replace(/\s+/g,' '))}"><a href="${esc(u)}"><h3>${esc(t)}</h3><p>${esc(b)}</p></a><span class="m">${m}</span></article>`;
+const cont={noticias:'Noticias',legislacion:'Legislación',novedades:'Novedades IA',aprender:'Aprender',herramientas:'Herramientas',videos:'Videos'},enc1=x=>x.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*`]/g,'');
+pagina({ruta:'archivo/',actual:'archivo',titulo:'Buscador y archivo',desc:'Busca en todo lo publicado en Téngase presente.',
+cuerpo:cabeza('Buscar','Noticias, leyes, novedades, guías, herramientas y videos en un solo lugar.','../','','',`<div class="busca"><input id="q" type="search" placeholder="Por ejemplo: contraseñas" aria-label="Buscar en todo el sitio"></div><div class="filtro" role="group" aria-label="Sección">${[['','Todo'],...Object.entries(cont)].map(([k,v])=>`<button type="button" data-s="${k}" aria-pressed="${!k}">${v}</button>`).join('')}</div>`)+`<div class="in band corta"><p class="sutil" id="qn" role="status"></p>
+${posts.map(p=>fila(GRUPO[p.seccion]||p.seccion,R1+p.ruta,p.titulo,p.bajada,`${SEC[p.seccion]}<br>${corta(p.fecha)}`,p.presente+' '+(p.quien||'')+' '+p.cuerpo)).join('')}
+${leyes.map(l=>fila('legislacion','../legislacion/#'+ancla(l.nombre),l.nombre,enc1(l.texto[0]),`${esc(l.pais)}<br>${esc(l.estado)}`,l.texto[1],1)).join('')}
+${nov.flatMap(d=>d.items.map(n=>fila('novedades',n.url,n.tema+': '+n.quien,enc1(n.texto[0]),`Novedades IA<br>${corta(d.fecha)}`,n.texto.slice(1).join(' '),1))).join('')}
+${vids.flatMap(d=>d.items.map(v=>fila('videos','https://www.youtube.com/watch?v='+v.id,v.titulo,enc1(v.texto[0]),`Video<br>${esc(v.canal)}`,v.texto.slice(1).join(' '),1))).join('')}
+${bib.flatMap(t=>t.items.map(g=>fila('herramientas',g.url,g.nombre,g.texto,`GitHub<br>${esc(t.tema)}`,'',1))).join('')}
+<section class="dia edis"><h2>Ediciones por día</h2><div class="tres">${fechas.map(f=>{const u=reciente('noticias',f,1)[0];return`<article class="nota"><a href="../ediciones/${f}/">${ilu(u)}<div><h3>${larga(f)}</h3><p>${esc(u.titulo)}</p></div></a></article>`}).join('')}</div></section></div>`});
+pagina({ruta:'acerca/',titulo:'Quién escribe y cómo',desc:'El criterio editorial de Téngase presente.',cuerpo:cabeza('Quién escribe y cómo','Un portal independiente para entender la inteligencia artificial y usarla mejor.')+`<div class="in cuerpo"><article class="prosa">${md(readFileSync('acerca.md','utf8'))}</article></div>`});
 // Extras
-const lim=posts.slice(0,30);
 escribe('feed.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Téngase presente</title><link>${URL_}/</link><description>Inteligencia artificial, explicada cada día.</description><language>es-cl</language>
-${lim.map(p=>`<item><title>${esc(p.titulo)}</title><link>${URL_}/${p.ruta}</link><guid>${URL_}/${p.ruta}</guid><pubDate>${new Date(p.fecha+'T12:00:00Z').toUTCString()}</pubDate><category>${SEC[p.seccion]}</category><description>${esc(p.bajada+' '+p.presente)}</description></item>`).join('\n')}
+${posts.slice(0,30).map(p=>`<item><title>${esc(p.titulo)}</title><link>${URL_}/${p.ruta}</link><guid>${URL_}/${p.ruta}</guid><pubDate>${new Date(p.fecha+'T12:00:00Z').toUTCString()}</pubDate><category>${SEC[p.seccion]}</category><description>${esc(p.bajada+' '+p.presente)}</description></item>`).join('\n')}
 </channel></rss>
 `);
 escribe('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['',...Object.keys(SEC).map(k=>k+'/'),...EXTRA.map(e=>e[0]),'archivo/','acerca/',...posts.map(p=>p.ruta),...fechas.map(f=>`ediciones/${f}/`)].map(u=>`<url><loc>${URL_}/${u}</loc></url>`).join('')}</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...new Set(['',...MENU.map(m=>m[0]),...Object.values(SUB).flat().map(s=>s[0]),'archivo/','acerca/',...posts.map(p=>p.ruta),...fechas.map(f=>`ediciones/${f}/`)])].map(u=>`<url><loc>${URL_}/${u}</loc></url>`).join('')}</urlset>
 `);
 escribe('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${URL_}/sitemap.xml\n`);
-escribe('icono.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#d9e5ff"/><circle cx="20" cy="12" r="5.5" fill="#ff6a55"/><path d="M0 22c6-8 9-7 14-2s10 1 18-3v7q0 8-8 8H8q-8 0-8-8z" fill="#2746b8"/></svg>\n');
-escribe('404.html',`<!DOCTYPE html><html lang="es-CL" class="d${dia(hoy)}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página no encontrada</title><link rel="stylesheet" href="/estilo.css"><body><div class="cabart" style="min-height:100vh"><div class="in"><div class="txt"><h1>No encontramos esa página</h1><p class="baj">Puede que la dirección haya cambiado. <a href="/">Ve a la edición de hoy</a> o <a href="/archivo/">busca en el archivo</a>.</p></div></div></div></body></html>\n`);
-if(SAL!=='.'){for(const f of['estilo.css','sitio.js'])copyFileSync(f,join(SAL,f))}
-console.log(`${posts.length} publicaciones, ${fechas.length} ediciones. Última: ${hoy}`);
+escribe('icono.svg',MARCA.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"','')+'\n');
+escribe('404.html',`<!DOCTYPE html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página no encontrada</title><link rel="stylesheet" href="/estilo.css?v=${VER('estilo.css')}"><body><section class="heroe" style="min-height:100vh"><div class="in"><div class="txt"><h1>No encontramos esa página</h1><p>Puede que la dirección haya cambiado.</p><div class="acc"><a class="boton claro" href="/">Ir a la portada</a><a class="boton linea" href="/archivo/">Buscar</a></div></div></div></section></body></html>\n`);
+if(SAL!=='.'){for(const f of['estilo.css','sitio.js'])copyFileSync(f,join(SAL,f));cpSync('fuentes',join(SAL,'fuentes'),{recursive:true})}
+console.log(`${posts.length} publicaciones, ${leyes.length} leyes, ${fechas.length} ediciones. Última: ${hoy}`);

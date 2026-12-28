@@ -2,6 +2,7 @@
 titulo: Delega tu primera tarea a un agente sin entregarle las llaves
 bajada: Qué tarea elegir, qué permisos dar y en qué momento debe pedirte autorización.
 seccion: instructivos
+tema: agente
 fecha: 2026-12-28
 orden: 3
 tiempo: 20 minutos

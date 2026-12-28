@@ -2,6 +2,7 @@
 titulo: Google y Anthropic renuevan sus modelos sin subir los precios
 bajada: Las mejoras llegan también a quienes usan las versiones gratuitas. Más rápido no siempre es más exacto.
 seccion: noticias
+tema: modelos
 fecha: 2026-12-28
 orden: 4
 presente: Si usas la versión gratuita de Gemini o de Claude, probablemente ya cambiaste de modelo. Vuelve a probar lo que antes salía mal.

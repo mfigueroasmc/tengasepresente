@@ -1,4 +1,4 @@
-Téngase presente lo dirige Leugim Figueroa desde Concepción, Chile. Cada día reúne noticias, instructivos, cursos y recomendaciones sobre inteligencia artificial para personas que trabajan, estudian o enseñan.
+Téngase presente lo dirige Leugim Figueroa desde Concepción, Chile. Cada día reúne noticias, novedades, leyes, instructivos, cursos y herramientas sobre inteligencia artificial para personas que trabajan, estudian o enseñan.
 
 ## Cómo se elige
 
@@ -11,9 +11,13 @@ Téngase presente lo dirige Leugim Figueroa desde Concepción, Chile. Cada día 
 
 Las publicaciones se redactan con ayuda de Claude, un asistente de Anthropic, a partir de las fuentes que se enlazan en cada una. Puede haber errores. Si encuentras uno, escribe a [@Leugimfigueroa](https://twitter.com/Leugimfigueroa) y se corregirá.
 
-## La portada
+## Las leyes
 
-La ilustración se genera con la fecha del día, así que ninguna edición tiene la misma. El color depende del día de la semana.
+La página de Legislación resume en qué etapa va cada norma e indica cuándo se revisó. No es asesoría legal: antes de decidir algo importante, lee la fuente oficial.
+
+## Las ilustraciones
+
+Se dibujan con código, según el tema de cada publicación. El azul viene del lapislázuli, la piedra nacional de Chile.
 
 ## Otros blogs del autor
 

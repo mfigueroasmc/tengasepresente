@@ -11,6 +11,6 @@ with sync_playwright() as p:
     b = p.chromium.launch(args=["--no-sandbox"])
     g = b.new_page(viewport={"width": 1200, "height": 630})
     g.goto(f"http://127.0.0.1:{srv.server_port}/ediciones/{fecha}/", wait_until="domcontentloaded")
-    g.add_style_tag(content=".cab nav,.port .baj{display:none}.port{--alto:350px!important;height:630px}.port h1{font-size:66px!important;max-width:21ch!important}")
+    g.add_style_tag(content=".cab nav,.lupa,.abre{display:none!important}.cab{position:static}.heroe{height:563px}.heroe .in{height:100%;padding-block:0!important}.heroe h1{font-size:56px!important}.heroe .txt p:last-child{display:none}")
     g.wait_for_timeout(500)
     g.screenshot(path=str(raiz / "img" / f"{fecha}.png"))
