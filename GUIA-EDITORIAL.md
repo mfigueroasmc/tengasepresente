@@ -9,7 +9,11 @@ Reglas para preparar cada edición, a mano o con un asistente.
 - 1 curso o 1 recomendación. No repetir uno ya publicado.
 - Si un día no hay noticias que valgan la pena, se publican menos.
 
-Prioridad: lo que afecta a personas y organizaciones en Chile, luego América Latina, luego el mundo.
+Temas: inteligencia artificial, modelos, chips y semiconductores, robótica, centros de datos, ciberseguridad, software, regulación y tecnología en general.
+
+Alcance: noticias nacionales e internacionales. Conviene combinar ambas y variar los temas; que no todas sean sobre modelos.
+
+Entre dos noticias parecidas gana la que más afecta a los lectores en Chile.
 
 ## Reglas
 
@@ -58,11 +62,12 @@ Campos según la sección:
 
 ## Novedades IA
 
-Un archivo por día: `contenido/novedades/AAAA-MM-DD.md`, con 4 a 6 publicaciones de X. Las tres primeras salen en la portada.
+Un archivo por día: `contenido/novedades/AAAA-MM-DD.md`, con 4 a 8 publicaciones de X. Las tres primeras salen en la portada.
 
 ```
 ## Nombre | @cuenta | https://x.com/cuenta/status/123
 tema: Privacidad
+fuente: Medio con que se contrastó | https://ejemplo.com/nota
 
 Qué dice la publicación, resumido en español y atribuido a su autor.
 
@@ -71,6 +76,7 @@ Por qué importa o qué falta saber.
 
 - Se resume con palabras propias; no se traduce el texto completo. Citas de menos de 15 palabras.
 - Solo cuentas públicas. Nunca publicaciones protegidas, chistes, vida privada ni peleas.
+- `fuente` es opcional, pero obligatoria si la publicación afirma un hecho noticioso. Si la publicación lo cuenta mal, se corrige y se dice.
 - Una opinión se presenta como opinión. Si afirma un hecho delicado, se dice que no está comprobado.
 - Quien trabaja en una empresa de IA se identifica como tal. Se incluyen también críticas a Anthropic.
 - Los integrantes de la lista privada de X no se publican ni se guardan en este repositorio.
