@@ -17,7 +17,7 @@ La página de Legislación resume en qué etapa va cada norma e indica cuándo s
 
 ## Las ilustraciones
 
-Se dibujan con código, según el tema de cada publicación. El azul viene del lapislázuli, la piedra nacional de Chile.
+Son objetos en 3D que creamos con código, según el tema de cada publicación. El azul viene del lapislázuli, la piedra nacional de Chile.
 
 ## Otros blogs del autor
 

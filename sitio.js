@@ -1,4 +1,8 @@
 // Comportamiento de las páginas. Todo se puede leer sin JavaScript.
+const QUIETO=matchMedia('(prefers-reduced-motion:reduce)');let vigia;
+// Los objetos de la portada se separan al bajar, cada uno a su ritmo.
+{let p=0;const al=()=>{p=0;document.documentElement.classList.toggle('baja',scrollY>6);const f=document.querySelector('.flota');if(f&&!QUIETO.matches&&scrollY<1200)f.style.setProperty('--s',scrollY+'px')};addEventListener('scroll',()=>{if(!p)p=requestAnimationFrame(al)},{passive:true})}
+addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.ilu').forEach(i=>i.style.viewTransitionName='')});
 function iniciar(){
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
   const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),par=new URLSearchParams(window.consulta??location.search);
@@ -49,6 +53,23 @@ function iniciar(){
     let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>sel?.isConnected&&centra(),200)});
     elegir(L[Math.min(6,L.length-1)]);entra();
   }
+  // Carrusel de noticias: flechas, línea de avance y arrastre natural del navegador.
+  const pis=$('.pista');
+  if(pis){
+    const F=$$('.flecha'),lin=$('.linea-p i'),fin=()=>pis.scrollWidth-pis.clientWidth;
+    const pinta=()=>{const x=pis.scrollLeft,m=fin();F[0].disabled=x<8;F[1].disabled=x>m-8;const w=pis.clientWidth/pis.scrollWidth;lin.style.width=w*100+'%';lin.style.transform=`translateX(${m?x/m*(1/w-1)*100:0}%)`};
+    F.forEach(b=>b.onclick=()=>pis.scrollBy({left:b.dataset.d*($('.lam').offsetWidth+20),behavior:QUIETO.matches?'auto':'smooth'}));
+    pis.addEventListener('scroll',pinta,{passive:true});pinta();
+  }
+  // Las piezas suben cuando entran en pantalla. Lo que ya se ve al abrir no se esconde.
+  vigia?.disconnect();
+  if('IntersectionObserver'in window&&!QUIETO.matches){
+    document.documentElement.classList.add('mov');
+    vigia=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(!e.isIntersecting)return;const o=e.target;vigia.unobserve(o);o.style.setProperty('--d',Math.min(i++,5)*.09+'s');o.classList.add('visto');setTimeout(()=>{o.classList.remove('por-ver','visto');o.style.removeProperty('--d')},1900)})},{rootMargin:'0px 0px -7% 0px'});
+    $$('.enc,.nota,.corto,.guia h2,.guia li,.minuto .in,.lam,.invita,.asoma,.leyg .ley,.hitos,.caja,.publico,.video,.repo,.dia>h2').forEach(o=>{if(o.getBoundingClientRect().top>innerHeight&&!o.parentElement.closest('.por-ver')){o.classList.add('por-ver');vigia.observe(o)}});
+  }
+  // La foto de la tarjeta se convierte en la foto del artículo.
+  $$('.nota a,.lam a').forEach(a=>a.addEventListener('click',()=>{const f=$('.ilu',a);if(f)f.style.viewTransitionName='foto'}));
   // Leyes por país
   if($('.ley.larga')){const g=$('.filtro');$$('button',g).forEach(x=>x.onclick=()=>{elige(g,x);$$('.ley.larga').forEach(l=>l.hidden=!!x.dataset.p&&l.dataset.p!==x.dataset.p)})}
 }

@@ -55,7 +55,7 @@ Texto. Se puede usar ## para subtítulos, listas con - o 1., enlaces, `código`
 y bloques entre tres comillas invertidas para textos que el lector copia.
 ```
 
-`tema` elige la ilustración: ley, seguridad, pago, modelos, documento, verificar, agente, aprender, chip, datos o voz. Entre las noticias de un día conviene no repetirlo. Las noticias con `tema: ley` aparecen también en Legislación.
+`tema` elige la imagen 3D (ya están hechas; la variante de color cambia sola cada día, no hay que crear imágenes): ley, seguridad, pago, modelos, documento, verificar, agente, aprender, chip, datos o voz. Entre las noticias de un día conviene no repetirlo. Las noticias con `tema: ley` aparecen también en Legislación.
 
 `pais: Chile` (opcional) hace que la publicación aparezca también en la página IA en Chile. Usarlo en toda noticia, curso o herramienta chilena.
 
