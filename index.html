@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Téngase presente</title>
+<meta name="claude:search" content="Portal editorial chileno sobre tecnología e inteligencia artificial con estética de decreto administrativo. Se leen artículos breves escritos como expedientes, se consulta un glosario de IA en lenguaje de oficina, enlaces a tres blogs hermanos y se dicta y timbra un decreto ficticio. Fondo azul papel calco, papel blanco y timbre rojo. También: blog, revista, landing page, generador de decretos.">
+<meta name="description" content="Tecnología e inteligencia artificial explicadas en buen chileno, con forma de decreto y sin letra chica.">
+<meta property="og:title" content="Téngase presente">
+<meta property="og:description" content="Tecnología e inteligencia artificial explicadas en buen chileno, con forma de decreto y sin letra chica.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tengasepresente.com/">
+<link rel="canonical" href="https://www.tengasepresente.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b8cdf4'/%3E%3Cg transform='rotate(-8 16 16)' fill='none' stroke='%23c4204a' stroke-width='2'%3E%3Crect x='4' y='9' width='24' height='14' rx='2'/%3E%3Cpath d='M9 16h14'/%3E%3C/g%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400&family=Courier+Prime&family=Sanchez:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--calco:light-dark(#b8cdf4,#1b2a63);--bg:light-dark(#fff,#10183d);--ink:light-dark(#16215c,#e6ecff);--soft:light-dark(#4a558c,#aebbe8);--line:light-dark(#c5d2ee,#33437f);--papel:light-dark(#fff,#f3f6ff);--rojo:light-dark(#c4204a,#ff8ba6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Chivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font:400 1em/1.12 Sanchez,Rockwell,Georgia,serif;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px)}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--rojo);outline-offset:3px}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(44px,6vw,84px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--calco)}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;padding-block:14px}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.top nav a:hover{text-decoration:underline}
+.marca{font:400 21px Sanchez,Georgia,serif}
+</style>
+<header class="top"><div class="in">
+  <a class="marca" href="#inicio">Téngase presente</a>
+  <nav aria-label="Principal"><a href="#expedientes">Expedientes</a><a href="#glosario">Glosario</a><a href="#red">La red</a><a href="#archivo">Archivo útil</a><a href="#criterio">Criterio</a></nav>
+</div></header>
+
+<main id="portada">
+<style>
+.hero{background:var(--calco);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(20px,3vw,40px) clamp(48px,6vw,80px)}
+h1{font-size:clamp(42px,6.2vw,76px);line-height:1}
+.hero .baj{font-size:clamp(18px,1.8vw,21px);line-height:1.5;margin:22px 0 30px;max-width:34ch}
+form label{display:block;margin-bottom:8px}
+textarea{width:100%;font:16px/1.45 "Courier Prime",Courier,monospace;color:#16215c;background:#fff;border:1px solid #6f83c4;border-radius:4px;padding:12px;resize:vertical;min-height:84px}
+.bot{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{font:16px Chivo,system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:4px;border:1px solid currentColor;background:none;color:var(--ink);cursor:pointer}
+button.p{background:#c4204a;border-color:#c4204a;color:#fff}
+button.p:hover{background:#a5173b}
+button:not(.p):hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.mesa{position:relative;padding-bottom:26px}
+.hoja{position:relative;background:var(--papel);color:#1c2452;font:clamp(14px,1.35vw,16px)/1.5 "Courier Prime",Courier,monospace;padding:clamp(22px,3.4vw,44px) clamp(20px,3.4vw,44px) 150px;min-height:560px;transform:rotate(1.2deg);box-shadow:14px 16px 0 light-dark(#8facea,#121c49)}
+.hoja p{margin:0 0 1em}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;border-bottom:1px solid #1c2452;padding-bottom:12px;margin-bottom:18px}
+.materia{overflow-wrap:anywhere}
+.marcat{position:absolute;left:7%;bottom:34px;width:min(56%,270px);color:#c4204a;transform:rotate(-7deg)}
+.marcat.cae{animation:cae .62s both}
+@keyframes cae{0%,52%{opacity:0}56%,100%{opacity:1}}
+.timbre{position:absolute;right:-6px;bottom:0;width:clamp(110px,27%,168px)}
+.timbre.baja{animation:baja .95s cubic-bezier(.5,0,.3,1)}
+@keyframes baja{0%{transform:none}30%{transform:translate(-150%,-46%)}54%,62%{transform:translate(-150%,-14%)}100%{transform:none}}
+.nota{font-size:14px;color:var(--soft);margin:12px 0 0}
+.hero .nota{color:var(--ink)}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.hoja{min-height:0}}
+</style>
+<section class="hero" id="inicio"><div class="in">
+  <div>
+    <h1>Téngase presente</h1>
+    <p class="baj">Tecnología e inteligencia artificial explicadas en buen chileno, con forma de decreto y sin letra chica.</p>
+    <form id="f">
+      <label for="materia">Dicte su propio decreto. Téngase presente…</label>
+      <textarea id="materia" maxlength="180" rows="3">que la inteligencia artificial responde con la misma seguridad cuando sabe que cuando no</textarea>
+      <div class="bot"><button class="p" type="submit">Timbrar</button><button type="button" id="otro">Sugerir otro</button><button type="button" id="copiar">Copiar texto</button></div>
+      <p class="nota" id="aviso" role="status">El decreto es ficticio y no obliga a nadie.</p>
+    </form>
+  </div>
+  <div class="mesa">
+    <article class="hoja" aria-label="Decreto ficticio">
+      <div class="cab"><span>Oficina de Partes Imaginaria</span><span id="num">Decreto N.º 404</span></div>
+      <p id="fecha"></p>
+      <p><span>Vistos:</span> <span id="vis">lo conversado en el pasillo, el correo que nadie respondió y las facultades que me confiere la buena voluntad;</span></p>
+      <p><span>Considerando:</span> <span id="con">que el asunto se ha explicado tres veces y conviene dejarlo por escrito;</span></p>
+      <p>Decreto:</p>
+      <p class="materia">Téngase presente <span id="mat">que la inteligencia artificial responde con la misma seguridad cuando sabe que cuando no</span>.</p>
+      <p>Anótese, comuníquese y archívese.</p>
+      <svg class="marcat" id="marca" viewBox="0 0 270 104" role="img" aria-label="Timbre: Téngase presente"><g fill="none" stroke="currentColor"><rect x="3" y="3" width="264" height="98" rx="7" stroke-width="4"/><rect x="11" y="11" width="248" height="82" rx="3" stroke-width="1.5"/><path d="M24 66h222" stroke-width="1.5"/></g><g fill="currentColor" text-anchor="middle" font-family="Sanchez,Georgia,serif"><text x="135" y="49" font-size="24" textLength="218" lengthAdjust="spacingAndGlyphs">TÉNGASE PRESENTE</text><text x="135" y="84" font-size="14" id="fechat">Oficina de Partes</text></g></svg>
+    </article>
+    <svg class="timbre" id="timbre" viewBox="0 0 168 200" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#4965c9"/><stop offset="1" stop-color="#253a94"/></linearGradient></defs><ellipse cx="88" cy="190" rx="78" ry="9" fill="#16215c" opacity=".22"/><path d="M84 6c27 0 41 19 41 39 0 24-24 32-25 55-1 17 6 26 15 34H53c9-8 16-17 15-34-1-23-25-31-25-55C43 25 57 6 84 6z" fill="url(#g)"/><path d="M62 24c-8 7-10 18-6 27" fill="none" stroke="#a9bdf5" stroke-width="6" stroke-linecap="round"/><path d="M14 146q0-13 13-13h114q13 0 13 13v28H14z" fill="#16215c"/><path d="M22 145q1-6 8-6h108" fill="none" stroke="#6f86dc" stroke-width="3" stroke-linecap="round"/><path d="M20 174h128v13H20z" fill="#c4204a"/><path d="M20 183h128v4H20z" fill="#8f1233"/></svg>
+  </div>
+</div></section>
+
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);margin-top:34px}
+.exp a{text-decoration:none;display:block}
+.carp{background:var(--calco);padding:clamp(24px,3vw,38px);position:relative;margin-top:26px;min-height:calc(100% - 26px);border-radius:0 6px 6px 6px;display:flex!important;flex-direction:column;justify-content:space-between;gap:36px}
+.carp::before{content:"";position:absolute;left:0;top:-25px;width:44%;height:26px;background:inherit;border-radius:6px 22px 0 0}
+.carp h3{font-size:clamp(27px,3vw,38px)}
+.carp p{margin:16px 0 0}
+.fila{border-top:1px solid var(--line);padding:20px 0}
+.fila:last-child{border-bottom:1px solid var(--line)}
+.fila h3{font-size:22px;margin-bottom:6px}
+.fila p{color:var(--soft);margin:0}
+.exp a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.ext{border-top:1px solid light-dark(#7f97d6,#4a5da6);padding-top:18px}
+@media(max-width:820px){.exp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="expedientes"><div class="in">
+  <h2>Expedientes abiertos</h2>
+  <div class="exp" id="lista"></div>
+</div></section>
+
+<style>
+.glo{background:light-dark(#e9f0fd,#162050)}
+.glo dl{margin:34px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px)}
+.glo dl div{border-top:1px solid light-dark(#a9bce8,#3b4c8d);padding:18px 0 22px}
+.glo dt{font:22px/1.2 Sanchez,Georgia,serif;margin-bottom:6px}
+.glo dd{margin:0}
+@media(max-width:700px){.glo dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band glo" id="glosario"><div class="in">
+  <h2>La IA, en idioma de oficina</h2>
+  <dl id="dl"></dl>
+</div></section>
+
+<style>
+.red{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:34px}
+.red a{text-decoration:none;display:flex;flex-direction:column}
+.red svg{display:block;width:100%;height:auto;border-radius:4px}
+.red h3{font-size:24px;margin:18px 0 8px}
+.red p{margin:0 0 12px}
+.red span{color:var(--rojo);text-decoration:underline;text-underline-offset:.2em;margin-top:auto}
+@media(max-width:820px){.red{grid-template-columns:minmax(0,1fr)}.red svg{aspect-ratio:2/1;object-fit:cover}}
+</style>
+<section class="band" id="red"><div class="in">
+  <h2>La red de portales</h2>
+  <p style="margin-top:16px">Téngase presente es parte de una familia de blogs sobre ciencia, arquitectura y arte.</p>
+  <div class="red">
+    <a href="https://astrocl.blogspot.com/"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#16215c" d="M0 0h360v220H0z"/><g fill="#e6ecff"><circle cx="40" cy="42" r="2"/><circle cx="96" cy="80" r="1.5"/><circle cx="148" cy="30" r="2.4"/><circle cx="318" cy="38" r="2"/><circle cx="336" cy="112" r="1.6"/><circle cx="62" cy="128" r="2"/><circle cx="286" cy="164" r="1.6"/></g><circle cx="222" cy="98" r="50" fill="#7f9df0"/><path d="M222 48a50 50 0 0 1 0 100c24-22 28-72 0-100z" fill="#4965c9"/><path d="M150 122c-20 16 40 12 94-10s76-46 50-46c30-6 14 34-48 60s-122 26-96-4z" fill="#e6a9ba"/><path d="M0 220v-34c60-24 130-22 190-6s120 10 170-6v46z" fill="#0b1238"/><path d="M52 186a26 26 0 0 1 52 0z" fill="#b8cdf4"/><path d="M76 160l8-1 4 27h-14z" fill="#16215c"/></svg><h3>AstroCL</h3><p>Exploración espacial y astronomía para quienes miran hacia arriba.</p><span>Visitar AstroCL</span></a>
+    <a href="https://arquitecl.blogspot.com/"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b8cdf4" d="M0 0h360v220H0z"/><circle cx="292" cy="54" r="24" fill="#fff"/><path d="M0 176l84-44 70 30 92-52 114 60v50H0z" fill="#8facea"/><path d="M76 92h150v26H76z" fill="#fff"/><path d="M226 92l46 18v20l-46-12z" fill="#7189d0"/><path d="M110 118h126v66H110z" fill="#e9f0fd"/><path d="M236 118l36 12v54h-36z" fill="#4965c9"/><path d="M124 130h44v54h-44z" fill="#253a94"/><path d="M180 130h44v32h-44z" fill="#4965c9"/><path d="M146 130v54M202 130v32" stroke="#e9f0fd" stroke-width="3"/><path d="M0 184h360v36H0z" fill="#16215c"/><path d="M60 184v-44" stroke="#16215c" stroke-width="4"/><ellipse cx="60" cy="126" rx="18" ry="30" fill="#253a94"/></svg><h3>ArquiteCL</h3><p>Arquitectura, diseño y la forma en que habitamos las ciudades.</p><span>Visitar ArquiteCL</span></a>
+    <a href="https://porelamoralarte.blogspot.com/"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#f3cbd6" d="M0 0h360v220H0z"/><path d="M0 186h360v34H0z" fill="#c4204a"/><path d="M112 206l40-172M248 206L208 34M180 150v60" stroke="#8f1233" stroke-width="8" stroke-linecap="round"/><path d="M104 40h152v112H104z" fill="#fff"/><path d="M114 50h132v92H114z" fill="#b8cdf4"/><circle cx="214" cy="74" r="13" fill="#c4204a"/><path d="M114 118c26-30 44-26 66-6s42 14 66-10v40H114z" fill="#4965c9"/><path d="M114 132c30-14 60-4 132-10v20H114z" fill="#16215c"/><path d="M94 152h172v9H94z" fill="#8f1233"/></svg><h3>Por el Amor al Arte</h3><p>Pintura, escultura y otras maneras de dejar constancia.</p><span>Visitar Por el Amor al Arte</span></a>
+  </div>
+</div></section>
+
+<style>
+.arc{background:var(--calco)}
+.arc .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:34px}
+.arc h3{font-size:24px;margin-bottom:12px}
+.arc ul{list-style:none;margin:0;padding:0}
+.arc li{border-top:1px solid light-dark(#7f97d6,#4a5da6);padding:14px 0}
+.arc li a{display:inline-block;padding-block:4px}
+@media(max-width:820px){.arc .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band arc" id="archivo"><div class="in">
+  <h2>Archivo útil</h2>
+  <p style="margin-top:16px">Fuentes abiertas para investigar por cuenta propia.</p>
+  <div class="g">
+    <div><h3>Astronomía</h3><ul><li><a href="https://images.nasa.gov/">Biblioteca de imágenes de la NASA</a><br>Fotografías, video y audio de misiones espaciales.</li><li><a href="https://stellarium-web.org/">Stellarium Web</a><br>Un planetario que funciona en el navegador.</li><li><a href="https://archive.eso.org/">Archivo científico de ESO</a><br>Datos del Observatorio Europeo Austral, que observa desde Chile.</li></ul></div>
+    <div><h3>Arquitectura y ciudad</h3><ul><li><a href="https://www.archdaily.cl/cl">ArchDaily en español</a><br>Proyectos y noticias de arquitectura.</li></ul></div>
+    <div><h3>Cultura digital</h3><ul><li><a href="https://archive.org/">Internet Archive</a><br>Libros, programas y la memoria de la web.</li><li><a href="https://www.gutenberg.org/">Project Gutenberg</a><br>Miles de libros electrónicos gratuitos.</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.cri .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px)}
+.cri dl{margin:0}
+.cri dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.cri dt{font-family:Sanchez,Georgia,serif;color:var(--rojo)}
+.cri dd{margin:0}
+@media(max-width:820px){.cri .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cri dl div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band cri" id="criterio"><div class="in">
+  <div><h2>El criterio de esta oficina</h2><p style="margin-top:18px">Téngase presente es un portal editorial independiente. Toma prestado el lenguaje de la administración para hablar de software con precisión y algo de humor.</p><p>Lo escribe Leugim Figueroa desde Concepción, Chile, para mirar con ojo crítico cómo las herramientas que creamos terminan cambiándonos.</p><p><a href="https://twitter.com/Leugimfigueroa">Escribir a @Leugimfigueroa</a></p></div>
+  <dl>
+    <div><dt>Artículo 1.º</dt><dd>Primero se explica y después se opina. Si algo no se puede explicar en simple, todavía no se publica.</dd></div>
+    <div><dt>Artículo 2.º</dt><dd>Toda cifra lleva su fuente. La que no la tiene se devuelve a origen.</dd></div>
+    <div><dt>Artículo 3.º</dt><dd>Las herramientas se juzgan por el trabajo que resuelven, no por el tamaño de su anuncio.</dd></div>
+    <div><dt>Artículo 4.º</dt><dd>Los errores se corrigen a la vista, con fecha y sin eufemismos.</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<style>
+.lec{max-width:760px}
+.lec h1{font-size:clamp(34px,5vw,54px);line-height:1.06;margin:10px 0 18px}
+.lec .baj2{font-size:20px;line-height:1.5}
+.lec h2{font-size:26px;margin:38px 0 12px}
+.lec p,.lec li{font-size:18px;line-height:1.68}
+.lec li{margin-bottom:.7em;max-width:64ch}
+.lec ol{padding-left:1.4em}
+.fin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line);margin-top:44px;padding-top:26px}
+.fin svg{width:190px;color:var(--rojo);transform:rotate(-5deg)}
+.fin a,.volver{min-height:44px;display:inline-flex;align-items:center}
+.cabl{background:var(--calco)}
+</style>
+<main id="lector" hidden>
+  <div class="cabl"><div class="in" style="padding-block:20px 44px"><div class="lec"><a class="volver" href="#expedientes">Volver a los expedientes</a><h1 id="lt" tabindex="-1"></h1><p class="baj2" id="lb"></p></div></div></div>
+  <div class="in band" style="padding-top:12px"><div class="lec"><div id="lc"></div>
+    <div class="fin"><svg viewBox="0 0 270 104" aria-hidden="true"><use href="#marca-t"/></svg><a id="sig" href="#"></a></div></div></div>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="marca-t" viewBox="0 0 270 104"><rect x="3" y="3" width="264" height="98" rx="7" fill="none" stroke="currentColor" stroke-width="4"/><rect x="11" y="11" width="248" height="82" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="135" y="61" font-size="24" text-anchor="middle" fill="currentColor" font-family="Sanchez,Georgia,serif" textLength="218" lengthAdjust="spacingAndGlyphs">TÉNGASE PRESENTE</text></symbol></svg>
+
+<style>
+footer{background:#16215c;color:#e6ecff}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px;padding-block:40px}
+footer p{margin:0;font-size:15px;max-width:58ch}
+footer .marca{display:block;margin-bottom:8px}
+</style>
+<footer><div class="in">
+  <div><span class="marca">Téngase presente</span><p>Anótese, compártase y, si corresponde, discútase.</p></div>
+  <p>Sitio editorial independiente, sin relación con ningún organismo público. Sus decretos son ficticios y carecen de todo efecto legal, salvo el de dejar constancia.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const A=[
+{id:'agentes',t:'Un agente de IA es un funcionario con acceso al sistema',b:'Conversar es gratis. El cuidado empieza cuando la máquina puede hacer cosas.',c:`
+<h2>Vistos</h2><p>Un chatbot responde. Un agente, además, actúa: consulta una base de datos, llena un formulario, llama a otro programa, revisa el resultado y decide el paso siguiente. La diferencia parece pequeña hasta que alguien le entrega una clave.</p>
+<h2>Considerando</h2><p>Que un agente funciona en un ciclo bastante simple. Recibe un objetivo, elige una herramienta, observa qué ocurrió y vuelve a empezar hasta terminar o hasta que alguien lo detiene. El modelo de lenguaje pone el criterio, y el programa que lo rodea pone los límites.</p>
+<p>Que ese programa importa tanto como el modelo. A un funcionario nuevo no se le entregan todas las llaves el primer día. Se le asigna un escritorio, una tarea acotada y una jefatura que visa lo delicado. Con un agente corresponde hacer lo mismo.</p>
+<p>Que los errores también se encadenan. Si el primer paso sale mal y nadie lo revisa, los nueve siguientes se construyen con mucha diligencia sobre una equivocación.</p>
+<h2>Decreto</h2><ol><li>Comiéncese con permisos de solo lectura y amplíense cuando haya evidencia, no entusiasmo.</li><li>Exíjase aprobación humana para pagar, borrar, enviar o publicar.</li><li>Regístrese cada acción: qué hizo, con qué datos y por qué.</li><li>Fíjese un límite de pasos y de gasto. Un agente sin límite es una reunión sin hora de término.</li></ol>`},
+{id:'alucinaciones',t:'La máquina no miente, improvisa con buena letra',b:'Por qué un modelo inventa fuentes y qué hacer antes de firmar.',c:`
+<h2>Vistos</h2><p>Se le pide a una IA una norma que respalde cierto procedimiento. Contesta con número, fecha y artículo. Todo suena bien. La norma no existe.</p>
+<h2>Considerando</h2><p>Que un modelo de lenguaje no busca en un archivo, salvo que se le conecte uno. Produce el texto que resulta más probable a partir de lo que aprendió. Cuando el dato está bien representado en ese aprendizaje, suele acertar. Cuando no, completa el espacio con algo que tiene la forma correcta.</p>
+<p>Que la forma correcta es justamente el problema. Un número de decreto inventado se ve igual que uno verdadero, y el tono seguro no cambia entre uno y otro.</p>
+<p>Que pedirle «no inventes» ayuda poco. Ayuda más darle el documento, pedirle que cite el párrafo y permitirle responder que no sabe.</p>
+<h2>Decreto</h2><ol><li>Entréguese la fuente junto con la pregunta.</li><li>Solicítese la cita textual y verifíquese en el original.</li><li>Trátense nombres, fechas, montos y artículos como pendientes hasta comprobarlos.</li><li>No se firme lo que no se ha leído. Esta regla es anterior a la inteligencia artificial.</li></ol>`},
+{id:'rag',t:'RAG, o el arte de mandar a alguien al archivo',b:'Cómo lograr que un modelo responda con sus documentos y no con sus recuerdos.',c:`
+<h2>Vistos</h2><p>RAG es la sigla en inglés de generación aumentada por recuperación. Dicho en castellano: antes de contestar, se va a buscar la carpeta.</p>
+<h2>Considerando</h2><p>Que el procedimiento tiene tres tiempos. Primero se cortan los documentos en trozos y se guardan en un índice que permite buscar por significado. Luego, cuando llega la pregunta, se recuperan los trozos más parecidos. Al final, el modelo redacta la respuesta con esos trozos a la vista.</p>
+<p>Que casi siempre se culpa al último tiempo por fallas del segundo. Si la búsqueda trae la carpeta equivocada, el mejor redactor del mundo contestará muy bien otra cosa.</p>
+<p>Que los documentos envejecen. Un índice que mezcla el reglamento vigente con el derogado, sin decir cuál es cuál, responde según la suerte del día.</p>
+<h2>Decreto</h2><ol><li>Ordénese el archivo antes de comprar el modelo.</li><li>Guárdese con cada trozo su origen, su fecha y su vigencia.</li><li>Mídase la búsqueda por separado, con preguntas reales cuya respuesta ya se conoce.</li><li>Muéstrese siempre de dónde salió la respuesta.</li></ol>`},
+{id:'legado',t:'El sistema viejo sabe cosas que nadie anotó',b:'Migrar software antiguo se parece más a una entrevista que a una demolición.',c:`
+<h2>Vistos</h2><p>Hay un programa de hace veinte años que todos quieren jubilar. Es feo, es lento y funciona. Cada vez que alguien propone rehacerlo en seis meses, el programa sonríe.</p>
+<h2>Considerando</h2><p>Que en ese código viven reglas que no figuran en ningún manual: la excepción para cierto caso, el redondeo que cuadra con el banco, el botón que solo se usa en diciembre. Parte es error y parte es conocimiento, y a simple vista no se distinguen.</p>
+<p>Que la IA es buena leyendo código antiguo y explicando qué hace. No puede saber, en cambio, por qué alguien lo quiso así. Eso se le pregunta a la persona que lleva años usándolo, de preferencia antes de su despedida.</p>
+<p>Que reemplazar todo de una vez obliga a acertar en todo de una vez.</p>
+<h2>Decreto</h2><ol><li>Documéntese lo que el sistema hace hoy, incluido lo que parece absurdo.</li><li>Guárdense casos reales con su resultado y úsense como prueba del sistema nuevo.</li><li>Mígrese por partes, con ambos sistemas en paralelo hasta que cuadren.</li><li>Elimínese una regla solo cuando alguien pueda explicar para qué existía.</li></ol>`},
+{id:'pedir',t:'Cómo pedirle algo a una IA sin que lo devuelva con observaciones',b:'Un buen encargo tiene cinco partes y ninguna es una fórmula mágica.',c:`
+<h2>Vistos</h2><p>Abundan las listas de instrucciones secretas para que la IA rinda más. Casi todas funcionan por el mismo motivo por el que funciona un buen oficio: dicen claramente qué se necesita.</p>
+<h2>Considerando</h2><p>Que «hazme un informe» es un mal encargo también para una persona. Falta saber para quién es, qué decisión debe apoyar, con qué antecedentes cuenta y cómo se ve uno bien hecho.</p>
+<p>Que un ejemplo vale más que cinco adjetivos. «Profesional y claro» admite cualquier cosa. Un informe anterior que haya gustado, no.</p>
+<p>Que la segunda versión suele ser la buena. Conviene corregir con precisión, como se le corrige a un colega: qué sobra, qué falta y qué está mal.</p>
+<h2>Decreto</h2><ol><li>Indíquese el propósito y quién leerá el resultado.</li><li>Adjúntense los antecedentes.</li><li>Descríbase el formato y la extensión.</li><li>Inclúyase un ejemplo, si lo hay.</li><li>Dígase qué hacer ante la duda: preguntar, suponer y avisar, o dejar en blanco.</li></ol>`}];
+const G=[['Modelo','Quien redacta. Ha leído muchísimo, no recuerda dónde y trabaja a cualquier hora.'],['Prompt','El encargo. Si llega incompleto, la respuesta también.'],['Contexto','Las carpetas que caben sobre el escritorio. Lo que no cabe, no se considera.'],['Token','El trocito de palabra con que se mide el texto y, por lo general, se cobra.'],['Alucinación','Antecedente inexistente citado con impecable redacción.'],['RAG','Ir al archivo antes de contestar.'],['Agente','El modelo con acceso al sistema y una tarea que cumplir. Requiere jefatura.'],['Modelo local','El que atiende en su propio computador, sin mandar los papeles afuera.']];
+const V=['lo conversado en el pasillo, el correo que nadie respondió y las facultades que me confiere la buena voluntad;','la minuta de la reunión que pudo ser un correo, y el correo que terminó en reunión;','el archivo «versión final», el archivo «versión final 2» y el que de verdad se envió;','la planilla compartida, sus once pestañas y la que nadie se atreve a borrar;'];
+const C=['que el asunto se ha explicado tres veces y conviene dejarlo por escrito;','que en el computador del informático sí funcionaba;','que todos lo sabían y nadie lo había dicho;','que el plazo vencía ayer y por lo tanto queda tiempo;'];
+const S=['que la inteligencia artificial responde con la misma seguridad cuando sabe que cuando no','que un respaldo que nunca se ha restaurado es apenas una esperanza','que automatizar un desorden produce un desorden más rápido','que los viernes después de almuerzo no se sube nada a producción','que la contraseña no se guarda en un papel pegado al monitor','que «es un cambio chico» no constituye una estimación'];
+const [p,...r]=A;
+$('lista').innerHTML=`<a class="carp" href="#${p.id}"><span><h3>${p.t}</h3><p>${p.b}</p></span><span class="ext">${p.c.match(/<p>(.*?)<\/p>/)[1]}</span></a><div>${r.map(a=>`<a class="fila" href="#${a.id}"><h3>${a.t}</h3><p>${a.b}</p></a>`).join('')}</div>`;
+$('dl').innerHTML=G.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+const hoy=new Date();
+$('fecha').textContent='Fecha: '+hoy.toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
+$('fechat').textContent=hoy.toLocaleDateString('es-CL',{day:'2-digit',month:'short',year:'numeric'});
+let n=0;
+const limpia=s=>s.trim().replace(/^t[ée]ngase presente[\s,:]*/i,'').replace(/[.\s]+$/,'');
+const golpe=()=>{for(const [i,c] of [['marca','cae'],['timbre','baja']]){const e=$(i);e.classList.remove(c);e.getBoundingClientRect();e.classList.add(c)}};
+const timbrar=()=>{
+  const m=limpia($('materia').value);
+  if(!m){$('aviso').textContent='Escriba primero qué debe tenerse presente.';$('materia').focus();return}
+  n++;$('mat').textContent=m;$('vis').textContent=V[n%V.length];$('con').textContent=C[(n*3)%C.length];
+  $('num').textContent='Decreto N.º '+(404+n);
+  $('aviso').textContent='Timbrado. El decreto es ficticio y no obliga a nadie.';golpe();
+};
+$('f').addEventListener('submit',e=>{e.preventDefault();timbrar()});
+let s=0;$('otro').addEventListener('click',()=>{s=(s+1)%S.length;$('materia').value=S[s];timbrar()});
+$('copiar').addEventListener('click',async()=>{
+  const t=`${$('num').textContent} (ficticio)\n\nVistos: ${$('vis').textContent}\nConsiderando: ${$('con').textContent}\n\nDecreto:\nTéngase presente ${$('mat').textContent}.\n\nAnótese, comuníquese y archívese.\ntengasepresente.com`;
+  try{await navigator.clipboard.writeText(t);$('aviso').textContent='Texto copiado.'}catch{$('aviso').textContent='No se pudo copiar. Seleccione el texto del decreto y cópielo a mano.'}
+});
+
+const ruta=ev=>{
+  const h=location.hash.slice(1),i=A.findIndex(a=>a.id===h),a=A[i];
+  $('portada').hidden=!!a;$('lector').hidden=!a;
+  if(a){const q=A[(i+1)%A.length];$('lt').textContent=a.t;$('lb').textContent=a.b;$('lc').innerHTML=a.c;$('sig').textContent='Siguiente: '+q.t;$('sig').href='#'+q.id;document.title=a.t;scrollTo(0,0);if(ev)$('lt').focus({preventScroll:true})}
+  else{document.title='Téngase presente';if(ev&&h)$(h)?.scrollIntoView()}
+};
+addEventListener('hashchange',ruta);ruta();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({m:$('materia').value}));hot?.ready?.(d=>{if(d?.m)$('materia').value=d.m});
+}
+</script>
+</body>
+</html>
