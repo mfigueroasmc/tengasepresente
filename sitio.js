@@ -15,6 +15,14 @@ function iniciar(){
     const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1';f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
     const d=document.createElement('div');d.className='ver';d.append(f);a.replaceWith(d);f.focus()});
   $$('.ver img').forEach(i=>{const x=()=>i.remove();if(i.complete&&!i.naturalWidth)x();else i.onerror=x});
+  const b=$('#b');
+  if(b){
+    const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),t=$('#bt');
+    const ver=()=>{const p=plano(b.value).split(/\s+/).filter(Boolean);let n=0;
+      $$('.tem').forEach(s=>{let k=0;const h=plano($('h3',s).textContent);$$('li',s).forEach(l=>{const x=h+' '+plano(l.textContent),ok=(!t.value||t.value===s.dataset.i)&&p.every(w=>x.includes(w));l.hidden=!ok;k+=ok});s.hidden=!k;n+=k});
+      $('#bn').textContent=!p.length&&!t.value?'':n?(n===1?'1 resultado':n+' resultados'):'Nada con esas palabras. Prueba con una más corta o con todos los temas.'};
+    b.oninput=ver;t.onchange=ver;ver();
+  }
   const q=$('#q');
   if(q){
     const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let sec='';

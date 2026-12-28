@@ -83,6 +83,8 @@ Por qué importa o qué falta saber.
 
 ## GitHub
 
+`contenido/github/biblioteca.md` es la lista permanente, por temas (`# Tema`) y una línea por proyecto: `- Nombre | enlace | dato | texto`. Solo se agrega lo que Leugim elige. Al revisarla, actualizar la fecha de la primera línea y quitar lo que ya no exista.
+
 `contenido/github/AAAA-MM-DD.md`, de 2 a 5 fichas. Tipos: `novedad` (una versión nueva), `proyecto` o `sitio`.
 
 ```

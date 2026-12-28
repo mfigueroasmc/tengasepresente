@@ -139,6 +139,15 @@ mark{background:linear-gradient(transparent 58%,light-dark(color-mix(in srgb,var
 .ficha div{border-top:1px solid var(--line);padding:10px 0}.ficha{margin:0}.ficha dt{color:var(--soft);font-size:15px}.ficha dd{margin:0}
 .sigue{border-top:1px solid var(--line)}
 
+/* Biblioteca de GitHub */
+.ir{margin-top:18px}
+.bib{scroll-margin-top:24px}.bib>h2{margin-bottom:10px}
+.tem{margin-top:44px}.tem h3{font-size:25px;margin-bottom:14px}
+.tem ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,76px)}
+.tem li{border-top:1px solid var(--line);padding:14px 0 18px}.tem li[hidden]{display:none}
+.tem p{margin-top:4px}.tem small{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.busca select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:99px;min-height:48px;padding:0 18px;max-width:100%}
+
 /* Archivo */
 .busca{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 10px}
 .busca input{flex:1 1 280px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:99px;min-height:48px;padding:0 20px}
@@ -153,7 +162,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax
 footer .marca{font:400 32px/1.1 Newsreader,Georgia,serif;margin-bottom:12px}
 footer p{max-width:44ch}footer ul{list-style:none}footer li a{display:inline-flex;min-height:36px;align-items:center;text-decoration:none}footer li a:hover{text-decoration:underline}
 
-@media(max-width:900px){.muro,.tres,.dos,.hacer .g,footer .in{grid-template-columns:minmax(0,1fr)}.cuerpo{grid-template-columns:minmax(0,1fr)}.curso a{grid-template-columns:minmax(0,1fr) auto}.curso a>:first-child{grid-column:1/-1}}
+@media(max-width:900px){.tem ul,.muro,.tres,.dos,.hacer .g,footer .in{grid-template-columns:minmax(0,1fr)}.cuerpo{grid-template-columns:minmax(0,1fr)}.curso a{grid-template-columns:minmax(0,1fr) auto}.curso a>:first-child{grid-column:1/-1}}
 @media(max-width:560px){.port .txt{padding-bottom:calc(var(--alto)*1.02)}.cab nav{gap:0 18px}.curso a{grid-template-columns:minmax(0,1fr)}.fila{grid-template-columns:minmax(0,1fr)}.prosa{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.cab nav,footer,.sigue,button{display:none}}
