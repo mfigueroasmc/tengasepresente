@@ -111,14 +111,14 @@ for(let i=lect.length;i--;)if(!lect[i].i.length)lect.splice(i,1);
 const nl=lect.reduce((n,g)=>n+g.i.length,0);
 
 // El estante: cada libro es una caja en 3D que gira, muestra su portada y se abre.
-const PIEL=[['#1b2fcb','#fff'],['#f7b52c','#0b1354'],['#dfe5ff','#0b1354'],['#8fa0f7','#0b1354'],['#4a61e8','#fff'],['#ffffff','#0b1354']];
+const PIEL=[['#1b2fcb','#fff'],['#3cc3f5','#0b1354'],['#dfe5ff','#0b1354'],['#8fa0f7','#0b1354'],['#4a61e8','#fff'],['#ffffff','#0b1354']];
 const tomos=lect.flatMap((g,k)=>g.i.map((l,i)=>({...l,k,tema:g.t,ilu:g.ilu,piel:PIEL[(k*2+i)%PIEL.length],g:44+(l.titulo.length*7+i*5)%22,h:88+(l.titulo.length*5+k*3)%13})));
 
 // Menú: seis entradas; las secciones antiguas conservan su dirección.
 const MENU=[['noticias/','Noticias',['noticias']],['novedades/','Novedades IA',['novedades','seguir']],['legislacion/','Legislación',['legislacion','chile']],['aprender/','Aprender',['aprender','diccionario','lecturas','instructivos','cursos','empezar']],['herramientas/','Herramientas',['herramientas','recomendaciones','github']],['videos/','Videos',['videos']]];
 const SUB={novedades:[['novedades/','Se comenta en X'],['seguir/','A quién seguir']],legislacion:[['legislacion/','Leyes'],['chile/','IA en Chile']],aprender:[['aprender/','Resumen'],['empezar/','Empezar desde cero'],['instructivos/','Instructivos'],['cursos/','Cursos'],['lecturas/','Lecturas'],['diccionario/','Diccionario']],herramientas:[['herramientas/','Resumen'],['recomendaciones/','Recomendadas'],['github/','GitHub']]};
 const LUPA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
-const MARCA='<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b2fcb"/><path d="M8 9h16v5h-5.4v11h-5.2V14H8z" fill="#fff"/><circle cx="24.2" cy="22.6" r="3.1" fill="#f7b52c"/></svg>';
+const MARCA='<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b2fcb"/><path d="M8 9h16v5h-5.4v11h-5.2V14H8z" fill="#fff"/><circle cx="24.2" cy="22.6" r="3.1" fill="#3cc3f5"/></svg>';
 
 // Versión según el contenido, para que nadie vea estilos antiguos guardados en su navegador.
 const VER=f=>createHash('sha256').update(readFileSync(f)).digest('hex').slice(0,8);

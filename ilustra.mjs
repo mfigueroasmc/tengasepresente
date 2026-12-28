@@ -1,4 +1,4 @@
-// Imágenes 3D por tema, creadas con taller/escena.py. Cada tema tiene tres variantes: 0 celeste, 1 crema y 2 azul.
+// Imágenes 3D por tema, creadas con taller/escena.py. Cada tema tiene tres variantes: 0 celeste, 1 gris claro y 2 azul. Después de escena.py se pasa taller/tono.py.
 export const TEMAS=['ley','seguridad','pago','modelos','documento','verificar','agente','aprender','chip','datos','voz','bucle','ventana','arnes','peticion'];
 // R: ruta hasta la raíz del sitio. ancho: cuánto ocupa en pantalla, para que el navegador baje el tamaño justo.
 export function imagen(tema,v,R,clase='',ancho='(max-width:820px) 92vw, 600px',pronto=false){

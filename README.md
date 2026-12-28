@@ -8,7 +8,7 @@ Se publica en https://www.tengasepresente.com con GitHub Pages, desde la rama `m
 - `ilustra.mjs`: elige la imagen 3D según el tema de cada publicación y guarda los íconos de la portada.
 - `img/tema/`: imágenes 3D propias, tres variantes por tema.
 - `empezar.md` y `acerca.md`: textos de esas páginas.
-- `taller/`: vista previa, imagen para compartir y `escena.py`, que crea las imágenes 3D con Blender (`pip install bpy`).
+- `taller/`: vista previa, imagen para compartir y `escena.py` y `tono.py`, que crean las imágenes 3D con Blender (`pip install bpy`).
 - `fuentes/`: tipografía Inter (licencia SIL OFL).
 - `estilo.css` y `sitio.js`: diseño y comportamiento.
 - `GUIA-EDITORIAL.md`: criterios y formato de cada edición.
