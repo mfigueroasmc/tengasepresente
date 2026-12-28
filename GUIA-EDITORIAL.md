@@ -67,6 +67,12 @@ Campos según la sección:
 - cursos: `quien`, `duracion`, `inicio`, `costo`, `enlace`.
 - recomendaciones: `costo`, `sirve`, `enlace`.
 
+## Titulares y En breve (portada)
+
+Las noticias con `orden` 1 a 4 van en el carrusel. Desde la 5 hasta la 8 aparecen como titulares solo con texto; `etiqueta` (por ejemplo, Investigación) es el rótulo que las acompaña. Son opcionales.
+
+`contenido/breves/AAAA-MM-DD.md` llena «En breve», hasta cuatro datos: `- AAAA-MM-DD | tema | texto | medio | enlace`. La fecha es la del hecho, no la de publicación. Nunca se publica una cifra sin fuente. Si un día no hay archivo nuevo, se mantiene el anterior.
+
 ## Novedades IA
 
 Un archivo por día: `contenido/novedades/AAAA-MM-DD.md`, con 4 a 8 publicaciones de X. Las cuatro primeras salen en la portada.

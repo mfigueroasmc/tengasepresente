@@ -9,7 +9,7 @@
 # Usar la IA
 - Agente | Una IA que ejecuta pasos por su cuenta, como buscar, abrir archivos o llenar formularios. | Dale permisos de a poco y pide que te consulte antes de pagar, borrar o enviar.
 - Complemento o habilidad | Instrucciones o funciones que se agregan a un agente. | Instala solo los de origen conocido: algunos intentan robar claves.
-- RAG | Técnica en que la IA busca primero en tus documentos y responde a partir de ellos. | Reduce los inventos, pero no los elimina.
+- RAG | Técnica en que la IA busca primero en tus documentos y responde a partir de ellos. Es como rendir un examen a libro abierto: encuentra el párrafo exacto antes de contestar. | Reduce los inventos, pero no los elimina.
 - API | La puerta que permite que un programa use otro. | Con ella, un sistema de tu trabajo puede consultar a un modelo.
 - MCP | Un estándar abierto para conectar asistentes con aplicaciones y datos. | Evita construir una conexión distinta para cada asistente.
 - IA local | Un modelo que funciona dentro de tu computador. | Tus textos no salen del equipo, aunque suele ser menos capaz.

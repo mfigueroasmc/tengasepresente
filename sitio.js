@@ -66,7 +66,7 @@ function iniciar(){
   if('IntersectionObserver'in window&&!QUIETO.matches){
     document.documentElement.classList.add('mov');
     vigia=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(!e.isIntersecting)return;const o=e.target;vigia.unobserve(o);o.style.setProperty('--d',Math.min(i++,5)*.09+'s');o.classList.add('visto');setTimeout(()=>{o.classList.remove('por-ver','visto');o.style.removeProperty('--d')},1900)})},{rootMargin:'0px 0px -7% 0px'});
-    $$('.enc,.nota,.corto,.guia h2,.guia li,.minuto .in,.lam,.invita,.asoma,.leyg .ley,.hitos,.caja,.publico,.video,.repo,.dia>h2').forEach(o=>{if(o.getBoundingClientRect().top>innerHeight&&!o.parentElement.closest('.por-ver')){o.classList.add('por-ver');vigia.observe(o)}});
+    $$('.gran,.otros article,.breves,.enc,.nota,.corto,.guia h2,.guia li,.minuto .in,.lam,.invita,.asoma,.leyg .ley,.hitos,.caja,.publico,.video,.repo,.dia>h2').forEach(o=>{if(o.getBoundingClientRect().top>innerHeight&&!o.parentElement.closest('.por-ver')){o.classList.add('por-ver');vigia.observe(o)}});
   }
   // La foto de la tarjeta se convierte en la foto del artículo.
   $$('.nota a,.lam a').forEach(a=>a.addEventListener('click',()=>{const f=$('.ilu',a);if(f)f.style.viewTransitionName='foto'}));
