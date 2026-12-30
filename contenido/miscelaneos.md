@@ -14,7 +14,7 @@ revisado: 2026-12-30
 
 # Por Amor al Arte | https://porelamoralarte.blogspot.com/ | Pintura y escultura | arte
 - 2025-02-06 | Muralista Cristóbal Persona | https://porelamoralarte.blogspot.com/2025/02/muralista-cristobal-persona.html | Dejó su trabajo de ingeniero en 2017 para pintar murales hiperrealistas.
-- 2024-05-21 | Claude Mellan, pintor, dibujante y grabador francés | https://porelamoralarte.blogspot.com/2024/05/claude-mellan-1598-1666-fue-un-pintor.html | Vivió entre 1598 y 1666 y se le recuerda por la finura de sus grabados.
+- 2024-05-21 | Claude Mellan, pintor, dibujante y grabador francés | https://porelamoralarte.blogspot.com/2024/05/claude-mellan-1598-1666-fue-un-pintor.html | Vivió entre 1598 y 1688 y se le recuerda por la finura de sus grabados.
 - 2023-03-23 | El artista Albéniz Rodríguez hace caricaturas de animales y aquí están las mejores | https://porelamoralarte.blogspot.com/2023/03/el-artista-albeniz-rodriguez-hace.html | Ilustraciones llenas de color. Las de perros son las más celebradas.
 - 2023-02-14 | Moisés de Miguel Ángel y su dedo meñique | https://porelamoralarte.blogspot.com/2023/02/moises-de-miguel-angel-y-su-dedo-menique.html | Lo que un detalle de la escultura cuenta sobre arte y anatomía.
 - 2023-02-06 | El mundo de Vincent Van Gogh en realidad virtual | https://porelamoralarte.blogspot.com/2023/02/el-mundo-de-vincent-van-gogh-en.html | Un video para mirar la obra del pintor de otra manera.
