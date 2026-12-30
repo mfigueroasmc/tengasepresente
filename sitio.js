@@ -53,10 +53,10 @@ function iniciar(){
     let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>sel?.isConnected&&centra(),200)});
     elegir(L[Math.min(6,L.length-1)]);entra();
   }
-  // Carrusel de noticias: una a la vista, avanza solo y vuelve a empezar. Se detiene con el mouse encima, con el teclado, fuera de pantalla o con el botón.
+  // Carrusel de la portada: una pieza a la vista, avanza solo y vuelve a empezar. Se detiene con el mouse encima, con el teclado, fuera de pantalla o con el botón.
   const pis=$('.pista');
   if(pis&&$$('.lam',pis).length>1){
-    const car=$('.carro'),lams=$$('.lam',pis),n=lams.length,lin=$('.linea-p i'),alto=$('.alto');
+    const car=$('.carro'),lams=$$('.lam',pis),n=lams.length,lin=$('.linea-p i'),cuenta=$('.cuenta'),alto=$('.alto');
     // Cada noticia queda a la vista lo que toma leer su titular: 240 palabras por minuto y un segundo para ubicarse.
     const pausa=()=>{const t=$('h2',lams[Math.round(lugar())%n]).textContent.trim().split(/\s+/).length;return Math.min(6000,Math.max(3000,1000+t*250))};
     let auto=!QUIETO.matches,encima=false,visible=true,reloj,quieto,cuadro=0;
@@ -68,7 +68,8 @@ function iniciar(){
     const ir=(i,suave=true)=>{suelta();const a=pis.scrollLeft,b=i*ancho();if(!suave||QUIETO.matches){pis.scrollTo({left:b,behavior:'instant'});return}
       pis.style.scrollSnapType='none';let t0;const va=t=>{t0??=t;const k=Math.min(1,(t-t0)/450);pis.scrollLeft=a+(b-a)*(1-(1-k)**3);if(k<1)cuadro=requestAnimationFrame(va);else suelta()};cuadro=requestAnimationFrame(va)};
     ['pointerdown','wheel'].forEach(e=>pis.addEventListener(e,()=>{if(cuadro)suelta()},{passive:true}));
-    const pinta=()=>{const x=lugar();lin.style.width=100/n+'%';lin.style.transform=`translateX(${(x>n-1?(n-1)*Math.max(0,n-x):x)*100}%)`};
+    const pinta=()=>{const x=lugar();lin.style.width=100/n+'%';lin.style.transform=`translateX(${(x>n-1?(n-1)*Math.max(0,n-x):x)*100}%)`;cuenta.textContent=`${Math.round(x)%n+1} de ${n}`};
+    const cerca=()=>{const i=Math.round(lugar());[i-1,i+1].forEach(k=>{const m=$('img',lams[(k+n)%n]);if(m)m.loading='eager'})};
     const mover=d=>{let i=Math.round(lugar());if(d>0&&i>=n){ir(0,false);i=0}if(d<0&&i<1){ir(n,false);i=n}const s=$('img',pis.children[i+d]);if(s)s.loading='eager';ir(i+d)};
     const espera=()=>{clearTimeout(reloj);if(auto)reloj=setTimeout(()=>{if(!pis.isConnected)return;if(visible&&!encima&&!document.hidden&&!car.matches(':has(:focus-visible)'))mover(1);espera()},pausa())};
     const boton=()=>{alto.classList.toggle('sigue',!auto);alto.setAttribute('aria-label',auto?'Detener el avance automático':'Reanudar el avance automático')};
@@ -76,8 +77,8 @@ function iniciar(){
     alto.onclick=()=>{auto=!auto;boton();espera()};
     car.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')encima=true});
     car.addEventListener('pointerleave',()=>{encima=false;espera()});
-    pis.addEventListener('scroll',()=>{pinta();espera();clearTimeout(quieto);quieto=setTimeout(()=>{if(lugar()>n-.05)ir(0,false)},140)},{passive:true});
-    if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e.at(-1).isIntersecting;if(visible){lams.forEach(l=>$('img',l).loading='eager');espera()}},{threshold:.4}).observe(pis);
+    pis.addEventListener('scroll',()=>{pinta();espera();clearTimeout(quieto);quieto=setTimeout(()=>{if(lugar()>n-.05)ir(0,false);cerca()},140)},{passive:true});
+    if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e.at(-1).isIntersecting;if(visible){cerca();espera()}},{threshold:.4}).observe(pis);
     boton();pinta();espera();
   }
   // Las piezas suben cuando entran en pantalla. Lo que ya se ve al abrir no se esconde.

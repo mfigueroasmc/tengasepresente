@@ -69,7 +69,7 @@ Campos según la sección:
 
 ## Titulares y En breve (portada)
 
-Las noticias con `orden` 1 a 4 van en el carrusel. Desde la 5 hasta la 8 aparecen como titulares solo con texto; `etiqueta` (por ejemplo, Investigación) es el rótulo que las acompaña. Son opcionales.
+El carrusel se arma solo: las noticias con `orden` 1 a 6 y, entre ellas, una pieza de cada sección: la primera novedad contrastada cuya primera frase tenga hasta 120 caracteres (esa frase es el titular), una ley chilena que rota cada día, el instructivo y la recomendación con `orden` 1 y el primer video del día. Las noticias desde la 5 hasta la 8 también aparecen como titulares solo con texto; `etiqueta` (por ejemplo, Investigación) es el rótulo que las acompaña. Son opcionales.
 
 `contenido/breves/AAAA-MM-DD.md` llena «En breve», hasta cuatro datos: `- AAAA-MM-DD | tema | texto | medio | enlace`. La fecha es la del hecho, no la de publicación. Nunca se publica una cifra sin fuente. Si un día no hay archivo nuevo, se mantiene el anterior.
 
