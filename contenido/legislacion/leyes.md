@@ -26,9 +26,11 @@ Alcanza a toda organización que trate datos de personas. Es tiempo extra para o
 etapas: Ingreso / Cámara, en discusión / Senado / Publicación
 etapa: 2
 fuente: BioBioChile, 23 de julio | https://www.biobiochile.cl/noticias/nacional/chile/2026/07/23/camara-aprueba-proyecto-que-sanciona-las-deepfakes-creadas-con-ia-con-multas-de-hasta-716-millones.shtml
+fuente: La Tercera, 21 de diciembre | https://www.latercera.com/politica/noticia/comision-de-futuro-despacha-proyecto-que-regula-la-creacion-y-difusion-de-imitaciones-digitales-con-ia/
+fuente: Radio Pauta, 22 de diciembre | https://www.pauta.cl/actualidad/2026/12/22/uso-no-consentido-de-imagen-y-voz-con-ia-avanza-proyecto-que-busca-sancionarlo.html
 fuente: EFE, en Swissinfo | https://www.swissinfo.ch/spa/chile-busca-multar-la-difusi%C3%B3n-de-deepfakes-creadas-con-ia-por-hasta-760.000-d%C3%B3lares/91792079
 
-La Cámara la aprobó en general en julio, con 128 votos a favor. Volvió a comisión para revisar el detalle; no encontramos votaciones posteriores.
+La Cámara la aprobó en general en julio, con 128 votos a favor. En diciembre la Comisión de Futuro terminó de revisar el detalle y la envió a la Sala; no encontramos esa votación.
 
 Busca que nadie pueda imitar tu imagen, tu cuerpo o tu voz con IA sin tu permiso.
 
