@@ -190,7 +190,8 @@ b{font-weight:600}
 .busca input,.busca select{font:inherit;color:inherit;background:var(--bg);border:1px solid light-dark(#8b91ab,#6b7296);border-radius:14px;min-height:52px;padding:0 18px;max-width:100%}.busca input{flex:1 1 200px}.busca .boton{min-height:52px}
 .fila{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:6px 32px;padding:20px 0}
 .fila h3{font-size:22px}.fila p{color:var(--soft);margin-top:6px;max-width:72ch}.fila a{text-decoration:none}.fila a:hover h3{color:var(--ac)}.fila .m{color:var(--soft)}
-.edis{margin-top:64px}#qn:not(:empty){margin-bottom:18px}
+.mes{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px}.mes select{font:inherit;color:inherit;background:var(--bg);border:1px solid light-dark(#8b91ab,#6b7296);border-radius:14px;min-height:46px;padding:0 14px}.hist{margin-top:40px}.dia>.ir{margin:-12px 0 20px}
+.edis{margin-top:64px}#qn:not(:empty),#hn:not(:empty){margin-bottom:18px}
 
 /* Aprender y Empezar */
 .invita{background:var(--tint);border-radius:32px;overflow:hidden;padding-right:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(26px,4vw,60px);text-decoration:none}.invita .marco{border-radius:0}.invita h2{font-size:clamp(30px,3.6vw,50px)}.invita p{font-size:19px;color:var(--soft);margin:14px 0 24px;max-width:44ch}

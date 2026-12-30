@@ -35,6 +35,14 @@ function iniciar(){
       $('.edis').hidden=!!(p.length||sec);$('#qn').textContent=!p.length&&!sec?'':n?cuenta(n):'Nada con esas palabras. Prueba con una más corta.'};
     q.value=par.get('q')||'';q.oninput=ver;$$('button',g).forEach(x=>x.onclick=()=>{sec=x.dataset.s;elige(g,x);ver()});ver();
   }
+  // Historial por fecha
+  const hm=$('#hm');
+  if(hm){
+    let sec=par.get('s')||'';const g=$('.filtro');
+    const ver=()=>{let n=0;$$('.hdia').forEach(d=>{const m=!hm.value||d.dataset.m===hm.value;let k=0;$$('.fila',d).forEach(f=>{const ok=m&&(!sec||f.dataset.s===sec);f.hidden=!ok;k+=ok});d.hidden=!k;n+=k});$('#hn').textContent=n?(n===1?'1 publicación':n+' publicaciones'):'No hay publicaciones de esa sección en ese mes.'};
+    const ini=$$('button',g).find(x=>x.dataset.s===sec);if(ini)elige(g,ini);else sec='';
+    $$('button',g).forEach(x=>x.onclick=()=>{sec=x.dataset.s;elige(g,x);ver()});hm.onchange=ver;ver();
+  }
   // Estante de lecturas: un libro sale del estante, gira y se abre.
   const rep=$('.repisa');
   if(rep){

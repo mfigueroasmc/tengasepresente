@@ -67,9 +67,13 @@ Campos según la sección:
 - cursos: `quien`, `duracion`, `inicio`, `costo`, `enlace`.
 - recomendaciones: `costo`, `sirve`, `enlace`.
 
+## Historial
+
+`historial/` se arma solo con todo lo que hay en `contenido/`. Por eso nunca se borra ni se reemplaza un archivo de un día anterior: cada edición agrega archivos nuevos con su fecha. Si algo publicado estaba mal, se corrige en su propio archivo.
+
 ## Titulares y En breve (portada)
 
-El carrusel se arma solo con lo último de cada sección, primero lo más reciente: seis noticias, dos novedades (antes las contrastadas; su primera frase es el titular, así que conviene que tenga hasta 120 caracteres), el último instructivo o curso, la última recomendación o proyecto de GitHub, el video más nuevo y la ley con el `cambio` más reciente que no esté ya en una noticia. Las noticias desde la 5 hasta la 8 también aparecen como titulares solo con texto; `etiqueta` (por ejemplo, Investigación) es el rótulo que las acompaña. Son opcionales.
+El carrusel se arma solo con lo último de cada sección, primero lo más reciente: hasta diez noticias, seis novedades (antes las contrastadas; su primera frase es el titular, así que conviene que tenga hasta 120 caracteres), el último instructivo o curso, la última recomendación o proyecto de GitHub, el video más nuevo y la ley con el cambio más reciente en `cambios.md` que no esté ya en una noticia. Las noticias desde la 5 hasta la 8 también aparecen como titulares solo con texto; `etiqueta` (por ejemplo, Investigación) es el rótulo que las acompaña. Son opcionales.
 
 `contenido/breves/AAAA-MM-DD.md` llena «En breve», hasta cuatro datos: `- AAAA-MM-DD | tema | texto | medio | enlace`. La fecha es la del hecho, no la de publicación. Nunca se publica una cifra sin fuente. Si un día no hay archivo nuevo, se mantiene el anterior.
 
@@ -99,7 +103,7 @@ Por qué importa o qué falta saber.
 `contenido/legislacion/leyes.md` tiene una ficha por ley y, al final, las fechas que vienen. Las cuatro primeras fichas y las cuatro fechas más próximas salen en la portada; las fechas vencidas desaparecen solas.
 
 - `etapas` va separada por ` / ` y `etapa` es el número de la actual. Debajo, dos párrafos: en qué está y qué cambia para el lector.
-- `cambio: AAAA-MM-DD`, debajo de `etapa`, es la fecha del último hecho comprobado de esa ley. Actualizarla cada vez que la ley avance: decide cuál sale en el carrusel.
+- Cada vez que una ley avance, se agrega una línea en `contenido/legislacion/cambios.md`, con la fecha del hecho y su fuente. El nombre debe ser igual al de la ficha. Esas líneas forman el historial y deciden qué ley sale en el carrusel.
 - Solo se mueve una etapa con una fuente oficial o dos medios. Actualizar siempre la línea `revisada`, y solo si de verdad se revisó.
 - Una fecha legal se comprueba en BCN, el Diario Oficial o el sitio del Congreso: muchas páginas quedan desactualizadas.
 - No es asesoría legal ni toma partido.
