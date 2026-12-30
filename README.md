@@ -9,6 +9,7 @@ Se publica en https://www.tengasepresente.com con GitHub Pages, desde la rama `m
 - `img/tema/`: imágenes 3D propias, tres variantes por tema, y los íconos de la portada.
 - `empezar.md`, `acerca.md` y `privacidad.md`: textos de esas páginas.
 - `taller/`: vista previa, imagen para compartir y `emblemas.py`, que crea las imágenes 3D con Blender (`pip install bpy`).
+- `iconos.mjs`, `iconos.svg` y `contenido/iconos.md`: íconos de las publicaciones solo con texto (dibujos de Lucide, licencia ISC).
 - `fuentes/`: tipografía Inter (licencia SIL OFL).
 - `estilo.css` y `sitio.js`: diseño y comportamiento.
 - `GUIA-EDITORIAL.md`: criterios y formato de cada edición.

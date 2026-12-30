@@ -114,8 +114,15 @@ Por qué importa o qué falta saber.
 
 ## Diccionario y A quién seguir
 
-- `contenido/glosario.md`: `- Palabra | qué es | en la práctica`. Si una noticia usa un término que un lector nuevo no conoce y falta aquí, proponerlo.
+- `contenido/glosario.md`: `- Palabra | qué es | en la práctica`. Debajo, con dos espacios al inicio, `mas:` (cómo funciona y por qué importa, tres o cuatro frases), `ejemplo:` (una situación cotidiana) y `ver:` (una o dos palabras del mismo diccionario, separadas por coma). Si una noticia usa un término que un lector nuevo no conoce y falta aquí, proponerlo.
 - `contenido/seguir.md`: `- Nombre | enlace | dato | qué aporta`. La lista la aprueba Leugim. Descripciones neutras, de personas públicas y por su trabajo público. Actualizar cifras y la línea `revisado` una vez al mes.
+
+## Íconos
+
+Toda publicación que se muestra solo con texto lleva un ícono según su tema. Al construir el sitio, `iconos.mjs` elige uno que nadie más tenga y lo anota en `contenido/iconos.md`; si todos los que calzan ya están usados, repite el dibujo con otro color. Lo ya publicado conserva el suyo.
+
+- Después de construir, mirar las líneas nuevas de `contenido/iconos.md`. Si un ícono no calza, se cambia ahí por otro nombre de la lista de `iconos.mjs` y se construye de nuevo.
+- Para sumar dibujos, se agregan a `iconos.mjs` con sus palabras y se corre `taller/iconos.mjs`.
 
 ## Lecturas
 

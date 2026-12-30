@@ -1,0 +1,270 @@
+# Íconos de las publicaciones que se muestran solo con texto. Se llena solo; ver GUIA-EDITORIAL.md.
+- instructivos/comprobar-respuesta/ | search | 0
+- recomendaciones/gemini-notebook/ | book-open-check | 1
+- cursos/hazlo-con-ia/ | graduation-cap | 2
+- noticias/senado-ley-ia/ | scale | 3
+- instructivos/acta-a-tareas/ | list-checks | 4
+- noticias/complementos-falsos/ | puzzle | 5
+- cursos/elementos-de-ia/ | brain | 0
+- recomendaciones/lm-studio/ | laptop | 1
+- noticias/bbva-agentes/ | credit-card | 2
+- instructivos/delegar-a-un-agente/ | mouse-pointer-click | 3
+- cursos/upm-ia-para-todos/ | lightbulb | 4
+- noticias/modelos-nuevos/ | banknote | 5
+- noticias/ia-que-investiga/ | flask-conical | 0
+- noticias/centros-datos-norte/ | plug-zap | 1
+- noticias/tamizaje-ocular/ | stethoscope | 2
+- noticias/marcas-contenido-ia/ | stamp | 3
+- Ley de inteligencia artificial | landmark | 4
+- Nueva ley de datos personales | calendar-clock | 5
+- Ley sobre deepfakes | venetian-mask | 0
+- Ley de IA de la Unión Europea | euro | 1
+- Marco legal de la IA | vote | 2
+- Ley 31814 y su reglamento | scroll-text | 3
+- Ley general de IA | megaphone | 4
+- Ley Básica de IA | globe | 5
+- Sin una ley federal de IA | flag | 0
+- https://x.com/KalshiAI/status/2137240937168281642 | cpu | 1
+- https://x.com/TheHackersNews/status/2137576495757594881 | lock | 2
+- https://x.com/Rainmaker1973/status/2137563471789379851 | heart-pulse | 3
+- https://x.com/higgsfield/status/2137579325780271563 | clapperboard | 4
+- https://x.com/Cloudflare/status/2137569038721048926 | medal | 5
+- https://x.com/ml_perception/status/2137205301606842704 | lock-open | 0
+- https://x.com/trq212/status/2136923689232855137 | notebook-pen | 1
+- https://x.com/addyosmani/status/2137276318526148657 | user-x | 2
+- https://x.com/simonw/status/2137121683232461003 | wifi-off | 3
+- https://x.com/bcherny/status/2136982786435379599 | wrench | 4
+- https://x.com/rasbt/status/2137562319932498005 | focus | 5
+- https://x.com/swyx/status/2137315027711643712 | chart-network | 0
+- https://github.com/open-webui/open-webui/releases/tag/v0.14.3 | shield-check | 1
+- https://github.com/langgenius/dify/releases/tag/1.21.1 | workflow | 2
+- https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.21.0 | key-round | 3
+- https://github.com/ollama/ollama/releases/tag/v0.40.26 | hard-drive | 5
+- https://www.latamgpt.org/en/resources | languages | 5
+- https://github.com/docling-project/docling | file-text | 0
+- https://github.com/ggml-org/whisper.cpp | mic | 1
+- https://github.com/NVlabs/nanolize | armchair | 2
+- https://huggingface.co/models | boxes | 3
+- https://github.com/trending | trending-up | 4
+- https://ollama.com/library | library-big | 5
+- https://agentgid.com/news/analysis/how-many-mcp-servers-are-there/ | cable | 0
+- https://jacar.es/modelos-abiertos-noviembre-diciembre-2026/ | memory-stick | 1
+- https://safeguard.sh/resources/blog/is-ai-getting-cheaper-cost-per-token-trends-and-caveats | trending-down | 2
+- https://cenia.cl/2026/08/19/estudio-revela-que-modelos-predictivos-discriminan-a-las-mujeres-y-sectores-con-menos-educacion-en-chile/ | users-round | 3
+- LJXDQSw6bw0 | hand | 4
+- yzara1wu-f0 | shield-alert | 5
+- HNILU_VZa-4 | bug | 0
+- eJA9B0K48UQ | trophy | 1
+- Ge2cWYMgd_0 | app-window | 2
+- B0ptyJguphY | gauge | 3
+- ql87KN8uo_U | rocket | 4
+- 3BAlR2R_Zzs | git-branch | 5
+- xRc3-9G5Boo | bot | 0
+- Z3TDGdWGcCY | smartphone | 1
+- UsMKoY-e6nY | compass | 2
+- Pbn-i8GBU2E | timer | 3
+- instructivos/clave-familiar/ | audio-lines | 4
+- noticias/robo-codigo-gemini/ | square-terminal | 5
+- noticias/imitaciones-con-ia/ | scan-face | 0
+- noticias/centros-datos-santiago/ | factory | 1
+- cursos/certificado-ciberseguridad-google/ | badge-check | 2
+- noticias/declaraciones-seguridad-ia/ | gavel | 3
+- https://x.com/StanfordHAI/status/2138092962944827649 | briefcase | 4
+- https://x.com/Alibaba_Qwen/status/2138184689110405281 | palette | 5
+- https://x.com/Kimi_Moonshot/status/2138113841242529881 | dna | 0
+- https://x.com/JeffDean/status/2138070510382821494 | presentation | 1
+- https://github.com/microsoft/markitdown | file-output | 2
+- VFamaT0uaH8 | newspaper | 3
+- f2D4wYh1FRM | sparkles | 4
+- Kp_RD-ceai8 | message-circle-question | 5
+- Interbank apagó sus canales para frenar un ataque con herramientas de IA | siren | 0
+- Microsoft leyó las conversaciones de atacantes con sus agentes de IA | server | 1
+- Una evaluación externa halla puntos débiles en el control de los agentes de Anthropic | search-check | 2
+- Google DeepMind presenta un supervisor que revisa a los agentes antes de que actúen | traffic-cone | 3
+- Investigadores esconden órdenes para la IA dentro de imágenes | eye-off | 4
+- 531 sitios web intentan que los agentes de programación entreguen el código | code-xml | 5
+- El FBI advierte sobre ataques automatizados con IA y publica señales para detectarlos | radar | 0
+- La ANCI explica cómo prepararse en Chile ante ataques hechos con IA | map-pin | 1
+- b:https://github.com/lfnovo/open-notebook | laptop | 0
+- b:https://github.com/Zackriya-Solutions/meetily | mic | 1
+- b:https://github.com/LibreTranslate/LibreTranslate | server | 2
+- b:https://github.com/docusealco/docuseal | map-pin | 3
+- b:https://github.com/OpenCut-app/OpenCut | brain | 4
+- b:https://github.com/f/prompts.chat | messages-square | 5
+- b:https://github.com/microsoft/ai-agents-for-beginners | cloud | 0
+- b:https://github.com/anomalyco/opencode | bot | 1
+- b:https://github.com/google-gemini/gemini-cli | sparkles | 2
+- b:https://github.com/google-antigravity/antigravity-cli | square-terminal | 3
+- b:https://github.com/github/copilot-cli | git-branch | 4
+- b:https://github.com/QwenLM/qwen-code | building-2 | 5
+- b:https://github.com/deepseek-ai/deepseek-harness | puzzle | 0
+- b:https://github.com/codewhale-hq/Codewhale | bot | 2
+- b:https://github.com/CodebuffAI/freebuff | piggy-bank | 2
+- b:https://github.com/build-with-groq/groq-code-cli | square-terminal | 4
+- b:https://github.com/earendil-works/pi | bot | 4
+- b:https://github.com/warpdotdev/warp | plug | 5
+- b:https://github.com/stablyai/orca | square-terminal | 0
+- b:https://github.com/ctrlnode-ai/ctrlnode | cable | 1
+- b:https://github.com/gronxb/codex-relay | smartphone | 2
+- b:https://github.com/rebel0789/codexpro | users | 3
+- b:https://github.com/frontman-ai/frontman | mouse-pointer-click | 4
+- b:https://github.com/ammaarreshi/gemma-chat | cpu | 5
+- b:https://github.com/github/spec-kit | wrench | 0
+- b:https://github.com/google/elephant-goldfish-model | code-xml | 1
+- b:https://github.com/Graphify-Labs/graphify | file-text | 2
+- b:https://github.com/colbymchenry/codegraph | search | 3
+- b:https://github.com/cloudspannerecosystem/spannercg | app-window | 4
+- b:https://github.com/headroomlabs-ai/headroom | trending-down | 5
+- b:https://github.com/morluto/rea | brain | 0
+- b:https://github.com/Zen-Open-Source/PasteLocal | server | 1
+- b:https://github.com/mattpocock/skills | puzzle | 2
+- b:https://github.com/dotnet/skills | trophy | 3
+- b:https://github.com/google/skills | puzzle | 4
+- b:https://github.com/microsoft/azure-skills | puzzle | 5
+- b:https://github.com/openai/plugins | puzzle | 1
+- b:https://github.com/GoogleChrome/modern-web-guidance | globe | 1
+- b:https://github.com/agentplugins/agent-plugins-spec | bot | 3
+- b:https://github.com/QwenLM/Qwen-MM-Plugins | image | 3
+- b:https://github.com/bradautomates/claude-video | clapperboard | 4
+- b:https://github.com/iOfficeAI/OfficeCLI | file-output | 5
+- b:https://github.com/bytedance/deer-flow | microscope | 0
+- b:https://github.com/google-research/harness2 | briefcase | 1
+- b:https://github.com/CopilotKit/CopilotKit | smartphone | 3
+- b:https://github.com/CopilotKit/OpenBot | package | 3
+- b:https://github.com/different-ai/openwork | briefcase | 4
+- b:https://github.com/odysseus-dev/odysseus | messages-square | 0
+- b:https://github.com/block/buzz | users | 0
+- b:https://github.com/openclaw/openclaw-windows-node | app-window | 1
+- b:https://github.com/garrytan/gbrain | memory-stick | 2
+- b:https://github.com/topoteretes/cognee | cable | 3
+- b:https://github.com/TencentCloud/TencentDB-Agent-Memory | memory-stick | 4
+- b:https://github.com/alibaba/page-agent | globe | 5
+- b:https://github.com/browser-use/jev-ultrafast | flask-conical | 0
+- b:https://github.com/microsoft/CUAWright | mouse-pointer-click | 1
+- b:https://github.com/cheaper-inference/OmniRoute | search-check | 2
+- b:https://github.com/Shubhamsaboo/awesome-llm-apps | app-window | 3
+- b:https://github.com/elie222/inbox-zero | sparkles | 4
+- b:https://github.com/ai-job-search-dev/ai-job-search | search-check | 5
+- b:https://github.com/microsoft/graphrag | zap | 0
+- b:https://github.com/firecrawl/pdf-inspector | pen-line | 1
+- b:https://github.com/47thtechcorner/RayCodes_LangExtract | file-text | 3
+- b:https://github.com/google/magika | clapperboard | 3
+- b:https://github.com/alibaba/zvec | database | 4
+- b:https://github.com/TabularisDB/tabularis | file-text | 5
+- b:https://github.com/google-research/timesfm | timer | 0
+- b:https://github.com/opengeos/GeoLibre | smartphone | 1
+- b:https://github.com/TanStack/charts | globe | 2
+- b:https://github.com/dream-num/univer | plug | 3
+- b:https://github.com/karpathy/nanoGPT | brain-circuit | 4
+- b:https://github.com/microsoft/BitNet | search | 5
+- b:https://github.com/google-ai-edge/LiteRT | microscope | 1
+- b:https://github.com/midudev/runonweb.ai | microscope | 2
+- b:https://github.com/mizorewww/laya-coreml | wifi-off | 2
+- b:https://github.com/pinokiocomputer/pinokio | laptop | 3
+- b:https://github.com/xai-org/grok-1 | microscope | 4
+- b:https://github.com/xai-org/grok-prompts | sparkles | 5
+- b:https://github.com/xai-org/x-algorithm | square-terminal | 1
+- b:https://github.com/ultralytics/ultralytics | stamp | 1
+- b:https://github.com/soofi-project/Soofi-Pretraining | lock-open | 2
+- b:https://github.com/DeepCybo-PhysAI/360-JEPA | image | 4
+- b:https://github.com/QwenLM/Qwen-Image-2.1 | armchair | 4
+- b:https://github.com/heygen-com/hyperframes | palette | 5
+- b:https://github.com/OpenMontageInc/OpenMontage | lightbulb | 0
+- b:https://github.com/HKUDS/ViMax | armchair | 1
+- b:https://github.com/harry0703/MoneyPrinterTurbo | clapperboard | 2
+- b:https://github.com/graphdeco-inria/gaussian-splatting | image | 5
+- b:https://github.com/tangency-labs/solidcraft | palette | 4
+- b:https://github.com/per-simmons/unreal-agent-harness | armchair | 5
+- b:https://github.com/cartesiancs/map3d | armchair | 0
+- b:https://github.com/cclank/cell-architecture-studio | mouse-pointer-click | 2
+- b:https://github.com/bilawalsidhu/gods-eye-view | image | 2
+- b:https://github.com/mintdotgg/mint-playground | clapperboard | 5
+- b:https://github.com/sophiamyang/finger-frame-effect | landmark | 4
+- b:https://github.com/MariyaSha/FaceRecognition | scan-face | 5
+- b:https://github.com/debpalash/VoiceStudio | audio-lines | 0
+- b:https://github.com/jamiepine/voicebox | chart-column | 1
+- b:https://github.com/microsoft/VibeVoice | audio-lines | 2
+- b:https://github.com/k2-fsa/OmniVoice | file-output | 3
+- b:https://github.com/kyutai-labs/pocket-tts | circuit-board | 4
+- b:https://github.com/abus-aikorea/voice-pro | mic | 5
+- b:https://github.com/nexu-io/open-design | presentation | 0
+- b:https://github.com/OpenCoworkAI/open-codesign | presentation | 1
+- b:https://github.com/Leonxlnx/taste-skill | palette | 2
+- b:https://github.com/Nutlope/hallmark | palette | 3
+- b:https://github.com/tt-a1i/archify | lightbulb | 4
+- b:https://github.com/cathrynlavery/diagram-design | palette | 0
+- b:https://github.com/thesysdev/openui | zap | 1
+- b:https://github.com/Jakubantalik/Libraries.dev | palette | 1
+- b:https://github.com/tldraw/tldraw | plug | 2
+- b:https://github.com/gkurt/tegaki | pen-line | 3
+- b:https://github.com/Subhan-code/Monocharts | palette | 4
+- b:https://github.com/kargulstudio/calender-app-design | stamp | 5
+- b:https://github.com/JCodesMore/ai-website-cloner-template | stamp | 0
+- b:https://github.com/google/fonts | palette | 1
+- b:https://github.com/google/material-design-icons | palette | 2
+- b:https://github.com/cloudflare/security-audit-skill | shield-check | 3
+- b:https://github.com/openai/codex-security | bug | 4
+- b:https://github.com/crowdsecurity/crowdsec | siren | 5
+- b:https://github.com/mukul975/Anthropic-Cybersecurity-Skills | shield-check | 0
+- b:https://github.com/scadastrangelove/awesome-ai-security-tools | notebook-pen | 1
+- b:https://github.com/twentyhq/twenty | briefcase | 2
+- b:https://github.com/documenso/documenso | file-text | 4
+- b:https://github.com/papermark/papermark | briefcase | 5
+- b:https://github.com/gitroomhq/postiz-app | megaphone | 5
+- b:https://github.com/requarks/wiki | users | 1
+- b:https://github.com/anyproto/anytype-ts | users | 2
+- b:https://github.com/HKUDS/Vibe-Trading | banknote | 2
+- b:https://github.com/oblien/openship | chart-network | 3
+- b:https://github.com/floci-io/floci | venetian-mask | 4
+- b:https://github.com/public-apis/public-apis | notebook-pen | 5
+- b:https://github.com/DigitalPlatDev/FreeDomain | piggy-bank | 0
+- b:https://github.com/PowerShell/PowerShell | chart-network | 1
+- b:https://github.com/microsoft/winappCli | chart-network | 2
+- b:https://github.com/microsoft/azurelinux | chart-network | 4
+- b:https://github.com/jellyfin/jellyfin | server | 4
+- b:https://github.com/anefzaoui/misterdownloadmanager | chart-network | 5
+- b:https://github.com/averygan/reclip | stamp | 2
+- b:https://github.com/AhmadIbrahiim/Website-downloader | stamp | 3
+- b:https://github.com/rohitg00/ai-engineering-from-scratch | presentation | 2
+- b:https://github.com/alarcon7a/youtube-tutorial-sources | languages | 3
+- b:https://github.com/juancamba/youtube-net | languages | 4
+- b:https://github.com/philippeschots-cloud/seemajor | hard-drive | 5
+- b:https://libropython.es/ | book-open | 0
+- b:https://deepwiki.com/ | message-circle-question | 1
+- b:https://publicapis.io/ | banknote | 3
+- b:https://namethatui.com/?platform=web | plug-zap | 3
+- b:https://claudskills.com/ | boxes | 4
+- b:https://app.diagrams.net/ | mouse-pointer-click | 5
+- b:https://rosencharts.com/ | factory | 0
+- g:Inteligencia artificial generativa | sparkles | 0
+- g:Asistente o chatbot | messages-square | 1
+- g:Modelo de lenguaje | brain-circuit | 2
+- g:Prompt | pen-line | 3
+- g:Alucinación | circle-help | 4
+- g:Token | text-cursor-input | 5
+- g:Ventana de contexto | app-window | 0
+- g:Multimodal | layers | 1
+- g:Modelo que razona | brain | 2
+- g:Agente | bot | 3
+- g:Complemento o habilidad | puzzle | 4
+- g:RAG | book-open-check | 5
+- g:API | plug | 0
+- g:MCP | cable | 1
+- g:IA local | laptop | 2
+- g:Modelo abierto | lock-open | 3
+- g:Pesos | hard-drive | 4
+- g:Entrenamiento | dumbbell | 5
+- g:Inferencia | zap | 0
+- g:Ajuste fino | sliders-horizontal | 1
+- g:GPU | cpu | 2
+- g:Centro de datos | factory | 3
+- g:Benchmark | trophy | 4
+- g:Deepfake | venetian-mask | 5
+- g:Phishing | fish-symbol | 0
+- g:Verificación en dos pasos | badge-check | 1
+- g:Cifrado | lock | 2
+- g:Sesgo | users-round | 3
+- g:Inyección de instrucciones | syringe | 4
+- g:Dato personal | fingerprint | 5
+- g:Aprobar en general | landmark | 0
+- g:Indicación | scroll-text | 1

@@ -17,6 +17,6 @@ const p=join(v,'index.html');
 writeFileSync(p,readFileSync(p,'utf8').replace('</body>',()=>ruta+'\n</body>').replace(/<title>[^<]*<\/title>/,'<title>Téngase presente</title>\n<meta name="claude:search" content="Diario digital en español sobre inteligencia artificial: noticias con fuentes, instructivos, cursos y herramientas. Portada azul lapislázuli con guía de navegación, seguimiento de leyes por etapas, ilustraciones por tema y buscador. También: revista, blog, portal de noticias.">'));
 for(const f of['robots.txt','ads.txt','sitemap.xml','404.html'])rmSync(join(v,f),{force:true});
 // En la vista previa los archivos no llevan número de versión.
-const todos=d=>readdirSync(d).forEach(n=>{const f=join(d,n);if(statSync(f).isDirectory())todos(f);else if(f.endsWith('.html'))writeFileSync(f,readFileSync(f,'utf8').replace(/(estilo\.css|sitio\.js|\.webp)\?v=\w+/g,'$1').replace(/<script async src="https:\/\/pagead2[^>]*><\/script>\n?/,''))});todos(v);
+const todos=d=>readdirSync(d).forEach(n=>{const f=join(d,n);if(statSync(f).isDirectory())todos(f);else if(f.endsWith('.html'))writeFileSync(f,readFileSync(f,'utf8').replace(/(estilo\.css|sitio\.js|\.webp|iconos\.svg)\?v=\w+/g,'$1').replace(/<script async src="https:\/\/pagead2[^>]*><\/script>\n?/,''))});todos(v);
 const l=[],r=d=>readdirSync(d).forEach(n=>{const f=join(d,n);statSync(f).isDirectory()?r(f):l.push({as:relative(v,f),path:f})});r(v);
 console.log(JSON.stringify(l));
