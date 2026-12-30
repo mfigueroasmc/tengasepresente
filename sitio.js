@@ -102,6 +102,6 @@ function iniciar(){
   // La foto de la tarjeta se convierte en la foto del artículo.
   $$('.nota a,.lam a').forEach(a=>a.addEventListener('click',()=>{const f=$('.ilu',a);if(f)f.style.viewTransitionName='foto'}));
   // Leyes por país
-  if($('.ley.larga')){const g=$('.filtro');$$('button',g).forEach(x=>x.onclick=()=>{elige(g,x);$$('.ley.larga').forEach(l=>l.hidden=!!x.dataset.p&&l.dataset.p!==x.dataset.p)})}
+  if($('.ley.larga[data-p]')){const g=$('.filtro');$$('button',g).forEach(x=>x.onclick=()=>{elige(g,x);$$('.ley.larga').forEach(l=>l.hidden=!!x.dataset.p&&l.dataset.p!==x.dataset.p)})}
 }
 iniciar();

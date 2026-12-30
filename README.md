@@ -13,7 +13,7 @@ Se publica en https://www.tengasepresente.com con GitHub Pages, desde la rama `m
 - `estilo.css` y `sitio.js`: diseño y comportamiento.
 - `GUIA-EDITORIAL.md`: criterios y formato de cada edición.
 
-Las carpetas `noticias/`, `novedades/`, `legislacion/`, `aprender/`, `empezar/`, `instructivos/`, `cursos/`, `herramientas/`, `recomendaciones/`, `github/`, `videos/`, `ediciones/`, `archivo/`, `historial/`, `miscelaneos/`, `privacidad/` y `acerca/`
+Las carpetas `noticias/`, `novedades/`, `legislacion/`, `aprender/`, `empezar/`, `instructivos/`, `cursos/`, `herramientas/`, `recomendaciones/`, `github/`, `videos/`, `ediciones/`, `archivo/`, `historial/`, `miscelaneos/`, `ciberseguridad/`, `privacidad/` y `acerca/`
 se regeneran completas en cada construcción. No las edites a mano.
 
 No guardes claves en este repositorio: es público.

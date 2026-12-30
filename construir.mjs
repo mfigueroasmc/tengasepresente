@@ -100,6 +100,17 @@ const fechasClave=n=>`<ul class="hitos">${proximos(hoy).slice(0,n).map(h=>`<li><
 const grupos=(f,min)=>{const g=[];if(!existsSync(f))return g;for(const l of readFileSync(f,'utf8').replace(/\r/g,'').split('\n')){if(l.startsWith('# '))g.push({t:l.slice(2).trim(),i:[],fu:[]});else if(l.startsWith('fuente: '))g.at(-1).fu.push(l.slice(8).split(' | '));else if(l.startsWith('- ')){const x=l.slice(2).split(' | ').map(y=>y.trim());if(x.length<(g.at(-1).t==='Visitas'?2:min))throw Error(f+': revisa "'+l+'"');g.at(-1).i.push(x)}}return g};
 const glos=grupos('contenido/glosario.md',3),segT=grupos('contenido/seguir.md',4),seg=segT.filter(g=>g.t!=='Visitas'),visitas=segT.find(g=>g.t==='Visitas'),segDia=(existsSync('contenido/seguir.md')&&readFileSync('contenido/seguir.md','utf8').match(/^revisado: (\S+)/m)?.[1])||hoy;
 
+// Ciberseguridad: artículos leídos y resumidos, del más nuevo al más antiguo.
+const FCI='contenido/ciberseguridad.md',CIB=[];let cibDia='',cibTam=[];
+if(existsSync(FCI))for(const l of readFileSync(FCI,'utf8').replace(/\r/g,'').split('\n')){
+  const [,k,v]=l.match(/^(\w+): (.+)$/)||[],c=CIB.at(-1);
+  if(l.startsWith('# '))CIB.push({t:l.slice(2).trim(),fu:[]});
+  else if(k==='revisado')cibDia=v;else if(k==='tambien')cibTam=v.split(',').map(x=>x.trim());
+  else if(k==='fuente'){const f=v.split(' | ');if(!/^https:\/\/\S+$/.test(f[1]||''))throw Error('ciberseguridad.md: revisa "'+l+'"');c.fu.push(f)}
+  else if(k)c[k]=v.trim();else if(l.trim())throw Error('ciberseguridad.md: revisa "'+l+'"');
+}
+CIB.forEach((c,i)=>{if(!/^\d{4}-\d\d-\d\d$/.test(c.fecha||'')||!/^\d{4}-\d\d-\d\d$/.test(c.publicado||'')||!c.tipo||!c.resumen||!c.hacer||!c.fu.length||!TEMAS.includes(c.tema))throw Error('ciberseguridad.md: faltan datos en "'+c.t+'"')});
+CIB.sort((a,b)=>b.fecha.localeCompare(a.fecha));
 // Lecturas: libros, guías y estudios gratuitos, siempre con enlace al sitio original.
 // Misceláneos: los otros blogs de Leugim y sus cinco publicaciones más recientes, para el menú y la página con carrusel.
 const FM='contenido/miscelaneos.md',MIS=[];let misDia='';
@@ -125,16 +136,18 @@ const nl=lect.reduce((n,g)=>n+g.i.length,0);
 const PIEL=[['#8fc6fb','#16233f'],['#b9a6fb','#1f1840'],['#ffffff','#23263a'],['#f6b3e2','#3b1435'],['#86e0d3','#0c3431'],['#ffc994','#40230a']];
 const tomos=lect.flatMap((g,k)=>g.i.map((l,i)=>({...l,k,tema:g.t,ilu:g.ilu,piel:PIEL[(k*2+i)%PIEL.length],g:44+(l.titulo.length*7+i*5)%22,h:88+(l.titulo.length*5+k*3)%13})));
 
-// Menú: seis entradas; las secciones antiguas conservan su dirección.
-const MENU=[['noticias/','Noticias',['noticias']],['novedades/','Novedades IA',['novedades','seguir']],['legislacion/','Legislación',['legislacion','chile']],['aprender/','Aprender',['aprender','diccionario','lecturas','instructivos','cursos','empezar']],['herramientas/','Herramientas',['herramientas','recomendaciones','github']],['videos/','Videos',['videos']]];
+// Menú: siete entradas; las secciones antiguas conservan su dirección.
+const MENU=[['noticias/','Noticias',['noticias']],['novedades/','Novedades IA',['novedades','seguir']],['legislacion/','Legislación',['legislacion','chile']],['ciberseguridad/','Ciberseguridad',['ciberseguridad']],['aprender/','Aprender',['aprender','diccionario','lecturas','instructivos','cursos','empezar']],['herramientas/','Herramientas',['herramientas','recomendaciones','github']],['videos/','Videos',['videos']]];
 const SUB={novedades:[['novedades/','Se comenta en X'],['seguir/','A quién seguir']],legislacion:[['legislacion/','Leyes'],['chile/','IA en Chile']],aprender:[['aprender/','Resumen'],['empezar/','Empezar desde cero'],['instructivos/','Instructivos'],['cursos/','Cursos'],['lecturas/','Lecturas'],['diccionario/','Diccionario']],herramientas:[['herramientas/','Resumen'],['recomendaciones/','Recomendadas'],['github/','GitHub']]};
 const LUPA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
-const MARCA='<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56c2f7"/><stop offset=".55" stop-color="#5b7ef0"/><stop offset="1" stop-color="#a06bea"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mg)"/><path d="M8 9h16v5h-5.4v11h-5.2V14H8z" fill="#fff"/><circle cx="24.2" cy="22.6" r="3.1" fill="#ffd9f3"/></svg>';
+// La mano del blog tengasepresente.blogspot.com, redibujada con los colores del sitio. También es el ícono de la pestaña.
+const MARCA='<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56c2f7"/><stop offset=".55" stop-color="#5b7ef0"/><stop offset="1" stop-color="#a06bea"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mg)"/><path d="M8.6 6.6V19c0 4.6 2.5 6.7 6.2 6.7h2.6c3.7 0 6.2-2.1 6.2-6.7v-3.8M13.8 11v1.9M18.7 12.7v4.9M9.6 21.8l4.5-4.5" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Publicidad de Google AdSense: el código va en todas las páginas, menos la de error 404. taller/vista.mjs lo quita de la vista previa.
 const ADS='ca-pub-0244467786306168';
 // Versión según el contenido, para que nadie vea estilos antiguos guardados en su navegador.
 const VER=f=>createHash('sha256').update(readFileSync(f)).digest('hex').slice(0,8);
+const VI=createHash('sha256').update(MARCA).digest('hex').slice(0,8);
 function pagina({ruta,titulo,desc,fecha=hoy,cuerpo,actual,tipo='website',ld}){
   const R='../'.repeat(ruta.split('/').length-1)||'./',img=existsSync(`img/${fecha}.png`)?`img/${fecha}.png`:'';
   const nav=MENU.map(([u,t,k])=>`<a href="${R}${u}"${k.includes(actual)?' aria-current="page"':''}>${t}</a>`).join('');
@@ -158,7 +171,7 @@ function pagina({ruta,titulo,desc,fecha=hoy,cuerpo,actual,tipo='website',ld}){
 <meta property="og:image" content="${URL_}/${img}">
 <meta name="twitter:card" content="summary_large_image">`:''}
 <script type="application/ld+json">${JSON.stringify(ld||{'@context':'https://schema.org','@type':ruta?'WebPage':'WebSite',name:ruta?titulo:'Téngase presente',url:`${URL_}/${ruta}`,description:desc,inLanguage:'es-CL',...(ruta?{}:{publisher:{'@type':'Organization',name:'Téngase presente',url:URL_+'/'},potentialAction:{'@type':'SearchAction',target:URL_+'/archivo/?q={q}','query-input':'required name=q'}})}).replace(/</g,'\\u003c')}</script>
-<link rel="icon" href="${R}icono.svg" type="image/svg+xml">
+<link rel="icon" href="${R}icono.svg?v=${VI}" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Téngase presente" href="${R}feed.xml">
 <link rel="preload" href="${R}fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${R}estilo.css?v=${VER('estilo.css')}">
@@ -174,7 +187,7 @@ ${cuerpo}
 </main>
 <footer><div class="in">
 <div class="quien"><a class="marca" href="${R}">${MARCA}Téngase presente</a><p>Inteligencia artificial y tecnología, explicadas cada día para usarlas mejor. Lo dirige Leugim Figueroa desde Concepción, Chile.</p></div>
-<div><h2>Al día</h2><ul><li><a href="${R}noticias/">Noticias</a></li><li><a href="${R}novedades/">Novedades IA</a></li><li><a href="${R}legislacion/">Legislación</a></li><li><a href="${R}chile/">IA en Chile</a></li><li><a href="${R}seguir/">A quién seguir</a></li><li><a href="${R}videos/">Videos</a></li></ul></div>
+<div><h2>Al día</h2><ul><li><a href="${R}noticias/">Noticias</a></li><li><a href="${R}novedades/">Novedades IA</a></li><li><a href="${R}legislacion/">Legislación</a></li><li><a href="${R}ciberseguridad/">Ciberseguridad</a></li><li><a href="${R}chile/">IA en Chile</a></li><li><a href="${R}seguir/">A quién seguir</a></li><li><a href="${R}videos/">Videos</a></li></ul></div>
 <div><h2>Aprender y usar</h2><ul><li><a href="${R}empezar/">Empezar desde cero</a></li><li><a href="${R}instructivos/">Instructivos</a></li><li><a href="${R}cursos/">Cursos</a></li><li><a href="${R}lecturas/">Lecturas</a></li><li><a href="${R}diccionario/">Diccionario</a></li><li><a href="${R}recomendaciones/">Herramientas recomendadas</a></li><li><a href="${R}github/">GitHub</a></li></ul></div>
 <div><h2>El sitio</h2><ul><li><a href="${R}acerca/">Quién escribe y cómo</a></li><li><a href="${R}privacidad/">Privacidad y publicidad</a></li><li><a href="${R}archivo/">Buscador</a></li><li><a href="${R}historial/">Historial por fecha</a></li><li><a href="${R}miscelaneos/">Misceláneos</a></li><li><a href="${R}feed.xml">Suscripción RSS</a></li><li><a href="https://twitter.com/Leugimfigueroa">@Leugimfigueroa</a></li></ul></div>
 </div></footer>
@@ -224,6 +237,8 @@ function carrusel(){
   const he=nuevo('recomendaciones'),gd=git[0],g=gd?.items.find(x=>x.tipo!=='sitio');
   if(g&&(!he||gd.fecha>he.fecha))otras.push({f:gd.fecha,rot:'Herramientas',dato:g.dato,t:g.nombre,b:frases(g.texto[0])[0],u:'github/#'+ancla(g.nombre),tema:'chip',boton:'Ver en GitHub'});
   else if(he)otras.push({...pub(he,'Herramientas','Conocer la herramienta'),dato:he.costo||'Recomendada'});
+  // Ciberseguridad: el artículo más reciente.
+  const ci=CIB[0];if(ci)otras.push({f:ci.publicado,rot:'Ciberseguridad',dato:corta(ci.fecha),t:ci.t,b:frases(ci.resumen)[0],u:'ciberseguridad/#'+ancla(ci.t),tema:ci.tema,boton:'Leer el resumen'});
   const vi=[...(vids[0]?.items||[])].sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];
   if(vi)otras.push({f:vids[0].fecha,rot:'Videos',dato:`${vi.canal}, ${vi.dura}`,t:vi.titulo,b:vi.texto[0],u:'videos/#v-'+vi.id,tema:'ventana',boton:'Ver el video'});
   // Ley: la del cambio más reciente, salvo que una noticia del carrusel ya la cubra.
@@ -245,7 +260,7 @@ const lamina=(l,R)=>l.map((s,i)=>`<article class="lam v${s.v}"><a href="${/^http
 // El mismo carrusel sirve para la portada y para Misceláneos.
 const carro=(l,R,nombre,enlace)=>`<section class="carro" aria-label="${nombre}"><div class="pista">${lamina(l,R)}</div><div class="in guias"><button type="button" class="flecha" data-d="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="flecha" data-d="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="flecha alto" aria-label="Detener el avance automático"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="para" d="M9 6v12M15 6v12"/><path class="va" d="M8 5.5l10 6.5-10 6.5z"/></svg></button><span class="linea-p"><i></i></span><span class="cuenta" aria-hidden="true"></span>${enlace}</div></section>`;
 function portada(){
-  const R='./',ins=reciente('instructivos',hoy,3),cur=reciente('cursos',hoy,3),rec=reciente('recomendaciones',hoy,2),chile=leyes.slice(0,4);
+  const R='./',ins=reciente('instructivos',hoy,3),cur=de('cursos').filter(p=>/^gratis/i.test(p.costo||'')).slice(0,3),rec=reciente('recomendaciones',hoy,2),chile=leyes.slice(0,4);
   const guia=[['noticias','Noticias','noticias/'],['novedades','Novedades IA','novedades/'],['leyes','Leyes','legislacion/'],['empezar','Empezar','empezar/'],['lecturas','Lecturas','lecturas/'],['herramientas','Herramientas','herramientas/'],['github','GitHub','github/'],['videos','Videos','videos/']];
   pagina({ruta:'',titulo:'Téngase presente: inteligencia artificial y tecnología, cada día',desc:'Noticias, novedades, leyes, guías y herramientas de inteligencia artificial, en español y con fuentes.',
   cuerpo:`<section class="heroe"><div class="in"><h1>La inteligencia artificial, explicada para usarla hoy</h1><p>Noticias, novedades, leyes y guías prácticas. En español, con fuentes y sin tecnicismos.</p><div class="acc"><a class="boton lleno" href="#minuto">Ponte al día en un minuto</a><a class="boton suave" href="empezar/">Empezar desde cero</a></div></div></section>
@@ -261,7 +276,7 @@ ${leyes.length?`<section class="band noche"><div class="in">${enc('Leyes que deb
 }
 const ancla=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // Limpia lo generado antes
-for(const d of['novedades','github','videos','legislacion','aprender','herramientas','empezar','seguir','chile','diccionario','lecturas',...Object.keys(SEC),'ediciones','archivo','historial','acerca','privacidad','miscelaneos'])rmSync(join(SAL,d),{recursive:true,force:true});
+for(const d of['novedades','github','videos','legislacion','aprender','herramientas','empezar','seguir','chile','diccionario','lecturas',...Object.keys(SEC),'ediciones','archivo','historial','acerca','privacidad','miscelaneos','ciberseguridad'])rmSync(join(SAL,d),{recursive:true,force:true});
 portada();
 for(const f of fechas){
   const R='../../',[uno]=reciente('noticias',f,1),v=ultimo(vids,f),resto=[...de('instructivos',f),...de('cursos',f),...de('recomendaciones',f)];
@@ -330,11 +345,12 @@ cuerpo:cabeza('Lecturas',`${nl} libros, cursos y artículos gratuitos para enten
 <p class="aviso">Cada obra pertenece a sus autores y se lee en su propio sitio. Las portadas son ilustraciones nuestras, no las originales. Revisado el ${corta(lectDia)}.</p></div>`});
 // Buscador: reúne todo lo publicado. Novedades, GitHub y videos aparecen al escribir o al elegir su filtro.
 const GITS=git.flatMap(d=>d.items.map(g=>({...g,f:d.fecha}))),BREV=brev.flatMap(d=>d.items.map(b=>({...b,f:d.fecha})));
-const cont={noticias:'Noticias',legislacion:'Legislación',novedades:'Novedades IA',aprender:'Aprender',herramientas:'Herramientas',videos:'Videos'},enc1=x=>x.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*`]/g,'');
+const cont={noticias:'Noticias',legislacion:'Legislación',ciberseguridad:'Ciberseguridad',novedades:'Novedades IA',aprender:'Aprender',herramientas:'Herramientas',videos:'Videos'},enc1=x=>x.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*`]/g,'');
 pagina({ruta:'archivo/',actual:'archivo',titulo:'Buscador y archivo',desc:'Busca en todo lo publicado en Téngase presente.',
 cuerpo:cabeza('Buscar','Noticias, leyes, novedades, guías, herramientas y videos en un solo lugar.','../','','',`<div class="busca"><input id="q" type="search" placeholder="Por ejemplo: contraseñas" aria-label="Buscar en todo el sitio"></div><div class="filtro" role="group" aria-label="Sección">${[['','Todo'],...Object.entries(cont)].map(([k,v])=>`<button type="button" data-s="${k}" aria-pressed="${!k}">${v}</button>`).join('')}</div>`)+`<div class="in band corta"><p class="sutil" id="qn" role="status"></p>
 ${posts.map(p=>fila(GRUPO[p.seccion]||p.seccion,R1+p.ruta,p.titulo,p.bajada,`${SEC[p.seccion]}<br>${corta(p.fecha)}`,p.presente+' '+(p.quien||'')+' '+p.cuerpo)).join('')}
 ${leyes.map(l=>fila('legislacion','../legislacion/#'+ancla(l.nombre),l.nombre,enc1(l.texto[0]),`${esc(l.pais)}<br>${esc(l.estado)}`,l.texto[1],1)).join('')}
+${CIB.map(c=>fila('ciberseguridad','../ciberseguridad/#'+ancla(c.t),c.t,c.resumen,`Ciberseguridad<br>${corta(c.fecha)}`,c.hacer+' '+c.tipo,1)).join('')}
 ${tomos.map(l=>fila('aprender',l.url,l.titulo,l.texto,'Lectura<br>'+esc(l.tema),l.autor+' '+l.idioma,1)).join('')}
 ${glos.flatMap(g=>g.i.map(([t,d,e])=>fila('aprender','../diccionario/#'+ancla(t),t,d,'Diccionario<br>'+esc(g.t),e,1))).join('')}
 ${seg.flatMap(g=>g.i.map(([n,u,q,x])=>fila('novedades',u,n,x,'A quién seguir<br>'+esc(g.t),q,1))).join('')}
@@ -351,10 +367,18 @@ pagina({ruta:'privacidad/',titulo:'Privacidad y publicidad',desc:'Qué informaci
 const misc=[0,1,2,3,4].flatMap(i=>MIS.flatMap((b,k)=>b.items[i]?[{rot:b.t,dato:corta(b.items[i].fecha),t:b.items[i].t,b:b.items[i].texto,u:b.items[i].url,tema:b.items[i].tema,v:(i+k)%3,boton:'Leer en el blog'}]:[]));
 pagina({ruta:'miscelaneos/',actual:'miscelaneos',titulo:'Misceláneos: lo último de los otros blogs',desc:'Arte, astronomía, arquitectura, ciencia, medicina y música: las publicaciones más recientes de los otros blogs de Leugim Figueroa.',
 cuerpo:cabeza('Misceláneos','Arte, astronomía, arquitectura, ciencia y música: lo más reciente de los otros blogs de Leugim.')+carro(misc,R1,'Lo último de los blogs','<a href="#blogs">Ver por blog</a>')+`<section class="band" id="blogs"><div class="in">${enc('Blog por blog')}<div class="blogs">${MIS.map(b=>`<section><h3><a href="${esc(b.url)}">${esc(b.t)}</a></h3><p>${esc(b.de)}</p><ul>${b.items.map(x=>`<li><a href="${esc(x.url)}">${esc(x.t)}</a><span>${corta(x.fecha)}</span></li>`).join('')}</ul></section>`).join('')}</div><p class="aviso">Cada enlace abre el blog original. Las publicaciones conservan su fecha y pueden tener datos antiguos. Las de salud no reemplazan la consulta con un médico. Revisado el ${corta(misDia)}.</p></div></section>`});
+// Ciberseguridad: carrusel, artículos con su consejo y sus fuentes, y al costado lo que conviene saber.
+const cibP=posts.filter(p=>p.tema==='seguridad'&&p.seccion==='noticias'||cibTam.some(x=>p.ruta.endsWith('/'+x+'/'))).slice(0,6),cibC=de('cursos').filter(p=>p.tema==='seguridad');
+pagina({ruta:'ciberseguridad/',actual:'ciberseguridad',titulo:'Ciberseguridad e inteligencia artificial: ataques, agentes y cómo protegerte',desc:'Artículos recientes sobre seguridad de la IA, agentes e inyección de instrucciones, resumidos en español, con fuentes y un consejo práctico.',
+cuerpo:cabeza('Ciberseguridad','Seguridad de la IA, agentes e inyección de instrucciones: qué pasó y qué puedes hacer tú.',R1,'','',`<p class="rev">Revisado el ${corta(cibDia)}</p>`)+carro(CIB.map((c,i)=>({rot:c.tipo,dato:corta(c.fecha),t:c.t,b:frases(c.resumen)[0],u:'ciberseguridad/#'+ancla(c.t),tema:c.tema,v:i%3,boton:'Leer el resumen'})),R1,'Lo último en ciberseguridad','<a href="#articulos">Ver todos los artículos</a>')+`<div class="in band corta leyp" id="articulos"><div>${CIB.map(c=>`<article class="ley larga" id="${ancla(c.t)}"><p class="donde">${corta(c.fecha)}<b>${esc(c.tipo)}</b></p><h2>${esc(c.t)}</h2><p>${esc(c.resumen)}</p><p class="tu"><span>Qué puedes hacer</span>${esc(c.hacer)}</p><p class="fu">Fuentes: ${c.fu.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join('; ')}</p></article>`).join('')}</div>
+<aside class="lado"><div class="fijo"><h2>Qué es la inyección de instrucciones</h2><p>Es una orden escondida en algo que la IA lee: una web, un correo, un archivo o una imagen. La IA no distingue bien entre un dato y una orden, y puede obedecerla.</p><p>El centro de ciberseguridad británico cree que quizás nunca se resuelva del todo. Por eso conviene limitar lo que un agente puede hacer.</p><p class="aviso">Fuentes: <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection">NCSC, en inglés</a>; <a href="https://www.flu-project.com/2026/12/prompt-injection-ejemplos-defensa.html">Flu Project, con ejemplos y defensas</a>.</p></div></aside></div>
+${cibC.length?`<section class="band tenue"><div class="in">${enc('Para aprender más',R1+'cursos/','Todos los cursos')}${cibC.map(p=>curso(p,R1)).join('')}</div></section>`:''}
+${cibP.length?`<section class="band"><div class="in">${enc('También en Téngase presente')}<div class="tres">${cibP.map(p=>nota(p,R1)).join('')}</div>${verHist('ciberseguridad')}</div></section>`:''}`});
 // Historial: todo lo publicado, día por día. Se arma con los archivos de contenido/, que nunca se borran.
 const HIS=[...posts.map(p=>({f:p.fecha,s:GRUPO[p.seccion]||p.seccion,e:SEC[p.seccion],u:R1+p.ruta,t:p.titulo,b:p.bajada})),
 ...BREV.map(b=>({f:b.f,s:'noticias',e:'En breve',u:b.url,t:b.tema+': '+b.medio,b:b.texto})),
 ...nov.flatMap(d=>d.items.map(n=>({f:d.fecha,s:'novedades',e:'Novedades IA',u:'../novedades/#'+idx(n),t:n.tema+': '+n.quien,b:enc1(n.texto[0])}))),
+...CIB.map(c=>({f:c.publicado,s:'ciberseguridad',e:'Ciberseguridad',u:'../ciberseguridad/#'+ancla(c.t),t:c.t,b:frases(c.resumen)[0]})),
 ...cambios.map(c=>({f:c.f,s:'legislacion',e:'Cambio de ley',u:c.fu,t:leyP(c),b:c.que})),
 ...GITS.map(g=>({f:g.f,s:'herramientas',e:'GitHub',u:'../github/#'+ancla(g.nombre),t:g.nombre,b:enc1(g.texto[0])})),
 ...vids.flatMap(d=>d.items.map(v=>({f:d.fecha,s:'videos',e:'Video de '+v.canal,u:'../videos/#v-'+v.id,t:v.titulo,b:enc1(v.texto[0])})))];

@@ -176,6 +176,28 @@ Qué aporta, en una o dos frases.
 
 La imagen es opcional: si falta, se usa la del blog. Se muestran las cinco más recientes de cada uno; las publicaciones nuevas se leen en `https://NOMBRE.blogspot.com/feeds/posts/summary?alt=json&max-results=5`. Después de revisarlas, cambia la fecha de `revisado:`. En salud, decir en qué se basa y no presentar como probado lo que no lo está.
 
+## Ciberseguridad
+
+`contenido/ciberseguridad.md` arma la página y su carrusel. El artículo más reciente aparece además en la portada. Un bloque por artículo:
+
+```
+# Título que dice qué pasó
+fecha: AAAA-MM-DD (la del artículo)
+publicado: AAAA-MM-DD (el día en que se agregó aquí)
+tipo: Ataques, Agentes, Defensa, Inyección de instrucciones, Alertas o Chile
+tema: imagen
+resumen: Qué pasó, quién lo dice y qué no se sabe.
+hacer: Una acción concreta para el lector.
+fuente: Medio, fecha | https://enlace
+```
+
+- Dos fuentes leídas por artículo. Basta una si es la voz oficial, como la ANCI.
+- Decir si es un ataque real, un intento o una prueba de laboratorio, y si la cifra la da una empresa que vende seguridad.
+- No publicar instrucciones que sirvan para atacar. Agregar arriba lo nuevo y no borrar lo anterior.
+- `tambien:` suma publicaciones propias por su nombre de archivo, sin la fecha.
+
+Los cursos de pago dicen «De pago» en `costo`. La portada muestra solo los que empiezan con «Gratis».
+
 ## Publicar
 
 ```
