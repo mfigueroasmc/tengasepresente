@@ -70,7 +70,7 @@ if(existsSync(FB))for(const l of readFileSync(FB,'utf8').replace(/\r/g,'').split
 const nb=bib.reduce((n,t)=>n+t.items.length,0);
 const vids=diario('contenido/videos',([titulo,canal,id,fecha,dura],t,donde)=>{if(!/^[\w-]{11}$/.test(id||'')||!/^\d{4}-\d\d-\d\d$/.test(fecha||'')||!/^[\d:]+$/.test(dura||'')||!t[0])throw Error(donde+' necesita título, canal, identificador, fecha, duración y texto');return{titulo,canal,id,fecha,dura,texto:t}});
 const canales=existsSync('contenido/videos/canales.md')?readFileSync('contenido/videos/canales.md','utf8').trim().split('\n').map(l=>l.split(' | ').map(x=>x.trim())):[];
-const repo=g=>`<article class="nov repo"><p class="tema">${esc(g.dato)}</p><h3><a href="${esc(g.url)}">${esc(g.nombre)}</a></h3>${g.texto.map((x,i)=>`<p class="${i?'por':'dice'}">${linea(x)}</p>`).join('')}</article>`;
+const repo=g=>`<article class="nov repo" id="${ancla(g.nombre)}"><p class="tema">${esc(g.dato)}</p><h3><a href="${esc(g.url)}">${esc(g.nombre)}</a></h3>${g.texto.map((x,i)=>`<p class="${i?'por':'dice'}">${linea(x)}</p>`).join('')}</article>`;
 const video=v=>`<article class="video" id="v-${v.id}"><a class="ver" href="https://www.youtube.com/watch?v=${v.id}" data-v="${v.id}" aria-label="Ver: ${esc(v.titulo)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="270"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20l20 12-20 12z"/></svg><span>${v.dura}</span></a><h3 lang="${/^En inglés/.test(v.texto[0])?'en':'es'}">${esc(v.titulo)}</h3><p class="canal">${esc(v.canal)}, ${corta(v.fecha)}</p>${v.texto.map(x=>`<p class="por">${linea(x)}</p>`).join('')}</article>`;
 const idx=n=>'x-'+n.url.match(/(\d+)$/)[1];
 const novedad=n=>`<article class="nov" id="${idx(n)}"><p class="tema">${esc(n.tema)}</p>${n.texto.map((x,i)=>i?`<p class="por">${linea(x)}</p>`:`<p class="dice">${linea(x)}</p>`).join('')}<p class="quien">${esc(n.quien)} <span class="sutil">${esc(n.cuenta)}, ${fx(n.url)}</span><br><a href="${esc(n.url)}">Ver la publicación en X</a>${n.fn?`<br>Contrastado con <a href="${esc(n.fu)}">${esc(n.fn)}</a>`:''}</p></article>`;
@@ -86,7 +86,7 @@ if(existsSync(FL)){
   for(const b of cab.split(/^## /m).slice(1)){
     const [c,...r]=b.split('\n'),[nombre,pais,estado]=c.split(' | ').map(x=>x.trim()),t=r.join('\n').trim().split(/\n\s*\n/),et=t[0].match(/^etapas: (.+)$/m)?.[1].split(' / ').map(x=>x.trim()),n=+(t[0].match(/^etapa: (\d+)$/m)?.[1]||0),fu=[...t[0].matchAll(/^fuente: (.+) \| (https:\/\/\S+)$/gm)].map(m=>[m[1],m[2]]);
     if(!pais||!estado||!et||n<1||n>et.length||!fu.length||t.length<3)throw Error(`leyes.md: a "${nombre}" le falta país, estado, etapas, etapa, fuente o los dos párrafos`);
-    leyes.push({nombre,pais,estado,et,n,fu,texto:t.slice(1)});
+    leyes.push({nombre,pais,estado,et,n,fu,cambio:t[0].match(/^cambio: (\d{4}-\d\d-\d\d)$/m)?.[1]||'',texto:t.slice(1)});
   }
   for(const l of fech.split('\n'))if(l.startsWith('- ')){const [f,pais,que]=l.slice(2).split(' | ').map(x=>x.trim());if(!/^\d{4}-\d\d(-\d\d)?$/.test(f)||!que)throw Error('leyes.md: revisa la fecha "'+l+'"');hitos.push({f,pais,que})}
 }
@@ -195,26 +195,35 @@ ${nd?`<section class="band tenue"><div class="in">${enc('Se comenta en el mundo 
 const minuto=f=>[...reciente('noticias',f,4),...reciente('instructivos',f,1)];
 const avisar=(f,l)=>`https://wa.me/?text=${encodeURIComponent(`La IA de hoy en un minuto, ${corta(f)}:\n\n${l.map(p=>'- '+p.presente).join('\n')}\n\nFuentes y detalles: ${URL_}/ediciones/${f}/`)}`;
 const unMinuto=(f,R)=>{const l=minuto(f);return`<section class="band minuto" id="minuto"><div class="in"><div class="fijo"><h2>Lo de hoy en un minuto</h2><p>${l.length} ideas para quedarte con lo importante.</p><p class="comp"><a class="boton lleno" href="${esc(avisar(f,l))}">Enviar por WhatsApp</a></p></div><ul>${l.map(p=>`<li><p>${esc(p.presente)}</p><a href="${R}${p.ruta}">${p.seccion==='noticias'?'Leer la noticia':'Ver los pasos'}</a></li>`).join('')}</ul></div></section>`};
-// Carrusel de la portada: seis noticias y, entre ellas, lo último de las otras secciones.
+// Carrusel de la portada: siempre lo último de cada sección, primero lo más reciente. Seis noticias, dos novedades y una pieza de cada una de las demás.
 const TX={Seguridad:'seguridad',Privacidad:'seguridad',Chips:'chip',Modelos:'modelos','Regulación':'ley'};
-const frases=t=>t.replace(/[`*]|\[([^\]]+)\]\([^)]+\)/g,'$1').match(/.+?[.?!](?=\s|$)/g)||[t];
-function carrusel(f){
-  const not=reciente('noticias',f,6),dia=Math.floor(Date.parse(f)/864e5),pub=(p,rot,boton)=>({rot,dato:corta(p.fecha),t:p.titulo,b:p.bajada,u:p.ruta,tema:p.tema,v:p.v,boton}),otras=[];
-  // Novedad: la primera que esté contrastada y cuya primera frase sirva de titular.
-  const nx=ultimo(nov,f)?.items.map(n=>({n,fr:frases(n.texto[0])})).filter(x=>x.fr[0].length<=120&&x.fr.length>1),x=nx?.find(x=>x.n.fn)||nx?.[0];
-  if(x)otras.push({rot:'Novedades IA',dato:x.n.tema,t:x.fr[0].replace(/\.$/,''),b:x.fr.slice(1).join(' ').trim(),u:'novedades/#'+idx(x.n),tema:TX[x.n.tema]||'voz',boton:'Ver la novedad'});
-  // Ley: rota cada día entre las chilenas, sin repetir la que ya cubre una noticia del carrusel.
-  const vis=new Set(not.flatMap(p=>p.fuentes.map(y=>y[1]))),lc=leyes.filter(l=>l.pais==='Chile'&&!l.fu.some(y=>vis.has(y[1]))),l=lc[dia%lc.length];
-  if(l)otras.push({rot:'Legislación',dato:l.pais,t:`${l.nombre}: ${l.estado[0].toLowerCase()+l.estado.slice(1)}`,b:frases(l.texto[0])[0],u:'legislacion/#'+ancla(l.nombre),tema:'ley',boton:'Ver en qué va'});
-  const [ap]=reciente('instructivos',f,1),[he]=reciente('recomendaciones',f,1),vi=ultimo(vids,f)?.items[0];
-  if(ap)otras.push({...pub(ap,'Aprender','Ver los pasos'),dato:ap.tiempo||'Instructivo'});
-  if(he)otras.push({...pub(he,'Herramientas','Conocer la herramienta'),dato:he.costo||'Recomendada'});
-  if(vi)otras.push({rot:'Videos',dato:`${vi.canal}, ${vi.dura}`,t:vi.titulo,b:vi.texto[0],u:'videos/#v-'+vi.id,tema:'ventana',boton:'Ver el video'});
-  // Se rota el orden hasta que no queden dos imágenes del mismo tema seguidas.
-  const junto=()=>otras.some((o,i)=>[not[i],not[i+1]].some(p=>p?.tema===o.tema));for(let k=0;k<otras.length&&junto();k++)otras.push(otras.shift());
-  const sal=[];not.forEach((p,i)=>{sal.push(pub(p,'Noticias','Leer la noticia'));if(otras[i])sal.push(otras[i])});sal.push(...otras.slice(not.length));
-  // A lo que no trae color propio se le da sin repetir imagen y, si se puede, distinto al de sus vecinos.
-  sal.forEach((s,i)=>{if(s.v===undefined){const libre=[0,1,2].filter(v=>v!==sal[i-1]?.v&&v!==sal[i+1]?.v);const nueva=v=>!sal.some(o=>o!==s&&o.tema===s.tema&&o.v===v);s.v=libre.find(nueva)??[0,1,2].find(nueva)??libre[0]}});
+const frases=t=>t.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[`*]/g,'').match(/.+?[.?!](?=\s|$)/g)?.map(x=>x.trim())||[t];
+function carrusel(){
+  const f='9999',not=reciente('noticias',f,6),pub=(p,rot,boton)=>({f:p.fecha,rot,dato:corta(p.fecha),t:p.titulo,b:p.bajada,u:p.ruta,tema:p.tema,v:p.v,boton}),otras=[];
+  const nuevo=(...s)=>s.flatMap(k=>reciente(k,f,1)).sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];
+  // Novedades: del último día, primero las contrastadas. La primera frase es el titular; si es muy larga, se corta.
+  const nx=nov.flatMap(d=>d.items.map(n=>{const fr=frases(n.texto[0]),bien=fr[0].length<=120;return{n,f:d.fecha,p:(bien?0:2)+(n.fn?0:1),t:bien?fr[0].replace(/\.$/,''):fr[0].slice(0,110).replace(/[\s,;:]+\S*$/,'')+'…',b:(bien&&fr.length>1?fr.slice(1).join(' '):frases(n.texto[1]||n.texto[0])[0])}})).sort((a,b)=>b.f.localeCompare(a.f)||a.p-b.p).slice(0,2);
+  for(const x of nx)otras.push({f:x.f,rot:'Novedades IA',dato:x.n.tema,t:x.t,b:x.b,u:'novedades/#'+idx(x.n),tema:TX[x.n.tema]||'voz',boton:'Ver la novedad'});
+  const ap=nuevo('instructivos','cursos');if(ap)otras.push({...pub(ap,'Aprender',ap.seccion==='cursos'?'Ver el curso':'Ver los pasos'),dato:ap.tiempo||ap.duracion||SEC[ap.seccion]});
+  // Herramientas: la última recomendación, o lo último de GitHub si es más nuevo.
+  const he=nuevo('recomendaciones'),gd=git[0],g=gd?.items.find(x=>x.tipo!=='sitio');
+  if(g&&(!he||gd.fecha>he.fecha))otras.push({f:gd.fecha,rot:'Herramientas',dato:g.dato,t:g.nombre,b:frases(g.texto[0])[0],u:'github/#'+ancla(g.nombre),tema:'chip',boton:'Ver en GitHub'});
+  else if(he)otras.push({...pub(he,'Herramientas','Conocer la herramienta'),dato:he.costo||'Recomendada'});
+  const vi=[...(vids[0]?.items||[])].sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];
+  if(vi)otras.push({f:vids[0].fecha,rot:'Videos',dato:`${vi.canal}, ${vi.dura}`,t:vi.titulo,b:vi.texto[0],u:'videos/#v-'+vi.id,tema:'ventana',boton:'Ver el video'});
+  // Ley: la del cambio más reciente, salvo que una noticia del carrusel ya la cubra.
+  const vis=new Set(not.flatMap(p=>p.fuentes.map(y=>y[1]))),l=leyes.filter(l=>l.cambio&&!l.fu.some(y=>vis.has(y[1]))).sort((a,b)=>b.cambio.localeCompare(a.cambio))[0];
+  if(l)otras.push({f:l.cambio,rot:'Legislación',dato:l.pais,t:`${l.nombre}: ${l.estado[0].toLowerCase()+l.estado.slice(1)}`,b:frases(l.texto[0])[0],u:'legislacion/#'+ancla(l.nombre),tema:'ley',boton:'Ver en qué va'});
+  // Por fecha y, dentro de cada día, noticias alternadas con lo demás. Se rota el orden para no juntar dos imágenes del mismo tema.
+  const sal=[];
+  for(const d of [...new Set([...not,...otras].map(x=>x.fecha||x.f))].sort().reverse()){
+    const n=not.filter(p=>p.fecha===d),o=otras.filter(x=>x.f===d),arma=()=>{const r=[];for(let i=0;i<Math.max(n.length,o.length);i++){if(n[i])r.push(pub(n[i],'Noticias','Leer la noticia'));if(o[i])r.push(o[i])}return r};
+    const choca=()=>[sal.at(-1),...arma()].some((x,i,a)=>x&&a[i+1]?.tema===x.tema);
+    for(let k=0;k<o.length&&choca();k++)o.push(o.shift());
+    sal.push(...arma());
+  }
+  // A lo que no trae color propio se le da uno sin repetir imagen y, si se puede, distinto al de sus vecinos.
+  sal.forEach((s,i)=>{if(s.v===undefined){const libre=[0,1,2].filter(v=>v!==sal[i-1]?.v&&v!==sal[i+1]?.v),nueva=v=>!sal.some(o=>o!==s&&o.tema===s.tema&&o.v===v);s.v=libre.find(nueva)??[0,1,2].find(nueva)??libre[0]??0}});
   return sal;
 }
 const lamina=(l,R)=>l.map((s,i)=>`<article class="lam v${s.v}"><a href="${R}${s.u}"><span class="marco">${imagen(s.tema,s.v,R,'','(max-width:820px) 92vw, 1120px',i<1)}</span><div><p class="rot"><b>${esc(s.rot)}</b><span>${esc(s.dato)}</span></p><h2>${esc(s.t)}</h2><p>${esc(s.b)}</p><span class="boton">${s.boton}</span></div></a></article>`).join('');
@@ -223,7 +232,7 @@ function portada(){
   const guia=[['noticias','Noticias','noticias/'],['novedades','Novedades IA','novedades/'],['leyes','Leyes','legislacion/'],['empezar','Empezar','empezar/'],['lecturas','Lecturas','lecturas/'],['herramientas','Herramientas','herramientas/'],['github','GitHub','github/'],['videos','Videos','videos/']];
   pagina({ruta:'',titulo:'Téngase presente: inteligencia artificial y tecnología, cada día',desc:'Noticias, novedades, leyes, guías y herramientas de inteligencia artificial, en español y con fuentes.',
   cuerpo:`<section class="heroe"><div class="in"><h1>La inteligencia artificial, explicada para usarla hoy</h1><p>Noticias, novedades, leyes y guías prácticas. En español, con fuentes y sin tecnicismos.</p><div class="acc"><a class="boton lleno" href="#minuto">Ponte al día en un minuto</a><a class="boton suave" href="empezar/">Empezar desde cero</a></div></div></section>
-<section class="carro" aria-label="Lo más destacado"><div class="pista">${lamina(carrusel(hoy),R)}</div><div class="in guias"><button type="button" class="flecha" data-d="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="flecha" data-d="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="flecha alto" aria-label="Detener el avance automático"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="para" d="M9 6v12M15 6v12"/><path class="va" d="M8 5.5l10 6.5-10 6.5z"/></svg></button><span class="linea-p"><i></i></span><span class="cuenta" aria-hidden="true"></span><a href="noticias/">Todas las noticias</a></div></section>
+<section class="carro" aria-label="Lo más destacado"><div class="pista">${lamina(carrusel(),R)}</div><div class="in guias"><button type="button" class="flecha" data-d="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="flecha" data-d="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="flecha alto" aria-label="Detener el avance automático"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="para" d="M9 6v12M15 6v12"/><path class="va" d="M8 5.5l10 6.5-10 6.5z"/></svg></button><span class="linea-p"><i></i></span><span class="cuenta" aria-hidden="true"></span><a href="noticias/">Todas las noticias</a></div></section>
 ${titulares(hoy,R)}
 <section class="guia" aria-labelledby="g"><div class="in"><h2 id="g">¿Qué necesitas hoy?</h2><ul>${guia.map(([k,n,u])=>`<li><a href="${u}"><img src="img/tema/i-${k}.webp${V}" alt="" width="208" height="208" loading="lazy">${n}</a></li>`).join('')}</ul></div></section>
 ${unMinuto(hoy,R)}

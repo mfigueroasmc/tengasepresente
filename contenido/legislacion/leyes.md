@@ -3,6 +3,7 @@ revisada: 2026-12-28
 ## Ley de inteligencia artificial | Chile | En trámite
 etapas: Ingreso, mayo de 2024 / Cámara, octubre de 2025 / Senado, en discusión / Publicación
 etapa: 3
+cambio: 2026-12-22
 fuente: Senado, informe de comisión | https://tramitacion.senado.cl/appsenado/index.php?mo=tramitacion&ac=getDocto&iddocto=28382&tipodoc=info
 fuente: Monitor Congreso, boletín 16.821-19 | https://monitorcongreso.decidechile.cl/proyecto/16821-19
 fuente: Diario Financiero, 23 de diciembre | https://www.df.cl/df-lab/tech-empresas/senado-aprueba-idea-de-legislar-el-proyecto-de-ley-que-regula-los-sistemas
@@ -14,6 +15,7 @@ Si usas IA para decidir sobre personas, la propuesta te mantiene como responsabl
 ## Nueva ley de datos personales | Chile | Aprobada, aún no rige
 etapas: Publicada, diciembre de 2024 / Postergada, noviembre de 2026 / Rige, 15 de octubre de 2027
 etapa: 2
+cambio: 2026-11-23
 fuente: BCN, Ley 21.855 | https://www.bcn.cl/leychile/navegar?idNorma=1230520
 fuente: Diario Oficial, 23 de noviembre | https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf
 fuente: Garrigues, resumen de los cambios | https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica
@@ -25,6 +27,7 @@ Alcanza a toda organización que trate datos de personas. Es tiempo extra para o
 ## Ley sobre deepfakes | Chile | En trámite
 etapas: Ingreso / Cámara, en discusión / Senado / Publicación
 etapa: 2
+cambio: 2026-07-23
 fuente: BioBioChile, 23 de julio | https://www.biobiochile.cl/noticias/nacional/chile/2026/07/23/camara-aprueba-proyecto-que-sanciona-las-deepfakes-creadas-con-ia-con-multas-de-hasta-716-millones.shtml
 fuente: EFE, en Swissinfo | https://www.swissinfo.ch/spa/chile-busca-multar-la-difusi%C3%B3n-de-deepfakes-creadas-con-ia-por-hasta-760.000-d%C3%B3lares/91792079
 
@@ -35,6 +38,7 @@ Busca que nadie pueda imitar tu imagen, tu cuerpo o tu voz con IA sin tu permiso
 ## Ley de IA de la Unión Europea | Unión Europea | Vigente por etapas
 etapas: En vigor, 2024 / Primeras prohibiciones, 2025 / Nuevas prohibiciones, diciembre de 2026 / Alto riesgo, diciembre de 2027 / Productos, agosto de 2028
 etapa: 3
+cambio: 2026-12-02
 fuente: Guía de plazos de DPcert, diciembre de 2026 | https://www.dpcert.org/en/learn/guides/eu-ai-act-deadlines
 fuente: Reglamento 2026/1744, explicado por AiActo | https://www.aiacto.eu/en/blog/digital-omnibus-ai-act-report-2027
 
@@ -65,6 +69,7 @@ Si tu empresa ofrece servicios con IA en Perú, revisa qué plazo le corresponde
 ## Ley general de IA | México | Iniciativa
 etapas: Iniciativa, diciembre de 2026 / Comisiones / Votación / Publicación
 etapa: 1
+cambio: 2026-12-10
 fuente: BNamericas, 16 de diciembre | https://www.bnamericas.com/es/noticias/en-proyecto-de-ley-de-ia-senado-mexicano-propone-certificar-sistemas-de-alto-riesgo
 
 Senadores de varios partidos presentaron una propuesta que se publicó el 10 de diciembre. Sigue el modelo europeo de niveles de riesgo.
