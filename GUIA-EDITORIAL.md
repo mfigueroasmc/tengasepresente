@@ -166,6 +166,16 @@ Qué aporta, en una o dos frases.
 - Preferir los que enseñan algo. Evitar promesas de ganar dinero, modelos «sin censura» y títulos que el video no cumple.
 - No repetir un video. Variar los canales.
 
+## Misceláneos
+
+`contenido/miscelaneos.md` arma el submenú y la página con el carrusel de los otros blogs de Leugim. Un blog por título: `# Nombre | enlace | de qué trata | imagen`. Una línea por publicación:
+
+```
+- AAAA-MM-DD | Título | https://enlace-a-la-publicacion | Una frase propia | imagen
+```
+
+La imagen es opcional: si falta, se usa la del blog. Se muestran las cinco más recientes de cada uno; las publicaciones nuevas se leen en `https://NOMBRE.blogspot.com/feeds/posts/summary?alt=json&max-results=5`. Después de revisarlas, cambia la fecha de `revisado:`. En salud, decir en qué se basa y no presentar como probado lo que no lo está.
+
 ## Publicar
 
 ```

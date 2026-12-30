@@ -3,12 +3,15 @@ const QUIETO=matchMedia('(prefers-reduced-motion:reduce)');let vigia;
 // La cabecera muestra su línea al bajar.
 {let p=0;const al=()=>{p=0;document.documentElement.classList.toggle('baja',scrollY>6);};addEventListener('scroll',()=>{if(!p)p=requestAnimationFrame(al)},{passive:true})}
 addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.ilu').forEach(i=>i.style.viewTransitionName='')});
+addEventListener('click',e=>{const m=document.querySelector('.mas');if(m?.open&&!m.contains(e.target))m.open=false});
 function iniciar(){
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
   const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),par=new URLSearchParams(window.consulta??location.search);
   const copiar=async(b,t,ok,mal)=>{const antes=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent=ok}catch{b.textContent=mal}setTimeout(()=>b.textContent=antes,2500)};
   $$('.copia').forEach(c=>{const b=$('button',c);b.onclick=()=>copiar(b,$('pre',c).textContent,'Copiado','Selecciona el texto y cópialo a mano')});
   $$('[data-copia]').forEach(b=>b.onclick=()=>copiar(b,b.dataset.copia,'Enlace copiado','No se pudo copiar'));
+  // Misceláneos: se cierra al hacer clic fuera, al salir con el teclado o con Escape.
+  const mas=$('.mas');mas.addEventListener('focusout',e=>{if(e.relatedTarget&&!mas.contains(e.relatedTarget))mas.open=false});mas.addEventListener('keydown',e=>{if(e.key==='Escape'&&mas.open){e.preventDefault();e.stopPropagation();mas.open=false;$('summary',mas).focus()}});
   $$('#menu a').forEach(a=>a.addEventListener('click',()=>{try{$('#menu').hidePopover()}catch{}}));
   // En el sitio publicado el video se reproduce en la misma página; en otro lugar, el enlace abre YouTube.
   if(/(^|\.)tengasepresente\.com$/.test(location.hostname))$$('.ver').forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();

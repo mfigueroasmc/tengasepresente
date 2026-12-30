@@ -8,6 +8,7 @@ def lin(h):
 FON=['#eceef2','#e2ebfa','#ebe5f8']     # gris perla, celeste y lila
 CIE=['#5fd4f7','#2b8df0'];AZU=['#58a6ff','#3a5fe0'];VIO=['#b79bff','#6a55e0'];ROS=['#ff9bd8','#c655e6'];NAR=['#ffc05c','#ff6a55'];VER=['#9be36b','#1fae7a'];TEA=['#5fe3d3','#1b93b8'];IND=['#7f8cf5','#4338b8'];BLA=['#ffffff','#e9edf6']
 PAL=dict(ley=(CIE,AZU,VIO),seguridad=(TEA,CIE,AZU),pago=(NAR,ROS,VIO),modelos=(CIE,VIO,ROS),documento=(CIE,AZU,IND),verificar=(VER,TEA,CIE),agente=(VIO,IND,CIE),aprender=(VER,TEA,AZU),chip=(TEA,AZU,VIO),datos=(CIE,AZU,VIO),voz=(ROS,VIO,NAR),bucle=(CIE,VIO,ROS),ventana=(CIE,AZU,ROS),arnes=(NAR,ROS,VIO),peticion=(VIO,ROS,CIE),
+ arte=(NAR,ROS,VIO),astro=(VIO,IND,NAR),arquitectura=(CIE,AZU,NAR),medicina=(TEA,CIE,ROS),musica=(ROS,VIO,CIE),
  noticias=(CIE,AZU,IND),lecturas=(VER,TEA,AZU),herramientas=(NAR,ROS,VIO),github=(VIO,IND,CIE),videos=(ROS,VIO,NAR),empezar=(CIE,VIO,ROS))
 n_=[0]
 def sat(g,ang=60,rug=.36,emi=.05,vid=0):
@@ -142,6 +143,38 @@ def emblema(t):
         pildora((-.17,1.02),(.17,2.18),.11,S(BLA,60),-.36)
     elif t=='videos':
         lam(0,1.55,3.2,2.35,.6,g=.4,m=S([A[0],A[1],B[1]],45),bis=.11);forma(redondea([(-1.6,.375),(.7,.375),(-.3,1.5),(-1.6,1.5)],[.6,.1,.5,.1]),.1,S([C[0],A[0]],70),-.23,.03);forma(redondea([(-.42,.92),(.82,1.55),(-.42,2.18)],.17),.26,S(BLA,60),-.4,.08)
+    elif t=='arte':
+        # Paleta con cuatro colores y un pincel
+        P=[(1.75*math.cos(a)*(1+.06*math.sin(2*a)),1.6+1.42*math.sin(a)) for a in[math.tau*i/120 for i in range(120)]]
+        forma(P,.3,S(['#ffffff','#dfe6f8'],60),0,.1,hue=[circ(.95,1.05,.3,48)[::-1]])
+        for x,z,r,g in((-1.0,1.35,.32,NAR),(-.82,2.12,.33,ROS),(0,2.5,.33,VIO),(.85,2.2,.32,CIE),(-.35,.72,.3,VER)):forma(circ(x,z,r),.2,S(g,60),-.2,.08)
+        pildora((.25,1.3),(1.75,2.95),.12,S([B[0],C[1]],45),-.5);pildora((.02,1.05),(.25,1.3),.16,S(BLA,60),-.5);pildora((-.24,.76),(-.02,1.0),.13,S(A,45),-.5)
+    elif t=='astro':
+        # Planeta con anillo, luna y estrellas
+        esf(0,0,1.62,1.12,S([A[0],A[1],B[1]],60))
+        P=[(2.05*math.cos(a),1.5*math.sin(a),1.62+.62*math.cos(a)) for a in[math.tau*i/160 for i in range(160)]]
+        tubo(P,.13,S([C[0],ROS[0],A[0]],10),True)
+        esf(-1.55,-.5,2.75,.3,S(NAR,60));esf(1.5,.2,3.05,.13,S(BLA,60,.4,.3));esf(1.75,-.4,.55,.17,S(CIE,60))
+    elif t=='arquitectura':
+        # Tres volúmenes con ventanas
+        lam(-1.12,1.0,1.1,1.95,.12,g=.95,m=S([A[0],B[0]],75),y=.05,bis=.07);lam(.05,1.62,1.2,3.2,.12,g=1.05,m=S([A[0],B[0],B[1]],75),bis=.07);lam(1.22,.78,1.1,1.5,.12,g=.95,m=S(C,75),y=-.05,bis=.07)
+        for i in range(5):
+            for j in(-1,1):lam(.05+j*.26,.68+i*.52,.3,.3,.06,g=.08,m=S(BLA,60),y=-.55,bis=.02)
+        for i in range(3):
+            for j in(-1,1):lam(-1.12+j*.24,.55+i*.5,.27,.27,.06,g=.08,m=S(BLA,60),y=-.45,bis=.02)
+        for i in range(2):lam(1.22,.52+i*.48,.7,.22,.07,g=.08,m=S(BLA,60),y=-.55,bis=.02)
+    elif t=='medicina':
+        # Cruz con pulso y una cápsula
+        c,l=.52,1.42;forma(redondea([(-c,1.75-l),(c,1.75-l),(c,1.75-c),(l,1.75-c),(l,1.75+c),(c,1.75+c),(c,1.75+l),(-c,1.75+l),(-c,1.75+c),(-l,1.75+c),(-l,1.75-c),(-c,1.75-c)],[.34,.34,.12,.34,.34,.12,.34,.34,.12,.34,.34,.12]),.55,S([A[0],B[0],B[1]],55),0,.12)
+        W=S(BLA,60);Q=[(-1.0,1.75),(-.42,1.75),(-.18,2.2),(.14,1.28),(.38,1.75),(1.0,1.75)]
+        for a,b in zip(Q,Q[1:]):pildora(a,b,.075,W,-.4)
+        pildora((.85,.42),(1.3,.72),.27,S(C,45),-.7);pildora((1.3,.72),(1.62,.93),.285,S(BLA,45),-.7)
+    elif t=='musica':
+        # Dos corcheas unidas y una nota pequeña
+        for x,z in((-.95,.62),(.85,.95)):o=forma([(.58*math.cos(a),.44*math.sin(a)) for a in[math.tau*i/72 for i in range(72)]],.5,S([A[0],A[1]],50),0,.16,(math.pi/2,-.35,0));o.location=(x,0,z)
+        lam(-.5,1.75,.24,2.3,.11,g=.32,m=S([B[0],B[1]],80));lam(1.3,2.08,.24,2.3,.11,g=.32,m=S([B[0],B[1]],80))
+        forma(redondea([(-.62,2.4),(1.42,2.73),(1.42,3.3),(-.62,2.97)],.1),.36,S([C[0],B[0],A[1]],20),-.02,.08)
+        esf(-1.55,-.3,2.5,.2,S(C,60));esf(1.85,-.3,.5,.16,S(NAR,60))
     if t=='empezar' or t in PAL:pass
 
 def escena(t,v,ancho,mu,sal):

@@ -21,6 +21,9 @@ Son objetos en 3D que creamos con código, según el tema de cada publicación. 
 
 ## Otros blogs del autor
 
-- [AstroCL](https://astrocl.blogspot.com/), sobre astronomía.
-- [ArquiteCL](https://arquitecl.blogspot.com/), sobre arquitectura y diseño.
-- [Por el Amor al Arte](https://porelamoralarte.blogspot.com/), sobre pintura y escultura.
+- [Téngase Presente, el blog](https://tengasepresente.blogspot.com/), sobre ciencia, tecnología e IA.
+- [Por Amor al Arte](https://porelamoralarte.blogspot.com/), sobre pintura y escultura.
+- [Dosis Astronómica](https://astrocl.blogspot.com/), sobre astronomía.
+- [Dosis Arquitectura](https://arquitecl.blogspot.com/), sobre arquitectura y diseño.
+- [Ciencia y Medicina](https://cienciamedicinal.blogspot.com/), sobre salud e investigación.
+- [Notas Musicales](https://musicacl.blogspot.com/), sobre música.

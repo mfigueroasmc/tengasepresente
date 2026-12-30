@@ -101,6 +101,15 @@ const grupos=(f,min)=>{const g=[];if(!existsSync(f))return g;for(const l of read
 const glos=grupos('contenido/glosario.md',3),segT=grupos('contenido/seguir.md',4),seg=segT.filter(g=>g.t!=='Visitas'),visitas=segT.find(g=>g.t==='Visitas'),segDia=(existsSync('contenido/seguir.md')&&readFileSync('contenido/seguir.md','utf8').match(/^revisado: (\S+)/m)?.[1])||hoy;
 
 // Lecturas: libros, guías y estudios gratuitos, siempre con enlace al sitio original.
+// Misceláneos: los otros blogs de Leugim y sus cinco publicaciones más recientes, para el menú y la página con carrusel.
+const FM='contenido/miscelaneos.md',MIS=[];let misDia='';
+if(existsSync(FM))for(const l of readFileSync(FM,'utf8').replace(/\r/g,'').split('\n')){
+  const x=l.replace(/^(# |- )/,'').split(' | ').map(y=>y.trim()),mal=()=>{throw Error('miscelaneos.md: revisa "'+l+'"')};
+  if(l.startsWith('revisado: '))misDia=l.slice(10).trim();
+  else if(l.startsWith('# ')){if(x.length!==4||!/^https:\/\//.test(x[1])||!TEMAS.includes(x[3]))mal();MIS.push({t:x[0],url:x[1],de:x[2],tema:x[3],items:[]})}
+  else if(l.startsWith('- ')){const b=MIS.at(-1),[fecha,t,url,texto,tema]=x;if(!b||!/^\d{4}-\d\d-\d\d$/.test(fecha)||!/^https:\/\//.test(url||'')||!texto||(tema&&!TEMAS.includes(tema)))mal();b.items.push({fecha,t,url,texto,tema:tema||b.tema})}
+}
+MIS.forEach(b=>{b.items=b.items.sort((x,y)=>y.fecha.localeCompare(x.fecha)).slice(0,5)});
 const FR='contenido/lecturas.md',lect=[],masL=[];let lectDia='';
 if(existsSync(FR))for(const l of readFileSync(FR,'utf8').replace(/\r/g,'').split('\n')){
   const x=l.slice(2).split(' | ').map(y=>y.trim());
@@ -157,7 +166,7 @@ function pagina({ruta,titulo,desc,fecha=hoy,cuerpo,actual,tipo='website',ld}){
 <body>
 <a class="salta" href="#contenido">Ir al contenido</a>
 <header class="cab"><div class="in"><a class="marca" href="${R}">${MARCA}Téngase presente</a>
-<nav id="menu" popover aria-label="Principal">${nav}</nav>
+<nav id="menu" popover aria-label="Principal">${nav}<details class="mas"><summary${actual==='miscelaneos'?' class="es"':''}>Misceláneos</summary><ul><li><a href="${R}miscelaneos/"${actual==='miscelaneos'?' aria-current="page"':''}>Lo último de los blogs<small>Todos en un solo lugar</small></a></li>${MIS.map(b=>`<li><a href="${b.url}">${esc(b.t)}<small>${esc(b.de)}</small></a></li>`).join('')}</ul></details></nav>
 <a class="lupa" href="${R}archivo/"${actual==='archivo'?' aria-current="page"':''}>${LUPA}<span>Buscar</span></a>
 <button type="button" class="abre" popovertarget="menu">Menú</button></div></header>
 <main id="contenido">
@@ -167,7 +176,7 @@ ${cuerpo}
 <div class="quien"><a class="marca" href="${R}">${MARCA}Téngase presente</a><p>Inteligencia artificial y tecnología, explicadas cada día para usarlas mejor. Lo dirige Leugim Figueroa desde Concepción, Chile.</p></div>
 <div><h2>Al día</h2><ul><li><a href="${R}noticias/">Noticias</a></li><li><a href="${R}novedades/">Novedades IA</a></li><li><a href="${R}legislacion/">Legislación</a></li><li><a href="${R}chile/">IA en Chile</a></li><li><a href="${R}seguir/">A quién seguir</a></li><li><a href="${R}videos/">Videos</a></li></ul></div>
 <div><h2>Aprender y usar</h2><ul><li><a href="${R}empezar/">Empezar desde cero</a></li><li><a href="${R}instructivos/">Instructivos</a></li><li><a href="${R}cursos/">Cursos</a></li><li><a href="${R}lecturas/">Lecturas</a></li><li><a href="${R}diccionario/">Diccionario</a></li><li><a href="${R}recomendaciones/">Herramientas recomendadas</a></li><li><a href="${R}github/">GitHub</a></li></ul></div>
-<div><h2>El sitio</h2><ul><li><a href="${R}acerca/">Quién escribe y cómo</a></li><li><a href="${R}privacidad/">Privacidad y publicidad</a></li><li><a href="${R}archivo/">Buscador</a></li><li><a href="${R}historial/">Historial por fecha</a></li><li><a href="${R}feed.xml">Suscripción RSS</a></li><li><a href="https://twitter.com/Leugimfigueroa">@Leugimfigueroa</a></li></ul></div>
+<div><h2>El sitio</h2><ul><li><a href="${R}acerca/">Quién escribe y cómo</a></li><li><a href="${R}privacidad/">Privacidad y publicidad</a></li><li><a href="${R}archivo/">Buscador</a></li><li><a href="${R}historial/">Historial por fecha</a></li><li><a href="${R}miscelaneos/">Misceláneos</a></li><li><a href="${R}feed.xml">Suscripción RSS</a></li><li><a href="https://twitter.com/Leugimfigueroa">@Leugimfigueroa</a></li></ul></div>
 </div></footer>
 <script src="${R}sitio.js?v=${VER('sitio.js')}"></script>
 </body>
@@ -232,13 +241,15 @@ function carrusel(){
   sal.forEach((s,i)=>{if(s.v===undefined){const libre=[0,1,2].filter(v=>v!==sal[i-1]?.v&&v!==sal[i+1]?.v),nueva=v=>!sal.some(o=>o!==s&&o.tema===s.tema&&o.v===v);s.v=libre.find(nueva)??[0,1,2].find(nueva)??libre[0]??0}});
   return sal;
 }
-const lamina=(l,R)=>l.map((s,i)=>`<article class="lam v${s.v}"><a href="${R}${s.u}"><span class="marco">${imagen(s.tema,s.v,R,'','(max-width:820px) 92vw, 1120px',i<1)}</span><div><p class="rot"><b>${esc(s.rot)}</b><span>${esc(s.dato)}</span></p><h2>${esc(s.t)}</h2><p>${esc(s.b)}</p><span class="boton">${s.boton}</span></div></a></article>`).join('');
+const lamina=(l,R)=>l.map((s,i)=>`<article class="lam v${s.v}"><a href="${/^https:/.test(s.u)?esc(s.u):R+s.u}"><span class="marco">${imagen(s.tema,s.v,R,'','(max-width:820px) 92vw, 1120px',i<1)}</span><div><p class="rot"><b>${esc(s.rot)}</b><span>${esc(s.dato)}</span></p><h2>${esc(s.t)}</h2><p>${esc(s.b)}</p><span class="boton">${s.boton}</span></div></a></article>`).join('');
+// El mismo carrusel sirve para la portada y para Misceláneos.
+const carro=(l,R,nombre,enlace)=>`<section class="carro" aria-label="${nombre}"><div class="pista">${lamina(l,R)}</div><div class="in guias"><button type="button" class="flecha" data-d="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="flecha" data-d="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="flecha alto" aria-label="Detener el avance automático"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="para" d="M9 6v12M15 6v12"/><path class="va" d="M8 5.5l10 6.5-10 6.5z"/></svg></button><span class="linea-p"><i></i></span><span class="cuenta" aria-hidden="true"></span>${enlace}</div></section>`;
 function portada(){
   const R='./',ins=reciente('instructivos',hoy,3),cur=reciente('cursos',hoy,3),rec=reciente('recomendaciones',hoy,2),chile=leyes.slice(0,4);
   const guia=[['noticias','Noticias','noticias/'],['novedades','Novedades IA','novedades/'],['leyes','Leyes','legislacion/'],['empezar','Empezar','empezar/'],['lecturas','Lecturas','lecturas/'],['herramientas','Herramientas','herramientas/'],['github','GitHub','github/'],['videos','Videos','videos/']];
   pagina({ruta:'',titulo:'Téngase presente: inteligencia artificial y tecnología, cada día',desc:'Noticias, novedades, leyes, guías y herramientas de inteligencia artificial, en español y con fuentes.',
   cuerpo:`<section class="heroe"><div class="in"><h1>La inteligencia artificial, explicada para usarla hoy</h1><p>Noticias, novedades, leyes y guías prácticas. En español, con fuentes y sin tecnicismos.</p><div class="acc"><a class="boton lleno" href="#minuto">Ponte al día en un minuto</a><a class="boton suave" href="empezar/">Empezar desde cero</a></div></div></section>
-<section class="carro" aria-label="Lo más destacado"><div class="pista">${lamina(carrusel(),R)}</div><div class="in guias"><button type="button" class="flecha" data-d="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="flecha" data-d="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="flecha alto" aria-label="Detener el avance automático"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="para" d="M9 6v12M15 6v12"/><path class="va" d="M8 5.5l10 6.5-10 6.5z"/></svg></button><span class="linea-p"><i></i></span><span class="cuenta" aria-hidden="true"></span><a href="noticias/">Todas las noticias</a></div></section>
+${carro(carrusel(),R,'Lo más destacado','<a href="noticias/">Todas las noticias</a>')}
 ${titulares(hoy,R)}
 <section class="guia" aria-labelledby="g"><div class="in"><h2 id="g">¿Qué necesitas hoy?</h2><ul>${guia.map(([k,n,u])=>`<li><a href="${u}"><img src="img/tema/i-${k}.webp${V}" alt="" width="208" height="208" loading="lazy">${n}</a></li>`).join('')}</ul></div></section>
 ${unMinuto(hoy,R)}
@@ -250,7 +261,7 @@ ${leyes.length?`<section class="band noche"><div class="in">${enc('Leyes que deb
 }
 const ancla=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // Limpia lo generado antes
-for(const d of['novedades','github','videos','legislacion','aprender','herramientas','empezar','seguir','chile','diccionario','lecturas',...Object.keys(SEC),'ediciones','archivo','historial','acerca','privacidad'])rmSync(join(SAL,d),{recursive:true,force:true});
+for(const d of['novedades','github','videos','legislacion','aprender','herramientas','empezar','seguir','chile','diccionario','lecturas',...Object.keys(SEC),'ediciones','archivo','historial','acerca','privacidad','miscelaneos'])rmSync(join(SAL,d),{recursive:true,force:true});
 portada();
 for(const f of fechas){
   const R='../../',[uno]=reciente('noticias',f,1),v=ultimo(vids,f),resto=[...de('instructivos',f),...de('cursos',f),...de('recomendaciones',f)];
@@ -336,6 +347,10 @@ ${bib.flatMap(t=>t.items.map(g=>fila('herramientas',g.url,g.nombre,g.texto,`GitH
 <section class="dia edis"><h2>Ediciones por día</h2><p class="ir"><a href="../historial/">Ver el historial completo por fecha</a></p><div class="tres">${fechas.map(f=>{const u=reciente('noticias',f,1)[0];return`<article class="nota"><a href="../ediciones/${f}/"><span class="marco">${ilu(u,R1)}</span><div><h3>${larga(f)}</h3><p>${esc(u.titulo)}</p></div></a></article>`}).join('')}</div></section></div>`});
 pagina({ruta:'acerca/',titulo:'Quién escribe y cómo',desc:'El criterio editorial de Téngase presente.',cuerpo:cabeza('Quién escribe y cómo','Un portal independiente para entender la inteligencia artificial y usarla mejor.')+`<div class="in cuerpo"><article class="prosa">${md(readFileSync('acerca.md','utf8'))}</article></div>`});
 pagina({ruta:'privacidad/',titulo:'Privacidad y publicidad',desc:'Qué información circula cuando visitas Téngase presente, cómo funciona la publicidad de Google y cómo evitar los anuncios personalizados.',cuerpo:cabeza('Privacidad y publicidad','Qué información circula cuando visitas el sitio y qué puedes decidir tú.')+`<div class="in cuerpo"><article class="prosa">${md(readFileSync('privacidad.md','utf8'))}</article></div>`});
+// Misceláneos: se alternan los blogs, primero lo más reciente de cada uno.
+const misc=[0,1,2,3,4].flatMap(i=>MIS.flatMap((b,k)=>b.items[i]?[{rot:b.t,dato:corta(b.items[i].fecha),t:b.items[i].t,b:b.items[i].texto,u:b.items[i].url,tema:b.items[i].tema,v:(i+k)%3,boton:'Leer en el blog'}]:[]));
+pagina({ruta:'miscelaneos/',actual:'miscelaneos',titulo:'Misceláneos: lo último de los otros blogs',desc:'Arte, astronomía, arquitectura, ciencia, medicina y música: las publicaciones más recientes de los otros blogs de Leugim Figueroa.',
+cuerpo:cabeza('Misceláneos','Arte, astronomía, arquitectura, ciencia y música: lo más reciente de los otros blogs de Leugim.')+carro(misc,R1,'Lo último de los blogs','<a href="#blogs">Ver por blog</a>')+`<section class="band" id="blogs"><div class="in">${enc('Blog por blog')}<div class="blogs">${MIS.map(b=>`<section><h3><a href="${esc(b.url)}">${esc(b.t)}</a></h3><p>${esc(b.de)}</p><ul>${b.items.map(x=>`<li><a href="${esc(x.url)}">${esc(x.t)}</a><span>${corta(x.fecha)}</span></li>`).join('')}</ul></section>`).join('')}</div><p class="aviso">Cada enlace abre el blog original. Las publicaciones conservan su fecha y pueden tener datos antiguos. Las de salud no reemplazan la consulta con un médico. Revisado el ${corta(misDia)}.</p></div></section>`});
 // Historial: todo lo publicado, día por día. Se arma con los archivos de contenido/, que nunca se borran.
 const HIS=[...posts.map(p=>({f:p.fecha,s:GRUPO[p.seccion]||p.seccion,e:SEC[p.seccion],u:R1+p.ruta,t:p.titulo,b:p.bajada})),
 ...BREV.map(b=>({f:b.f,s:'noticias',e:'En breve',u:b.url,t:b.tema+': '+b.medio,b:b.texto})),
@@ -353,7 +368,7 @@ ${posts.slice(0,30).map(p=>`<item><title>${esc(p.titulo)}</title><link>${URL_}/$
 </channel></rss>
 `);
 escribe('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...new Set(['',...MENU.map(m=>m[0]),...Object.values(SUB).flat().map(s=>s[0]),'archivo/','historial/','acerca/','privacidad/',...posts.map(p=>p.ruta),...fechas.map(f=>`ediciones/${f}/`)])].map(u=>`<url><loc>${URL_}/${u}</loc></url>`).join('')}</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...new Set(['',...MENU.map(m=>m[0]),...Object.values(SUB).flat().map(s=>s[0]),'archivo/','historial/','acerca/','privacidad/','miscelaneos/',...posts.map(p=>p.ruta),...fechas.map(f=>`ediciones/${f}/`)])].map(u=>`<url><loc>${URL_}/${u}</loc></url>`).join('')}</urlset>
 `);
 // Autoriza a Google a vender los anuncios de este sitio.
 escribe('ads.txt',`google.com, ${ADS.replace('ca-','')}, DIRECT, f08c47fec0942fa0\n`);
