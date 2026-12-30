@@ -188,13 +188,13 @@ Qué aporta, en una o dos frases.
 
 La imagen es opcional: si falta, se usa la del blog. Se guardan las diez más recientes de cada uno: las cinco primeras van en el carrusel y en Misceláneos, y las diez en la página propia del blog, `/miscelaneos/NOMBRE/`. Una línea `aviso:` debajo del título del blog agrega una advertencia al final de su página.
 
-Una publicación puede llevar una imagen debajo del texto en la página de su blog. Va en la línea siguiente a la publicación y el archivo se guarda en `img/blogs/` (1080 × 720, webp):
+Toda publicación lleva una imagen debajo del texto en la página de su blog. Va en la línea siguiente a la publicación y el archivo se guarda en `img/blogs/` (1080 × 720, webp):
 
 ```
 obra: archivo.webp | Descripción de la imagen | Autor, «Obra», año. Museo | https://enlace-al-origen | Licencia | https://enlace-a-la-licencia
 ```
 
-El último enlace es opcional; las licencias CC lo necesitan. Solo se usan imágenes de uso libre: obras antiguas en dominio público o fotos con licencia abierta, comprobada en la página de origen. Las obras de artistas actuales quedan con su ícono hasta tener su permiso. El ícono junto al título se mantiene siempre.
+El último enlace es opcional; las licencias CC lo necesitan. Solo se usan imágenes de uso libre: obras antiguas en dominio público o fotos con licencia abierta, comprobada en la página de origen. Que una imagen ya esté publicada en el blog no basta: si es de otra persona, hace falta su permiso o una licencia abierta. Las publicaciones sobre artistas actuales llevan una foto de uso libre relacionada con el tema, no una obra suya. Si no hay foto adecuada, se usa una imagen 3D del sitio: `obra: tema:arquitectura-0` (tema y variante 0, 1 o 2). El ícono junto al título se mantiene siempre.
 
 Las publicaciones nuevas se leen en `https://NOMBRE.blogspot.com/feeds/posts/summary?alt=rss&max-results=10`. En Dosis Astronómica esa dirección entrega solo la primera; el resto se lee agregando `&start-index=2`. Después de revisarlas, cambia la fecha de `revisado:`. Cada título recibe su ícono al construir, con la clave `m:` más el enlace en `contenido/iconos.md`. En salud, decir en qué se basa y no presentar como probado lo que no lo está.
 
