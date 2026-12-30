@@ -67,6 +67,10 @@ Campos según la sección:
 - cursos: `quien`, `duracion`, `inicio`, `costo`, `enlace`.
 - recomendaciones: `costo`, `sirve`, `enlace`.
 
+## Publicidad
+
+El sitio muestra anuncios de Google AdSense; el código lo agrega `construir.mjs`. No se publican notas ni enlaces pagados, no se pide a los lectores que hagan clic en los anuncios y ningún texto puede decir que el sitio no tiene publicidad. Si se suma otro servicio que reciba datos de los visitantes, se actualiza `privacidad.md`.
+
 ## Historial
 
 `historial/` se arma solo con todo lo que hay en `contenido/`. Por eso nunca se borra ni se reemplaza un archivo de un día anterior: cada edición agrega archivos nuevos con su fecha. Si algo publicado estaba mal, se corrige en su propio archivo.

@@ -5,7 +5,7 @@ Téngase presente lo dirige Leugim Figueroa desde Concepción, Chile. Cada día 
 - Cada noticia enlaza sus fuentes. Si dos fuentes no coinciden, se dice.
 - Se distingue lo que afirma una empresa de lo que comprobó un tercero.
 - Un curso se recomienda con su costo, su duración y lo que no informa.
-- No hay publicidad ni enlaces pagados.
+- El sitio puede mostrar publicidad de Google. Google elige los anuncios, y ninguno decide qué se publica ni cómo se cuenta. No hay notas ni enlaces pagados.
 
 ## Cómo se usa la IA aquí
 

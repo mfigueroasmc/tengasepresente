@@ -122,6 +122,8 @@ const SUB={novedades:[['novedades/','Se comenta en X'],['seguir/','A quién segu
 const LUPA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
 const MARCA='<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56c2f7"/><stop offset=".55" stop-color="#5b7ef0"/><stop offset="1" stop-color="#a06bea"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mg)"/><path d="M8 9h16v5h-5.4v11h-5.2V14H8z" fill="#fff"/><circle cx="24.2" cy="22.6" r="3.1" fill="#ffd9f3"/></svg>';
 
+// Publicidad de Google AdSense: el código va en todas las páginas, menos la de error 404. taller/vista.mjs lo quita de la vista previa.
+const ADS='ca-pub-0244467786306168';
 // Versión según el contenido, para que nadie vea estilos antiguos guardados en su navegador.
 const VER=f=>createHash('sha256').update(readFileSync(f)).digest('hex').slice(0,8);
 function pagina({ruta,titulo,desc,fecha=hoy,cuerpo,actual,tipo='website',ld}){
@@ -133,6 +135,8 @@ function pagina({ruta,titulo,desc,fecha=hoy,cuerpo,actual,tipo='website',ld}){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS}"
+     crossorigin="anonymous"></script>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
@@ -163,7 +167,7 @@ ${cuerpo}
 <div class="quien"><a class="marca" href="${R}">${MARCA}Téngase presente</a><p>Inteligencia artificial y tecnología, explicadas cada día para usarlas mejor. Lo dirige Leugim Figueroa desde Concepción, Chile.</p></div>
 <div><h2>Al día</h2><ul><li><a href="${R}noticias/">Noticias</a></li><li><a href="${R}novedades/">Novedades IA</a></li><li><a href="${R}legislacion/">Legislación</a></li><li><a href="${R}chile/">IA en Chile</a></li><li><a href="${R}seguir/">A quién seguir</a></li><li><a href="${R}videos/">Videos</a></li></ul></div>
 <div><h2>Aprender y usar</h2><ul><li><a href="${R}empezar/">Empezar desde cero</a></li><li><a href="${R}instructivos/">Instructivos</a></li><li><a href="${R}cursos/">Cursos</a></li><li><a href="${R}lecturas/">Lecturas</a></li><li><a href="${R}diccionario/">Diccionario</a></li><li><a href="${R}recomendaciones/">Herramientas recomendadas</a></li><li><a href="${R}github/">GitHub</a></li></ul></div>
-<div><h2>El sitio</h2><ul><li><a href="${R}acerca/">Quién escribe y cómo</a></li><li><a href="${R}archivo/">Buscador</a></li><li><a href="${R}historial/">Historial por fecha</a></li><li><a href="${R}feed.xml">Suscripción RSS</a></li><li><a href="https://twitter.com/Leugimfigueroa">@Leugimfigueroa</a></li></ul></div>
+<div><h2>El sitio</h2><ul><li><a href="${R}acerca/">Quién escribe y cómo</a></li><li><a href="${R}privacidad/">Privacidad y publicidad</a></li><li><a href="${R}archivo/">Buscador</a></li><li><a href="${R}historial/">Historial por fecha</a></li><li><a href="${R}feed.xml">Suscripción RSS</a></li><li><a href="https://twitter.com/Leugimfigueroa">@Leugimfigueroa</a></li></ul></div>
 </div></footer>
 <script src="${R}sitio.js?v=${VER('sitio.js')}"></script>
 </body>
@@ -242,11 +246,11 @@ ${elDia(hoy,R,99)}
 ${leyes.length?`<section class="band noche"><div class="in">${enc('Leyes que debes seguir','legislacion/',`Las ${leyes.length} que seguimos`)}<div class="leyg"><div>${chile.map(l=>`<article class="ley"><p class="donde">${esc(l.pais)}<b>${esc(l.estado)}</b></p><h3><a href="legislacion/#${ancla(l.nombre)}">${esc(l.nombre)}</a></h3>${avance(l)}</article>`).join('')}</div><aside><h3>Fechas para anotar</h3>${fechasClave(4)}</aside></div></div></section>`:''}
 <section class="band"><div class="in par"><div>${enc('Aprende algo hoy','aprender/','Ir a Aprender')}${ins.map((p,i)=>nota(p,R,i?'baja':'')).join('')}</div>
 <div>${enc('Encuentra tu herramienta','herramientas/','Ir a Herramientas')}<div class="caja"><p>Busca entre ${nb} proyectos por lo que quieres hacer.</p>${busca(R,'bh','github/','Por ejemplo: reuniones','Buscar una herramienta')}</div>${rec.map(p=>nota(p,R,'baja')).join('')}<div class="enc chico"><h3>Cursos gratuitos</h3><a href="cursos/">Todos los cursos</a></div><ul class="lista">${cur.map(p=>`<li><a href="${p.ruta}">${esc(p.titulo)}</a><span>${esc(p.quien)}</span></li>`).join('')}</ul></div></div></section>
-<section class="confia"><div class="in"><h2>Puedes comprobar lo que lees</h2><ul><li>Cada noticia enlaza sus fuentes.</li><li>No hay publicidad ni enlaces pagados.</li><li>Se escribe con ayuda de IA y se aprueba antes de publicar.</li></ul><a href="acerca/">Cómo trabajamos</a></div></section>`});
+<section class="confia"><div class="in"><h2>Puedes comprobar lo que lees</h2><ul><li>Cada noticia enlaza sus fuentes.</li><li>La publicidad es de Google y no decide lo que publicamos.</li><li>Se escribe con ayuda de IA y se aprueba antes de publicar.</li></ul><a href="acerca/">Cómo trabajamos</a></div></section>`});
 }
 const ancla=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // Limpia lo generado antes
-for(const d of['novedades','github','videos','legislacion','aprender','herramientas','empezar','seguir','chile','diccionario','lecturas',...Object.keys(SEC),'ediciones','archivo','historial','acerca'])rmSync(join(SAL,d),{recursive:true,force:true});
+for(const d of['novedades','github','videos','legislacion','aprender','herramientas','empezar','seguir','chile','diccionario','lecturas',...Object.keys(SEC),'ediciones','archivo','historial','acerca','privacidad'])rmSync(join(SAL,d),{recursive:true,force:true});
 portada();
 for(const f of fechas){
   const R='../../',[uno]=reciente('noticias',f,1),v=ultimo(vids,f),resto=[...de('instructivos',f),...de('cursos',f),...de('recomendaciones',f)];
@@ -331,6 +335,7 @@ ${cambios.map(c=>fila('legislacion',c.fu,leyP(c),c.que,`Cambio de ley<br>${corta
 ${bib.flatMap(t=>t.items.map(g=>fila('herramientas',g.url,g.nombre,g.texto,`GitHub<br>${esc(t.tema)}`,'',1))).join('')}
 <section class="dia edis"><h2>Ediciones por día</h2><p class="ir"><a href="../historial/">Ver el historial completo por fecha</a></p><div class="tres">${fechas.map(f=>{const u=reciente('noticias',f,1)[0];return`<article class="nota"><a href="../ediciones/${f}/"><span class="marco">${ilu(u,R1)}</span><div><h3>${larga(f)}</h3><p>${esc(u.titulo)}</p></div></a></article>`}).join('')}</div></section></div>`});
 pagina({ruta:'acerca/',titulo:'Quién escribe y cómo',desc:'El criterio editorial de Téngase presente.',cuerpo:cabeza('Quién escribe y cómo','Un portal independiente para entender la inteligencia artificial y usarla mejor.')+`<div class="in cuerpo"><article class="prosa">${md(readFileSync('acerca.md','utf8'))}</article></div>`});
+pagina({ruta:'privacidad/',titulo:'Privacidad y publicidad',desc:'Qué información circula cuando visitas Téngase presente, cómo funciona la publicidad de Google y cómo evitar los anuncios personalizados.',cuerpo:cabeza('Privacidad y publicidad','Qué información circula cuando visitas el sitio y qué puedes decidir tú.')+`<div class="in cuerpo"><article class="prosa">${md(readFileSync('privacidad.md','utf8'))}</article></div>`});
 // Historial: todo lo publicado, día por día. Se arma con los archivos de contenido/, que nunca se borran.
 const HIS=[...posts.map(p=>({f:p.fecha,s:GRUPO[p.seccion]||p.seccion,e:SEC[p.seccion],u:R1+p.ruta,t:p.titulo,b:p.bajada})),
 ...BREV.map(b=>({f:b.f,s:'noticias',e:'En breve',u:b.url,t:b.tema+': '+b.medio,b:b.texto})),
@@ -348,8 +353,10 @@ ${posts.slice(0,30).map(p=>`<item><title>${esc(p.titulo)}</title><link>${URL_}/$
 </channel></rss>
 `);
 escribe('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...new Set(['',...MENU.map(m=>m[0]),...Object.values(SUB).flat().map(s=>s[0]),'archivo/','historial/','acerca/',...posts.map(p=>p.ruta),...fechas.map(f=>`ediciones/${f}/`)])].map(u=>`<url><loc>${URL_}/${u}</loc></url>`).join('')}</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...new Set(['',...MENU.map(m=>m[0]),...Object.values(SUB).flat().map(s=>s[0]),'archivo/','historial/','acerca/','privacidad/',...posts.map(p=>p.ruta),...fechas.map(f=>`ediciones/${f}/`)])].map(u=>`<url><loc>${URL_}/${u}</loc></url>`).join('')}</urlset>
 `);
+// Autoriza a Google a vender los anuncios de este sitio.
+escribe('ads.txt',`google.com, ${ADS.replace('ca-','')}, DIRECT, f08c47fec0942fa0\n`);
 escribe('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${URL_}/sitemap.xml\n`);
 escribe('icono.svg',MARCA.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"','')+'\n');
 escribe('404.html',`<!DOCTYPE html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página no encontrada</title><link rel="stylesheet" href="/estilo.css?v=${VER('estilo.css')}"><body><section class="heroe" style="min-height:100vh"><div class="in"><div><h1>No encontramos esa página</h1><p>Puede que la dirección haya cambiado.</p><div class="acc"><a class="boton lleno" href="/">Ir a la portada</a><a class="boton suave" href="/archivo/">Buscar</a></div></div></div></section></body></html>\n`);
