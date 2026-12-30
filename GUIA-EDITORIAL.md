@@ -67,6 +67,10 @@ Campos según la sección:
 - cursos: `quien`, `duracion`, `inicio`, `costo`, `enlace`.
 - recomendaciones: `costo`, `sirve`, `enlace`.
 
+## Enlaces
+
+Los enlaces que salen de tengasepresente.com se abren en una pestaña nueva y los internos, en la misma. `construir.mjs` lo agrega solo a cada página; no hay que escribir nada en el contenido. Un enlace cuya dirección se pone con JavaScript lleva `target="_blank" rel="noopener"` en la plantilla.
+
 ## Publicidad
 
 El sitio muestra anuncios de Google AdSense; el código lo agrega `construir.mjs`. No se publican notas ni enlaces pagados, no se pide a los lectores que hagan clic en los anuncios y ningún texto puede decir que el sitio no tiene publicidad. Si se suma otro servicio que reciba datos de los visitantes, se actualiza `privacidad.md`.
