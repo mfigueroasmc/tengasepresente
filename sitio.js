@@ -53,20 +53,33 @@ function iniciar(){
     let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>sel?.isConnected&&centra(),200)});
     elegir(L[Math.min(6,L.length-1)]);entra();
   }
-  // Carrusel de noticias: flechas, línea de avance y arrastre natural del navegador.
+  // Carrusel de noticias: una a la vista, avanza solo y vuelve a empezar. Se detiene con el mouse encima, con el teclado, fuera de pantalla o con el botón.
   const pis=$('.pista');
-  if(pis){
-    const F=$$('.flecha'),lin=$('.linea-p i'),fin=()=>pis.scrollWidth-pis.clientWidth;
-    const pinta=()=>{const x=pis.scrollLeft,m=fin();F[0].disabled=x<8;F[1].disabled=x>m-8;const w=pis.clientWidth/pis.scrollWidth;lin.style.width=w*100+'%';lin.style.transform=`translateX(${m?x/m*(1/w-1)*100:0}%)`};
-    F.forEach(b=>b.onclick=()=>pis.scrollBy({left:b.dataset.d*($('.lam').offsetWidth+20),behavior:QUIETO.matches?'auto':'smooth'}));
-    pis.addEventListener('scroll',pinta,{passive:true});pinta();
+  if(pis&&$$('.lam',pis).length>1){
+    const car=$('.carro'),lams=$$('.lam',pis),n=lams.length,lin=$('.linea-p i'),alto=$('.alto'),PAUSA=6000;
+    let auto=!QUIETO.matches,encima=false,visible=true,reloj,quieto;
+    // Copia de la primera al final, para que la vuelta siga hacia el mismo lado.
+    const copia=lams[0].cloneNode(true);copia.inert=true;copia.setAttribute('aria-hidden','true');pis.append(copia);
+    const ancho=()=>pis.clientWidth+20,lugar=()=>pis.scrollLeft/ancho();
+    const ir=(i,suave=true)=>pis.scrollTo({left:i*ancho(),behavior:suave&&!QUIETO.matches?'smooth':'instant'});
+    const pinta=()=>{const x=lugar();lin.style.width=100/n+'%';lin.style.transform=`translateX(${(x>n-1?(n-1)*Math.max(0,n-x):x)*100}%)`};
+    const mover=d=>{let i=Math.round(lugar());if(d>0&&i>=n){ir(0,false);i=0}if(d<0&&i<1){ir(n,false);i=n}const s=$('img',pis.children[i+d]);if(s)s.loading='eager';ir(i+d)};
+    const espera=()=>{clearTimeout(reloj);if(auto)reloj=setTimeout(()=>{if(!pis.isConnected)return;if(visible&&!encima&&!document.hidden&&!car.matches(':has(:focus-visible)'))mover(1);espera()},PAUSA)};
+    const boton=()=>{alto.classList.toggle('sigue',!auto);alto.setAttribute('aria-label',auto?'Detener el avance automático':'Reanudar el avance automático')};
+    $$('.flecha[data-d]',car).forEach(b=>b.onclick=()=>{mover(+b.dataset.d);espera()});
+    alto.onclick=()=>{auto=!auto;boton();espera()};
+    car.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')encima=true});
+    car.addEventListener('pointerleave',()=>{encima=false;espera()});
+    pis.addEventListener('scroll',()=>{pinta();espera();clearTimeout(quieto);quieto=setTimeout(()=>{if(lugar()>n-.05)ir(0,false)},140)},{passive:true});
+    if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e.at(-1).isIntersecting;if(visible){lams.forEach(l=>$('img',l).loading='eager');espera()}},{threshold:.4}).observe(pis);
+    boton();pinta();espera();
   }
   // Las piezas suben cuando entran en pantalla. Lo que ya se ve al abrir no se esconde.
   vigia?.disconnect();
   if('IntersectionObserver'in window&&!QUIETO.matches){
     document.documentElement.classList.add('mov');
     vigia=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(!e.isIntersecting)return;const o=e.target;vigia.unobserve(o);o.style.setProperty('--d',Math.min(i++,5)*.09+'s');o.classList.add('visto');setTimeout(()=>{o.classList.remove('por-ver','visto');o.style.removeProperty('--d')},1900)})},{rootMargin:'0px 0px -7% 0px'});
-    $$('.gran,.otros article,.breves,.enc,.nota,.corto,.guia h2,.guia li,.minuto .in,.lam,.invita,.asoma,.leyg .ley,.hitos,.caja,.publico,.video,.repo,.dia>h2').forEach(o=>{if(o.getBoundingClientRect().top>innerHeight&&!o.parentElement.closest('.por-ver')){o.classList.add('por-ver');vigia.observe(o)}});
+    $$('.gran,.otros article,.breves,.enc,.nota,.corto,.guia h2,.guia li,.minuto .in,.carro,.invita,.asoma,.leyg .ley,.hitos,.caja,.publico,.video,.repo,.dia>h2').forEach(o=>{if(o.getBoundingClientRect().top>innerHeight&&!o.parentElement.closest('.por-ver')){o.classList.add('por-ver');vigia.observe(o)}});
   }
   // La foto de la tarjeta se convierte en la foto del artículo.
   $$('.nota a,.lam a').forEach(a=>a.addEventListener('click',()=>{const f=$('.ilu',a);if(f)f.style.viewTransitionName='foto'}));
