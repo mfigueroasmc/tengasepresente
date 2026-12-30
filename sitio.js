@@ -9,6 +9,8 @@ function iniciar(){
   const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),par=new URLSearchParams(window.consulta??location.search);
   const copiar=async(b,t,ok,mal)=>{const antes=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent=ok}catch{b.textContent=mal}setTimeout(()=>b.textContent=antes,2500)};
   $$('.copia').forEach(c=>{const b=$('button',c);b.onclick=()=>copiar(b,$('pre',c).textContent,'Copiado','Selecciona el texto y cópialo a mano')});
+  // En pantallas angostas, la pestaña actual queda a la vista.
+  const pes=$('.sub [aria-current]');if(pes)pes.parentNode.scrollLeft=pes.offsetLeft-pes.parentNode.offsetLeft-16;
   $$('[data-copia]').forEach(b=>b.onclick=()=>copiar(b,b.dataset.copia,'Enlace copiado','No se pudo copiar'));
   // Misceláneos: se cierra al hacer clic fuera, al salir con el teclado o con Escape.
   const mas=$('.mas');mas.addEventListener('focusout',e=>{if(e.relatedTarget&&!mas.contains(e.relatedTarget))mas.open=false});mas.addEventListener('keydown',e=>{if(e.key==='Escape'&&mas.open){e.preventDefault();e.stopPropagation();mas.open=false;$('summary',mas).focus()}});

@@ -186,7 +186,9 @@ Qué aporta, en una o dos frases.
 - AAAA-MM-DD | Título | https://enlace-a-la-publicacion | Una frase propia | imagen
 ```
 
-La imagen es opcional: si falta, se usa la del blog. Se muestran las cinco más recientes de cada uno; las publicaciones nuevas se leen en `https://NOMBRE.blogspot.com/feeds/posts/summary?alt=json&max-results=5`. Después de revisarlas, cambia la fecha de `revisado:`. En salud, decir en qué se basa y no presentar como probado lo que no lo está.
+La imagen es opcional: si falta, se usa la del blog. Se guardan las diez más recientes de cada uno: las cinco primeras van en el carrusel y en Misceláneos, y las diez en la página propia del blog, `/miscelaneos/NOMBRE/`. Una línea `aviso:` debajo del título del blog agrega una advertencia al final de su página.
+
+Las publicaciones nuevas se leen en `https://NOMBRE.blogspot.com/feeds/posts/summary?alt=rss&max-results=10`. En Dosis Astronómica esa dirección entrega solo la primera; el resto se lee agregando `&start-index=2`. Después de revisarlas, cambia la fecha de `revisado:`. Cada título recibe su ícono al construir, con la clave `m:` más el enlace en `contenido/iconos.md`. En salud, decir en qué se basa y no presentar como probado lo que no lo está.
 
 ## Ciberseguridad
 

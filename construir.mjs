@@ -115,15 +115,16 @@ if(existsSync(FCI))for(const l of readFileSync(FCI,'utf8').replace(/\r/g,'').spl
 CIB.forEach((c,i)=>{if(!/^\d{4}-\d\d-\d\d$/.test(c.fecha||'')||!/^\d{4}-\d\d-\d\d$/.test(c.publicado||'')||!c.tipo||!c.resumen||!c.hacer||!c.fu.length||!TEMAS.includes(c.tema))throw Error('ciberseguridad.md: faltan datos en "'+c.t+'"')});
 CIB.sort((a,b)=>b.fecha.localeCompare(a.fecha));
 // Lecturas: libros, guías y estudios gratuitos, siempre con enlace al sitio original.
-// Misceláneos: los otros blogs de Leugim y sus cinco publicaciones más recientes, para el menú y la página con carrusel.
+// Misceláneos: los otros blogs de Leugim y sus diez publicaciones más recientes, para el menú, el carrusel y la página propia de cada blog.
 const FM='contenido/miscelaneos.md',MIS=[];let misDia='';
 if(existsSync(FM))for(const l of readFileSync(FM,'utf8').replace(/\r/g,'').split('\n')){
   const x=l.replace(/^(# |- )/,'').split(' | ').map(y=>y.trim()),mal=()=>{throw Error('miscelaneos.md: revisa "'+l+'"')};
   if(l.startsWith('revisado: '))misDia=l.slice(10).trim();
-  else if(l.startsWith('# ')){if(x.length!==4||!/^https:\/\//.test(x[1])||!TEMAS.includes(x[3]))mal();MIS.push({t:x[0],url:x[1],de:x[2],tema:x[3],items:[]})}
+  else if(l.startsWith('# ')){if(x.length!==4||!/^https:\/\//.test(x[1])||!TEMAS.includes(x[3]))mal();MIS.push({t:x[0],url:x[1],de:x[2],tema:x[3],ruta:`miscelaneos/${new URL(x[1]).hostname.split('.')[0]}/`,aviso:'',items:[]})}
+  else if(l.startsWith('aviso: '))MIS.at(-1).aviso=l.slice(7).trim();
   else if(l.startsWith('- ')){const b=MIS.at(-1),[fecha,t,url,texto,tema]=x;if(!b||!/^\d{4}-\d\d-\d\d$/.test(fecha)||!/^https:\/\//.test(url||'')||!texto||(tema&&!TEMAS.includes(tema)))mal();b.items.push({fecha,t,url,texto,tema:tema||b.tema})}
 }
-MIS.forEach(b=>{b.items=b.items.sort((x,y)=>y.fecha.localeCompare(x.fecha)).slice(0,5)});
+MIS.forEach(b=>{b.items=b.items.sort((x,y)=>y.fecha.localeCompare(x.fecha)).slice(0,10)});
 const FR='contenido/lecturas.md',lect=[],masL=[];let lectDia='';
 if(existsSync(FR))for(const l of readFileSync(FR,'utf8').replace(/\r/g,'').split('\n')){
   const x=l.slice(2).split(' | ').map(y=>y.trim());
@@ -141,7 +142,7 @@ const tomos=lect.flatMap((g,k)=>g.i.map((l,i)=>({...l,k,tema:g.t,ilu:g.ilu,piel:
 
 // Menú: siete entradas; las secciones antiguas conservan su dirección.
 const MENU=[['noticias/','Noticias',['noticias']],['novedades/','Novedades IA',['novedades','seguir']],['legislacion/','Legislación',['legislacion','chile']],['ciberseguridad/','Ciberseguridad',['ciberseguridad']],['aprender/','Aprender',['aprender','diccionario','lecturas','instructivos','cursos','empezar']],['herramientas/','Herramientas',['herramientas','recomendaciones','github']],['videos/','Videos',['videos']]];
-const SUB={novedades:[['novedades/','Se comenta en X'],['seguir/','A quién seguir']],legislacion:[['legislacion/','Leyes'],['chile/','IA en Chile']],aprender:[['aprender/','Resumen'],['empezar/','Empezar desde cero'],['instructivos/','Instructivos'],['cursos/','Cursos'],['lecturas/','Lecturas'],['diccionario/','Diccionario']],herramientas:[['herramientas/','Resumen'],['recomendaciones/','Recomendadas'],['github/','GitHub']]};
+const SUB={novedades:[['novedades/','Se comenta en X'],['seguir/','A quién seguir']],legislacion:[['legislacion/','Leyes'],['chile/','IA en Chile']],aprender:[['aprender/','Resumen'],['empezar/','Empezar desde cero'],['instructivos/','Instructivos'],['cursos/','Cursos'],['lecturas/','Lecturas'],['diccionario/','Diccionario']],herramientas:[['herramientas/','Resumen'],['recomendaciones/','Recomendadas'],['github/','GitHub']],miscelaneos:[['miscelaneos/','Todos'],...MIS.map(b=>[b.ruta,esc(b.t.split(',')[0])])]};
 const LUPA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
 // La mano del blog tengasepresente.blogspot.com, redibujada con los colores del sitio. También es el ícono de la pestaña.
 const MARCA='<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56c2f7"/><stop offset=".55" stop-color="#5b7ef0"/><stop offset="1" stop-color="#a06bea"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mg)"/><path d="M8.6 6.6V19c0 4.6 2.5 6.7 6.2 6.7h2.6c3.7 0 6.2-2.1 6.2-6.7v-3.8M13.8 11v1.9M18.7 12.7v4.9M9.6 21.8l4.5-4.5" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -182,7 +183,7 @@ function pagina({ruta,titulo,desc,fecha=hoy,cuerpo,actual,tipo='website',ld}){
 <body>
 <a class="salta" href="#contenido">Ir al contenido</a>
 <header class="cab"><div class="in"><a class="marca" href="${R}">${MARCA}Téngase presente</a>
-<nav id="menu" popover aria-label="Principal">${nav}<details class="mas"><summary${actual==='miscelaneos'?' class="es"':''}>Misceláneos</summary><ul><li><a href="${R}miscelaneos/"${actual==='miscelaneos'?' aria-current="page"':''}>Lo último de los blogs<small>Todos en un solo lugar</small></a></li>${MIS.map(b=>`<li><a href="${b.url}">${esc(b.t)}<small>${esc(b.de)}</small></a></li>`).join('')}</ul></details></nav>
+<nav id="menu" popover aria-label="Principal">${nav}<details class="mas"><summary${actual==='miscelaneos'?' class="es"':''}>Misceláneos</summary><ul><li><a href="${R}miscelaneos/"${ruta==='miscelaneos/'?' aria-current="page"':''}>Lo último de los blogs<small>Todos en un solo lugar</small></a></li>${MIS.map(b=>`<li><a href="${R}${b.ruta}"${ruta===b.ruta?' aria-current="page"':''}>${esc(b.t)}<small>${esc(b.de)}</small></a></li>`).join('')}</ul></details></nav>
 <a class="lupa" href="${R}archivo/"${actual==='archivo'?' aria-current="page"':''}>${LUPA}<span>Buscar</span></a>
 <button type="button" class="abre" popovertarget="menu">Menú</button></div></header>
 <main id="contenido">
@@ -221,7 +222,7 @@ const enOrden=[...posts.map(p=>({f:p.fecha,o:0,k:p.ruta,titulo:p.titulo+' '+p.ba
 ...brev.flatMap(d=>d.items.map(b=>({f:d.fecha,o:4,k:b.url,titulo:b.tema+' '+b.texto}))),
 ...vids.flatMap(d=>d.items.map(v=>({f:d.fecha,o:5,k:v.id,titulo:v.titulo,texto:quita(v.texto.join(' '))}))),
 ...CIB.map(c=>({f:c.publicado,o:6,k:c.t,titulo:c.t+' '+c.tipo,texto:c.resumen}))].map((x,i)=>({...x,i})).sort((a,b)=>a.f.localeCompare(b.f)||a.o-b.o||a.i-b.i);
-const IC=new Map([...reparte(enOrden),...reparte(bib.flatMap(t=>t.items.map(g=>({k:'b:'+g.url,titulo:g.nombre+' '+g.texto,texto:t.tema})))),...reparte(glos.flatMap(g=>g.i.map(x=>({k:'g:'+x[0],titulo:x[0]+' '+x[1],texto:x.mas||''}))))]);
+const IC=new Map([...reparte(enOrden),...reparte(bib.flatMap(t=>t.items.map(g=>({k:'b:'+g.url,titulo:g.nombre+' '+g.texto,texto:t.tema})))),...reparte(glos.flatMap(g=>g.i.map(x=>({k:'g:'+x[0],titulo:x[0]+' '+x[1],texto:x.mas||''})))),...reparte(MIS.flatMap(b=>b.items.map(x=>({k:'m:'+x.url,titulo:x.t+' '+x.texto,texto:b.de}))))]);
 const VS=createHash('sha256').update(readFileSync('iconos.svg')).digest('hex').slice(0,8);
 const dibujo=(n,c,R)=>`<span class="ico c${c}" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="${R}iconos.svg?v=${VS}#${n}"/></svg></span>`;
 const ico=(k,R='../')=>{const x=IC.get(k);if(!x)throw Error('Sin ícono: '+k);return dibujo(x.n,x.c,R)};
@@ -382,7 +383,9 @@ pagina({ruta:'privacidad/',titulo:'Privacidad y publicidad',desc:'Qué informaci
 // Misceláneos: se alternan los blogs, primero lo más reciente de cada uno.
 const misc=[0,1,2,3,4].flatMap(i=>MIS.flatMap((b,k)=>b.items[i]?[{rot:b.t,dato:corta(b.items[i].fecha),t:b.items[i].t,b:b.items[i].texto,u:b.items[i].url,tema:b.items[i].tema,v:(i+k)%3,boton:'Leer en el blog'}]:[]));
 pagina({ruta:'miscelaneos/',actual:'miscelaneos',titulo:'Misceláneos: lo último de los otros blogs',desc:'Arte, astronomía, arquitectura, ciencia, medicina y música: las publicaciones más recientes de los otros blogs de Leugim Figueroa.',
-cuerpo:cabeza('Misceláneos','Arte, astronomía, arquitectura, ciencia y música: lo más reciente de los otros blogs de Leugim.')+carro(misc,R1,'Lo último de los blogs','<a href="#blogs">Ver por blog</a>')+`<section class="band" id="blogs"><div class="in">${enc('Blog por blog')}<div class="blogs">${MIS.map(b=>`<section><h3><a href="${esc(b.url)}">${esc(b.t)}</a></h3><p>${esc(b.de)}</p><ul>${b.items.map(x=>`<li><a href="${esc(x.url)}">${esc(x.t)}</a><span>${corta(x.fecha)}</span></li>`).join('')}</ul></section>`).join('')}</div><p class="aviso">Cada enlace abre el blog original. Las publicaciones conservan su fecha y pueden tener datos antiguos. Las de salud no reemplazan la consulta con un médico. Revisado el ${corta(misDia)}.</p></div></section>`});
+cuerpo:cabeza('Misceláneos','Arte, astronomía, arquitectura, ciencia y música: lo más reciente de los otros blogs de Leugim.')+carro(misc,R1,'Lo último de los blogs','<a href="#blogs">Ver por blog</a>')+`<section class="band" id="blogs"><div class="in">${enc('Blog por blog')}<div class="blogs">${MIS.map(b=>`<section><h3><a href="${R1}${b.ruta}">${esc(b.t)}</a></h3><p>${esc(b.de)}</p><ul>${b.items.slice(0,5).map(x=>`<li>${ico('m:'+x.url)}<div><a href="${esc(x.url)}">${esc(x.t)}</a><span>${corta(x.fecha)}</span></div></li>`).join('')}</ul><p class="ir"><a href="${R1}${b.ruta}">Ver las ${b.items.length} últimas</a></p></section>`).join('')}</div><p class="aviso">Cada publicación se abre en el blog original. Las publicaciones conservan su fecha y pueden tener datos antiguos. Las de salud no reemplazan la consulta con un médico. Revisado el ${corta(misDia)}.</p></div></section>`});
+for(const b of MIS)pagina({ruta:b.ruta,actual:'miscelaneos',titulo:b.t+': últimas publicaciones',desc:`Las ${b.items.length} publicaciones más recientes de ${b.t}, el blog de Leugim Figueroa sobre ${b.de[0].toLowerCase()+b.de.slice(1)}.`,
+cuerpo:cabeza(esc(b.t),`${esc(b.de)}. Las ${b.items.length} publicaciones más recientes del blog.`,'../../','miscelaneos',b.ruta.slice(0,-1),`<p class="ir"><a href="${esc(b.url)}">Ir al blog completo</a></p>`)+`<div class="in band corta"><section class="dia"><h2>Últimas publicaciones</h2><div class="muro">${b.items.map(x=>`<article class="nov repo"><p class="tema">${ico('m:'+x.url,'../../')}${larga(x.fecha).replace(/^[^,]+, /,'')}</p><h3><a href="${esc(x.url)}">${esc(x.t)}</a></h3><p class="dice">${esc(x.texto)}</p></article>`).join('')}</div></section><p class="aviso">${b.aviso?esc(b.aviso)+' ':''}Cada título abre la publicación en el blog original. Conservan su fecha y pueden tener datos antiguos. Revisado el ${corta(misDia)}.</p></div>`});
 // Ciberseguridad: carrusel, artículos con su consejo y sus fuentes, y al costado lo que conviene saber.
 const cibP=posts.filter(p=>p.tema==='seguridad'&&p.seccion==='noticias'||cibTam.some(x=>p.ruta.endsWith('/'+x+'/'))).slice(0,6),cibC=de('cursos').filter(p=>p.tema==='seguridad');
 pagina({ruta:'ciberseguridad/',actual:'ciberseguridad',titulo:'Ciberseguridad e inteligencia artificial: ataques, agentes y cómo protegerte',desc:'Artículos recientes sobre seguridad de la IA, agentes e inyección de instrucciones, resumidos en español, con fuentes y un consejo práctico.',
