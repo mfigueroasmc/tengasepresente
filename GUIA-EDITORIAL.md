@@ -130,6 +130,7 @@ Toda publicación que se muestra solo con texto lleva un ícono según su tema. 
 `- Título | autor | enlace | tipo | idioma | nivel | qué aporta`.
 
 - El enlace va siempre al sitio del autor, la editorial o la universidad, nunca a una copia. Comprobar que se pueda leer gratis.
+- Excepción, pedida por Leugim el 2026-12-30: los libros del tema «Para descargar» se abren desde su carpeta de Drive. Solo entran obras de dominio público o con una licencia que permita republicarlas, también con publicidad en el sitio (no sirven las «no comerciales»). La línea suma tres campos: `| PDF en Drive | licencia | enlace de la licencia` (el último es opcional) y el tercer campo sigue siendo la fuente original. Se comparte cada archivo, no la carpeta.
 - Las portadas las dibuja el sitio: nunca copiar la portada original ni párrafos de la obra.
 - Títulos en su idioma original y descripción propia, breve. Preferir obras en español cuando existan.
 
