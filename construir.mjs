@@ -241,31 +241,18 @@ ${nd?`<section class="band tenue"><div class="in">${enc('Se comenta en el mundo 
 const minuto=f=>[...reciente('noticias',f,4),...reciente('instructivos',f,1)];
 const avisar=(f,l)=>`https://wa.me/?text=${encodeURIComponent(`La IA de hoy en un minuto, ${corta(f)}:\n\n${l.map(p=>'- '+p.presente).join('\n')}\n\nFuentes y detalles: ${URL_}/ediciones/${f}/`)}`;
 const unMinuto=(f,R)=>{const l=minuto(f);return`<section class="band minuto" id="minuto"><div class="in"><div class="fijo"><h2>Lo de hoy en un minuto</h2><p>${l.length} ideas para quedarte con lo importante.</p><p class="comp"><a class="boton lleno" href="${esc(avisar(f,l))}">Enviar por WhatsApp</a></p></div><ul>${l.map(p=>`<li>${ico(p.ruta,R)}<p>${esc(p.presente)}</p><a href="${R}${p.ruta}">${p.seccion==='noticias'?'Leer la noticia':'Ver los pasos'}</a></li>`).join('')}</ul></div></section>`};
-// Carrusel de la portada: siempre lo último de cada sección, primero lo más reciente. Hasta diez noticias, seis novedades y una pieza de cada una de las demás.
+// Carrusel de la portada: solo noticias (hasta diez) y novedades (hasta seis), primero lo más reciente.
 const TX={Seguridad:'seguridad',Privacidad:'seguridad',Chips:'chip',Modelos:'modelos','Regulación':'ley','Opinión':'voz','Infraestructura':'datos','Un texto para probar hoy':'peticion','Para entender la IA':'aprender','Forma de trabajar':'bucle','Para quienes programan':'arnes'};
 const frases=t=>t.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[`*]/g,'').match(/.+?[.?!](?=\s|$)/g)?.map(x=>x.trim())||[t];
 function carrusel(){
-  const f='9999',not=reciente('noticias',f,10),pub=(p,rot,boton)=>({f:p.fecha,rot,dato:corta(p.fecha),t:p.titulo,b:p.bajada,u:p.ruta,tema:p.tema,v:p.v,boton}),otras=[];
-  const nuevo=(...s)=>s.flatMap(k=>reciente(k,f,1)).sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];
+  const f='9999',not=reciente('noticias',f,10),pub=(p,rot,boton)=>({f:p.fecha,rot,dato:corta(p.fecha),t:p.titulo,b:p.bajada,u:p.ruta,tema:p.tema,v:p.v,boton});
   // Novedades: del último día, primero las contrastadas. La primera frase es el titular; si es muy larga, se corta.
   const nx=nov.flatMap(d=>d.items.map(n=>{const fr=frases(n.texto[0]),bien=fr[0].length<=120;return{n,f:d.fecha,p:(bien?0:2)+(n.fn?0:1),t:bien?fr[0].replace(/\.$/,''):fr[0].slice(0,110).replace(/[\s,;:]+\S*$/,'')+'…',b:(bien&&fr.length>1?fr.slice(1).join(' '):frases(n.texto[1]||n.texto[0])[0])}})).sort((a,b)=>b.f.localeCompare(a.f)||a.p-b.p).slice(0,6);
   const novs=nx.map(x=>({f:x.f,rot:'Novedades IA',dato:x.n.tema,t:x.t,b:x.b,u:'novedades/#'+idx(x.n),tema:TX[x.n.tema]||'voz',boton:'Ver la novedad'}));
-  const ap=nuevo('instructivos','cursos');if(ap)otras.push({...pub(ap,'Aprender',ap.seccion==='cursos'?'Ver el curso':'Ver los pasos'),dato:ap.tiempo||ap.duracion||SEC[ap.seccion]});
-  // Herramientas: la última recomendación, o lo último de GitHub si es más nuevo.
-  const he=nuevo('recomendaciones'),gd=git[0],g=gd?.items.find(x=>x.tipo!=='sitio');
-  if(g&&(!he||gd.fecha>he.fecha))otras.push({f:gd.fecha,rot:'Herramientas',dato:g.dato,t:g.nombre,b:frases(g.texto[0])[0],u:'github/#'+ancla(g.nombre),tema:'chip',boton:'Ver en GitHub'});
-  else if(he)otras.push({...pub(he,'Herramientas','Conocer la herramienta'),dato:he.costo||'Recomendada'});
-  // Ciberseguridad: el artículo más reciente.
-  const ci=CIB[0];if(ci)otras.push({f:ci.publicado,rot:'Ciberseguridad',dato:corta(ci.fecha),t:ci.t,b:frases(ci.resumen)[0],u:'ciberseguridad/#'+ancla(ci.t),tema:ci.tema,boton:'Leer el resumen'});
-  const vi=[...(vids[0]?.items||[])].sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];
-  if(vi)otras.push({f:vids[0].fecha,rot:'Videos',dato:`${vi.canal}, ${vi.dura}`,t:vi.titulo,b:vi.texto[0],u:'videos/#v-'+vi.id,tema:'ventana',boton:'Ver el video'});
-  // Ley: la del cambio más reciente, salvo que una noticia del carrusel ya la cubra.
-  const vis=new Set(not.flatMap(p=>p.fuentes.map(y=>y[1]))),l=leyes.filter(l=>l.cambio&&!l.fu.some(y=>vis.has(y[1]))).sort((a,b)=>b.cambio.localeCompare(a.cambio))[0];
-  if(l)otras.push({f:l.cambio,rot:'Legislación',dato:l.pais,t:`${l.nombre}: ${l.estado[0].toLowerCase()+l.estado.slice(1)}`,b:frases(l.texto[0])[0],u:'legislacion/#'+ancla(l.nombre),tema:'ley',boton:'Ver en qué va'});
-  // Por fecha y, dentro de cada día, noticias, novedades y lo demás repartidos en forma pareja. Abre la noticia principal y se elige el orden que menos junte imágenes del mismo tema.
+  // Por fecha y, dentro de cada día, noticias y novedades repartidas en forma pareja. Abre la noticia principal y se elige el orden que menos junte imágenes del mismo tema.
   const sal=[],reparte=(...g)=>g.flatMap((l,k)=>l.map((x,i)=>[(i+.5)/l.length+k/1e3,x])).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  for(const d of [...new Set([...not.map(x=>x.fecha),...novs.map(x=>x.f),...otras.map(x=>x.f)])].sort().reverse()){
-    const n=not.filter(p=>p.fecha===d).map(p=>pub(p,'Noticias','Leer la noticia')),o=reparte(novs.filter(x=>x.f===d),otras.filter(x=>x.f===d));
+  for(const d of [...new Set([...not.map(x=>x.fecha),...novs.map(x=>x.f)])].sort().reverse()){
+    const n=not.filter(p=>p.fecha===d).map(p=>pub(p,'Noticias','Leer la noticia')),o=novs.filter(x=>x.f===d);
     const choques=l=>[sal.at(-1),...l].filter((x,i,a)=>x&&a[i+1]?.tema===x.tema).length;let mejor;
     for(let k=0;k<Math.max(1,o.length);k++){const l=[...n.slice(0,1),...reparte([...o.slice(k),...o.slice(0,k)],n.slice(1))];if(!mejor||choques(l)<choques(mejor))mejor=l}
     sal.push(...mejor);
