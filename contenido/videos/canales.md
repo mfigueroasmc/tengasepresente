@@ -12,3 +12,8 @@ Xavier Mitjana | @XavierMitjana
 Migue Baena IA | @MigueBaenaIA
 Dot CSV | @DotCSV
 Jon Hernández | @la_inteligencia_artificial
+Mo Bitar | @atmoio
+HolaMundo | @HolaMundoDev
+EDteam | @EDteam
+Nate Herk | @nateherk
+Stanford Online | @stanfordonline
