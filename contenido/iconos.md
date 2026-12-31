@@ -328,3 +328,17 @@
 - m:https://musicacl.blogspot.com/2018/07/beth-hart-id-rather-go-blind.html | mic-vocal | 2
 - m:https://musicacl.blogspot.com/2022/12/david-stewart-lily-was-here-ft-candy.html | guitar | 3
 - m:https://musicacl.blogspot.com/2022/12/the-weeknd-ariana-grande-save-your-tears.html | headphones | 4
+- noticias/corte-suprema-ia/ | gavel | 0
+- recomendaciones/guia-anonimizacion/ | eye-off | 0
+- instructivos/ocultar-datos/ | fingerprint | 4
+- noticias/cifrado-poscuantico/ | lock | 5
+- noticias/robot-neo/ | bot | 5
+- noticias/memoria-sk-hynix/ | memory-stick | 0
+- https://x.com/TheHackersNews/status/2138559077110423778 | pen-line | 2
+- https://x.com/Alibaba_Qwen/status/2138470285439598687 | messages-square | 3
+- https://x.com/santtiagom_/status/2138455160607125916 | messages-square | 4
+- https://x.com/StanfordHAI/status/2138316220986249690 | graduation-cap | 0
+- https://x.com/AMD/status/2138002166132412864 | circuit-board | 0
+- https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2 | eye | 1
+- O3tV_Q3UWmg | compass | 3
+- nFEnuJPz_F4 | briefcase | 3
