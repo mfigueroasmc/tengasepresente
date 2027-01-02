@@ -348,3 +348,12 @@
 - 2h8Fy23XQv0 | zap | 1
 - vtI-k9Zt_LI | sparkles | 2
 - 6eYziodi0m4 | building-2 | 3
+- noticias/claude-titulos-chats/ | fingerprint | 2
+- noticias/chatgpt-mac-codigo/ | square-terminal | 0
+- noticias/fechas-cifrado-nist/ | calendar-clock | 1
+- noticias/california-origen-ia/ | image | 1
+- noticias/grok-5-beta/ | trophy | 2
+- noticias/openai-matematicas/ | atom | 3
+- noticias/river-tinyasr-qwen/ | layers | 4
+- noticias/opus-retencion-datos/ | building-2 | 5
+- noticias/gemini-neon-2-linux/ | bug | 1

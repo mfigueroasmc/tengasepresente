@@ -37,3 +37,5 @@ BioBioChile, citando a la Agencia Nacional de Ciberseguridad, señala que la fir
 Si administras sistemas, pide a tus proveedores un inventario de los cifrados que usan y su plan de cambio. Empieza por lo que está expuesto a internet y por los datos que deben seguir secretos por años.
 
 Si eres usuario, instala las actualizaciones. No descargues ningún programa que prometa «cifrado cuántico» por un mensaje.
+
+**Corrección, 2 de enero de 2027:** dijimos que no había una fecha límite. La declaración no la incluye, pero el NIST publicó ese mismo día [un calendario con fechas](https://www.tengasepresente.com/noticias/fechas-cifrado-nist/): P-256 y Ed25519 no se aceptarán en usos nuevos después de 2027.
