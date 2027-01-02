@@ -357,3 +357,9 @@
 - noticias/river-tinyasr-qwen/ | layers | 4
 - noticias/opus-retencion-datos/ | building-2 | 5
 - noticias/gemini-neon-2-linux/ | bug | 1
+- a-fondo/leer-direccion-web/ | globe | 3
+- a-fondo/modelo-abierto-por-dentro/ | package | 1
+- a-fondo/llave-por-agente/ | key-round | 4
+- a-fondo/tuneles-enlaces/ | cable | 5
+- a-fondo/comprimir-es-predecir/ | brain-circuit | 0
+- a-fondo/caida-aol-1996/ | wifi-off | 2

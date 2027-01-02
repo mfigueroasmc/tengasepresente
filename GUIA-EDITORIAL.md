@@ -63,9 +63,20 @@ El campo `presente` de las noticias y del primer instructivo arma «Lo de hoy en
 
 Campos según la sección:
 
+- a-fondo: ver «A fondo».
 - instructivos: `tiempo`, `nivel`. Los pasos van en una lista numerada.
 - cursos: `quien`, `duracion`, `inicio`, `costo`, `enlace`.
 - recomendaciones: `costo`, `sirve`, `enlace`.
+
+## A fondo
+
+Artículos propios que desarrollan una idea que dura más que la noticia del día (`seccion: a-fondo`). Van dentro de Aprender y los tres primeros salen en la portada, no en el carrusel. No abren una edición por sí solos.
+
+- Entre 350 y 600 palabras. Explican qué es, por qué importa, qué límites tiene y qué puede hacer el lector.
+- La publicación que dio la idea se cita y se enlaza, pero el texto, el orden y los ejemplos son nuestros. No es una traducción ni un resumen.
+- Si la fuente vende algo, se dice, y sus cifras se presentan como propias de la empresa. Se busca al menos una segunda fuente.
+- Lo que es interpretación nuestra se presenta así.
+- Las direcciones inventadas terminan en `.example`, una terminación reservada para ejemplos.
 
 ## Enlaces
 
