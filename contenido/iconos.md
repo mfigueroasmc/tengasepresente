@@ -363,3 +363,5 @@
 - a-fondo/tuneles-enlaces/ | cable | 5
 - a-fondo/comprimir-es-predecir/ | brain-circuit | 0
 - a-fondo/caida-aol-1996/ | wifi-off | 2
+- cursos/agentes-desde-cero/ | brain | 1
+- b:https://github.com/Ramakm/agentic-ai-from-scratch | graduation-cap | 2

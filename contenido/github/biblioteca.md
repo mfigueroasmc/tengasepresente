@@ -165,6 +165,7 @@ actualizada: 2026-12-28
 - Website Downloader | https://github.com/AhmadIbrahiim/Website-downloader | 6.726 estrellas, licencia MIT | Descarga una copia de una página. Úsalo con sitios propios o con permiso.
 
 # Aprender
+- Agentes de IA desde cero | https://github.com/Ramakm/agentic-ai-from-scratch | 147 estrellas, licencia MIT | Curso en inglés con 163 lecciones para programar un agente en Python, paso a paso. Es nuevo y pide saber programar.
 - Ingeniería de IA desde cero | https://github.com/rohitg00/ai-engineering-from-scratch | 84.500 estrellas, licencia MIT | Ruta para aprender y construir proyectos de IA paso a paso.
 - Tutoriales de alarcon7a | https://github.com/alarcon7a/youtube-tutorial-sources | 35 estrellas, sin licencia declarada | Cuadernos en español con ejemplos de Gemini, Gemma y otros modelos.
 - .NET con juancamba | https://github.com/juancamba/youtube-net | 11 estrellas, sin licencia declarada | Ejemplos en español de .NET, incluida una API que clasifica solicitudes con IA.
